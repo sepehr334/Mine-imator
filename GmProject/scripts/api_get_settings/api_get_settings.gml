@@ -1,8 +1,20 @@
 /// @desc Writes the current environment and render settings.
 
-function api_get_settings()
+/// @arg map
+
+function api_get_settings(map)
 {
 	api_reply_start()
+
+	// Everything that is saved in the project file
+	if (value_get_real(map[?"details"], false))
+	{
+		json_save_object_start("details")
+		project_save_render()
+		project_save_environment()
+		json_save_object_done()
+	}
+
 	json_save_object_start("environment")
 		json_save_var("dimension", env_dimension)
 		json_save_var("biome", env_biome)

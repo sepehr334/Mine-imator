@@ -160,6 +160,15 @@ function api_option_parse(name, option, val)
 			return slot
 		}
 
+		case "model":
+		{
+			var model = (is_string(val) ? save_id_find(val) : null);
+			if (model = null || model.object_index != obj_resource || model.type != e_res_type.MODEL)
+				return api_error(name + " must be the id of an imported model")
+
+			return model
+		}
+
 		case "resource":
 		case "path":
 		{

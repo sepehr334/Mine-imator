@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_set_ghost",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_set_ghost",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

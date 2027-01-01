@@ -15,6 +15,9 @@ function api_option_supported(name, tl)
 	if (string_copy(name, 1, 5) = "path_")
 		return (type = e_tl_type.PATH)
 
+	if (name = "model_file")
+		return (type = e_tl_type.MODEL)
+
 	if (string_copy(name, 1, 6) = "model_")
 		return (type = e_tl_type.CHARACTER || type = e_tl_type.EQUIPMENT || type = e_tl_type.SPECIAL_BLOCK || type = e_tl_type.MODEL)
 
