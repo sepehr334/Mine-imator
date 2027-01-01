@@ -9,7 +9,8 @@ function action_res_sound_load(fn)
 	}
 	else
 	{
-		var res;
+		var res, idseed;
+		idseed = save_id_seed // Keep the id of the resource on redo
 		
 		if (history_redo)
 			fn = history_data.filename
@@ -24,6 +25,7 @@ function action_res_sound_load(fn)
 			with (history_set(action_res_sound_load))
 			{
 				filename = fn
+				save_save_id_seed = idseed
 				history_save_loaded()
 			}
 		}

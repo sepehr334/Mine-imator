@@ -12,7 +12,9 @@ function action_lib_scenery_load(fn)
 	}
 	else
 	{
-		var hobj = null;
+		var hobj, idseed;
+		hobj = null
+		idseed = save_id_seed // Keep the id of the resource on redo
 		
 		if (history_redo)
 		{
@@ -34,6 +36,7 @@ function action_lib_scenery_load(fn)
 		if (!history_redo)
 		{
 			hobj = history_set(action_lib_scenery_load)
+			hobj.save_save_id_seed = idseed
 			hobj.scenery_replace_ground = setting_scenery_replace_ground
 			hobj.scenery_ground_show = env_ground_show
 		}

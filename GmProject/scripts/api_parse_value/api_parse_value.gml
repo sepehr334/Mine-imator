@@ -54,6 +54,9 @@ function api_parse_value(vid, val)
 	if (vid = e_value.ITEM_NAME)
 		return api_error("ITEM_NAME can't be set")
 
+	if (is_bool(val))
+		return (val ? 1 : 0)
+
 	if (!is_real(val))
 		return api_error(label + " must be a number")
 
