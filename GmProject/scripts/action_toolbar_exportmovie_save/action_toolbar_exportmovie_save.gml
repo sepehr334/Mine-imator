@@ -1,7 +1,8 @@
-function action_toolbar_exportmovie_save()
+/// @arg [filename]
+
+function action_toolbar_exportmovie_save(fn = "")
 {
-	var fn;
-	switch (popup_exportmovie.format)
+	if (fn = "") switch (popup_exportmovie.format)
 	{
 		case "mp4":	fn = file_dialog_save_movie_mp4(project_name); break
 		case "mov":	fn = file_dialog_save_movie_mov(project_name); break

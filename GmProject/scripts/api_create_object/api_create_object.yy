@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_create_object",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_create_object",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

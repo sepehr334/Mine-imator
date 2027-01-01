@@ -1,6 +1,10 @@
-function action_toolbar_exportimage_save()
+/// @arg [filename]
+
+function action_toolbar_exportimage_save(fn = "")
 {
-	var fn = file_dialog_save_image(project_name);
+	if (fn = "")
+		fn = file_dialog_save_image(project_name)
+	
 	if (fn = "")
 		return 0
 	

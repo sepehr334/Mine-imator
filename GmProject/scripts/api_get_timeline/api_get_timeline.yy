@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_get_timeline",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_get_timeline",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

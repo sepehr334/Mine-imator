@@ -93,7 +93,7 @@ function action_bench_create(button = e_bench_button.CREATE)
 		particletemp = null
 		camfxtype = e_cam_fx.FADE
 		
-		if (is_cpp()) // Placing requires CPU raycast
+		if (is_cpp() && !api_running) // Placing requires CPU raycast
 			startplacing = ((setting_place_new && !keyboard_check(vk_shift)) || (tab = e_bench_tab.BLOCK && button = e_bench_button.CREATE))
 		
 		if (history_redo)
@@ -478,6 +478,7 @@ function action_bench_create(button = e_bench_button.CREATE)
 				app_place_start(false, tl, true)
 			
 			log("Created", tl_type_name_list[|tl.type])
+			api_created_tl = tl
 
 			// Encourage parenting armor to a character
 			if (!setting_advanced_mode && tab = e_bench_tab.EQUIPMENT)

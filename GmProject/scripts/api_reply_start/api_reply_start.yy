@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_reply_start",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_reply_start",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

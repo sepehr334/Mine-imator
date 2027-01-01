@@ -26,6 +26,7 @@ function app_event_step()
 		keyboard_string = ""
 		
 		app_update_micro_animations()
+		api_update()
 		
 		if (window_state = "load_assets")
 			return 0

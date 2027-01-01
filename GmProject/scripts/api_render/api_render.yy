@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_render",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_render",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_import_asset",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_import_asset",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

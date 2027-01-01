@@ -9,6 +9,7 @@ function app_event_create()
 	
 	// Development settings and arguments
 	debug_startup()
+	api_startup()
 	
 	// Ensure deterministic behavior for tests
 	if (test_project != "")
@@ -19,4 +20,6 @@ function app_event_create()
 	// Start program
 	if (!app_startup())
 		game_end()
+	else if (test_project = "")
+		api_enabled = api_server_start()
 }
