@@ -35,7 +35,7 @@ void main()
 	vec4 baseColor = vec4(r.r, g.g, b.b, g.a);
 	
 	// Scanlines
-	float scanline = sin(uv.y * 90.0 + (time / 3.0) + (sin(uv.x * 10.0 + time * 2.0) * uDistortion * 0.01)) * 0.5 + 0.5;
+	float scanline = sin(uv.y * 900.0 + (time / 3.0) + (sin(uv.x * 10.0 + time * 2.0) * uDistortion * 0.01)) * 0.5 + 0.5;
 	scanline = mix(1.0, scanline, uScanlines);
 	baseColor.rgb *= scanline;
 	

@@ -139,7 +139,7 @@ function tl_update_values_batch(transitions = false)
 
 	// Background
 	if (value_type[e_value_type.ENVIRONMENT])
-		for (var vid = e_value.ENV_IMAGE_SHOW; vid <= e_value.ENV_BRIGHTNESS; vid++)
+		for (var vid = e_value.ENV_IMAGE_SHOW; vid <= e_value.ENV_GODRAY_DENSITY; vid++)
 			tl_update_values_ease(vid, true)
 
 	// Texture

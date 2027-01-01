@@ -355,6 +355,7 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 	tool('camera_look_at', 'Turns a camera, spot light or other object toward a target.', { id, target, height, frame: num('Set a keyframe on this frame') }, ['id', 'target'],
 		async ({ id: who, target: to, height: up, frame }) => keepFrame(async () => {
 			const point = await targetPoint(to, frame, up);
+			if (frame !== undefined) await call('timeline', { frame });
 			const { object } = await call('get_object', { id: who });
 			const values = rot(lookRotation(object.world_position ?? object.position, point));
 			return frame === undefined ? call('update_object', { id: who, values }) : set(who, frame, values);

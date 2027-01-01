@@ -54,7 +54,7 @@ export async function sceneryWalls(call, scene, dir, notes) {
 		if (!file) { notes.push(`${o.name} could not be checked, only .schem sceneries with the name of their file can`); continue; }
 		const block = await readSchem(path.join(dir, file)), raw = gunzipSync(await readFile(path.join(dir, file))), s = readNbt(raw), { parent_matrix: m, object: v } = await call('get_object', { id: o.id });
 		const turn = (-(v.rotation[2]) * Math.PI) / 180, [cx, cy] = [Math.cos(turn), Math.sin(turn)]; if (v.rotation[0] || v.rotation[1] || m[0] !== 1) { notes.push(`${o.name} is tilted or attached, so it was not checked`); continue; }
-		walls.push({ name: o.name, at: (p) => { const q = [0, 1, 2].map((i) => p[i] - v.world_position[i]), x = (q[0] * cx + q[1] * cy) / v.scale[0], y = (-q[0] * cy + q[1] * cx) / v.scale[1]; return block(Math.floor(y / 16 + (s.Width & 65535) / 2), Math.floor(q[2] / v.scale[2] / 16), Math.floor(x / 16 + (s.Length & 65535) / 2)); } });
+		walls.push({ name: o.name, at: (p) => { const q = [0, 1, 2].map((i) => p[i] - v.world_position[i]), x = (q[0] * cx + q[1] * cy) / v.scale[0], y = (-q[0] * cy + q[1] * cx) / v.scale[1]; return block(Math.floor((s.Width & 65535) / 2 - y / 16), Math.floor(q[2] / v.scale[2] / 16), Math.floor(x / 16 + (s.Length & 65535) / 2)); } });
 	}
 	return walls;
 }

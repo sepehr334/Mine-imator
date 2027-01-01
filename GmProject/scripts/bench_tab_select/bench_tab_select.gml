@@ -145,7 +145,7 @@ function bench_tab_select(tab, key = false)
 				// Modelbench popup
 				if (show_modelbench_popup)
 					with (app)
-						if (!popup_modelbench.hidden && !popup_modelbench.not_now)
+						if (!api_running && !popup_modelbench.hidden && !popup_modelbench.not_now)
 							popup_show(popup_modelbench)
 				
 				break

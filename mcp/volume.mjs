@@ -12,12 +12,12 @@ const round = (n) => Math.round(n * 1000) / 1000, clamp = (v, a, b) => Math.min(
 const EFFECTS_DIR = process.env.MINEIMATOR_EFFECTS ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'effects');
 
 const AIR = {
-	sunbeams: { text: 'Rays of a low sun between buildings and trees', values: { DENSITY: 0.3, SUN: 1.2, AMBIENT: 0.2, SCATTERING: 0.65, FALLOFF: 500, NOISE: 0.3, NOISE_SIZE: 120, COLOR: '#FFF1DC' } },
-	morning_mist: { text: 'Soft mist over the ground', values: { DENSITY: 0.9, SUN: 0.8, AMBIENT: 0.5, SCATTERING: 0.5, FALLOFF: 70, NOISE: 0.6, NOISE_SIZE: 90, COLOR: '#E8F0F8' } },
-	night_beams: { text: 'Dark air in which lamps and spot lights have visible beams', values: { DENSITY: 0.45, SUN: 0.5, AMBIENT: 0.12, SCATTERING: 0.45, FALLOFF: 600, NOISE: 0.35, NOISE_SIZE: 70, COLOR: '#FFFFFF' } },
-	dust: { text: 'Dry dust that drifts', values: { DENSITY: 0.8, SUN: 1, AMBIENT: 0.35, SCATTERING: 0.55, FALLOFF: 220, NOISE: 0.75, NOISE_SIZE: 60, SPEED: 40, COLOR: '#E2BE8C' } },
-	thick_fog: { text: 'Heavy fog that hides the distance', values: { DENSITY: 2.5, SUN: 0.5, AMBIENT: 0.8, SCATTERING: 0.3, FALLOFF: 400, NOISE: 0.35, NOISE_SIZE: 160, COLOR: '#DCE4EA' } },
-	under_water: { text: 'Blue water with light from above', values: { DENSITY: 2, SUN: 1.4, AMBIENT: 0.35, SCATTERING: 0.5, FALLOFF: 0, NOISE: 0.25, NOISE_SIZE: 80, COLOR: '#4FB6D8' } },
+	sunbeams: { text: 'Rays of a low sun between buildings and trees', values: { DENSITY: 0.1, SUN: 2, AMBIENT: 0.15, SCATTERING: 0.65, FALLOFF: 500, NOISE: 0.3, NOISE_SIZE: 120, COLOR: '#FFF1DC' } },
+	morning_mist: { text: 'Soft mist over the ground', values: { DENSITY: 0.35, SUN: 1, AMBIENT: 0.5, SCATTERING: 0.5, FALLOFF: 70, NOISE: 0.6, NOISE_SIZE: 90, COLOR: '#E8F0F8' } },
+	night_beams: { text: 'Dark air in which lamps and spot lights have visible beams', values: { DENSITY: 0.12, SUN: 0.5, AMBIENT: 0.08, LIGHTS: 3, SCATTERING: 0.45, FALLOFF: 600, NOISE: 0.35, NOISE_SIZE: 70, COLOR: '#FFFFFF' } },
+	dust: { text: 'Dry dust that drifts', values: { DENSITY: 0.25, SUN: 1.2, AMBIENT: 0.35, SCATTERING: 0.55, FALLOFF: 220, NOISE: 0.75, NOISE_SIZE: 60, SPEED: 40, COLOR: '#E2BE8C' } },
+	thick_fog: { text: 'Heavy fog that hides the distance', values: { DENSITY: 1, SUN: 0.5, AMBIENT: 0.8, SCATTERING: 0.3, FALLOFF: 400, NOISE: 0.35, NOISE_SIZE: 160, COLOR: '#DCE4EA' } },
+	under_water: { text: 'Blue water with light from above', values: { DENSITY: 0.7, SUN: 1.8, AMBIENT: 0.35, SCATTERING: 0.5, FALLOFF: 0, NOISE: 0.25, NOISE_SIZE: 80, COLOR: '#4FB6D8' } },
 	off: { text: 'Clear air', values: {} },
 };
 

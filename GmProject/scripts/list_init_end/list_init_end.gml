@@ -68,7 +68,7 @@ function list_init_end()
 		{
 			name = string_lower(list.item[|i].name)
 			
-			if (!string_contains(name, string_lower(menu_search)))
+			if (!string_search(name, menu_search))
 			{
 				instance_destroy(list.item[|i])
 				ds_list_delete(list.item, i)

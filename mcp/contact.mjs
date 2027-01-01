@@ -38,6 +38,12 @@ export function gait(length, step, duty) {
 	return { end, step: l, plants, body, foot };
 }
 
+// Place for the control that decides where a knee points: straight in front of the middle of the leg, so knees do not turn out or in
+export function kneePoint(hip, foot, ahead, up, far) {
+	const mid = hip.map((v, i) => (v + foot[i]) / 2), leg = foot.map((v, i) => v - hip[i]), l = Math.hypot(...leg) || 1, d = leg.map((v) => v / l), flat = (v) => { const n = v[0] * d[0] + v[1] * d[1] + v[2] * d[2]; return v.map((w, i) => w - d[i] * n); };
+	const a = flat(ahead), b = flat(up), la = Math.hypot(...a), w = clamp((0.45 - la) / 0.3, 0, 1), o = a.map((v, i) => v + b[i] * w), lo = Math.hypot(...o) || 1; return mid.map((v, i) => v + (o[i] / lo) * far);
+}
+
 export function registerContact({ tool, call, str, num, bool, id, rig }) {
 	const point = { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 };
 	const status = async () => (await call('status')).project;
@@ -62,9 +68,9 @@ export function registerContact({ tool, call, str, num, bool, id, rig }) {
 		await call('timeline', { frame: start });
 		try {
 			const rg = await call('get_object', { id: root.id }), W0 = own(rg), inv0 = invert(W0), legs = [];
-			for (const name of ['right_leg', 'left_leg']) { const t = await call('get_object', { id: have[name].target }), l = await call('get_object', { id: have[name].part }), hip = apply(l.object.world_position, inv0); legs.push({ name, target: have[name].target, inside: times(t.parent_matrix, inv0), hip, x: hip[0] + Math.sign(hip[0]) * 0.3, sole: hip[2] - 11.6 }); }
+			for (const name of ['right_leg', 'left_leg']) { const t = await call('get_object', { id: have[name].target }), l = await call('get_object', { id: have[name].part }), hip = apply(l.object.world_position, inv0); const k = have[name].angle_target && await call('get_object', { id: have[name].angle_target }); legs.push({ name, knee: have[name].angle_target, kneeInside: k && times(k.parent_matrix, inv0), target: have[name].target, inside: times(t.parent_matrix, inv0), hip, x: hip[0] + Math.sign(hip[0]) * 0.3, sole: hip[2] - 11.6 }); }
 			const world = invert(rg.parent_matrix), headings = (d) => { const e = Math.min(2, c.length / 20), p = c.at(d - e), q = c.at(d + e); return Math.atan2(q[0] - p[0], q[1] - p[1]) / R; };
-			const rootKeys = [], footKeys = legs.map(() => []), track = []; let yaw, drop = 0; const plan = [];
+			const rootKeys = [], footKeys = legs.map(() => []), kneeKeys = legs.map(() => []), track = []; let yaw, drop = 0; const plan = [];
 			for (let i = 0; i <= frames; i++) {
 				const t = (i / frames) * g.end, d = g.body(t), p = c.at(d); yaw = near(headings(d), yaw);
 				const feet = legs.map((l, k) => { const [s, u] = g.foot(k, t), q = c.at(s), h = headings(s) * R; return { at: [q[0] + Math.cos(h) * l.x * scale, q[1] - Math.sin(h) * l.x * scale, q[2] + Math.sin(Math.PI * u) ** 1.3 * (lift ?? S.lift) * scale], stand: u === 0 }; });
@@ -76,10 +82,11 @@ export function registerContact({ tool, call, str, num, bool, id, rig }) {
 			plan.forEach(({ p, yaw: z, feet }, i) => {
 				const at = [p[0], p[1], p[2] - level[i] - (style === 'sneak' ? 1 : 0)], local = apply(at, world), W = times(pose(local, [0, 0, z], [0, 4, 8].map((k) => len(W0.slice(k, k + 3)))), rg.parent_matrix); track.push(W);
 				rootKeys.push({ frame: start + i, values: { ...posOf(local), ROT_X: 0, ROT_Y: 0, ROT_Z: round(z) }, transition: 'linear' });
-				feet.forEach((f, k) => { const l = legs[k]; footKeys[k].push({ frame: start + i, values: posOf(apply([f.at[0], f.at[1], f.at[2] + 0.4 * scale], invert(times(l.inside, W)))), transition: 'linear' }); });
+				feet.forEach((f, k) => { const l = legs[k]; footKeys[k].push({ frame: start + i, values: posOf(apply([f.at[0], f.at[1], f.at[2] + 0.4 * scale], invert(times(l.inside, W)))), transition: 'linear' });
+					if (l.knee) { const hip = apply(l.hip, W), axis = (n) => W.slice(n * 4, n * 4 + 3).map((v) => v / len(W.slice(n * 4, n * 4 + 3))); kneeKeys[k].push({ frame: start + i, values: posOf(apply(kneePoint(hip, f.at, axis(1), axis(2), 24 * scale), invert(times(l.kneeInside, W)))), transition: 'linear' }); } });
 			});
-			for (const l of [root.id, ...legs.map((v) => v.target)]) await clear(l, start, start + frames);
-			await keys(root.id, rootKeys); for (const [k, l] of legs.entries()) await keys(l.target, footKeys[k]);
+			for (const l of [root.id, ...legs.map((v) => v.target), ...legs.filter((v) => v.knee).map((v) => v.knee)]) await clear(l, start, start + frames);
+			await keys(root.id, rootKeys); for (const [k, l] of legs.entries()) { await keys(l.target, footKeys[k]); if (l.knee) await keys(l.knee, kneeKeys[k]); }
 			// Arms swing against the leg of the same side and a little later
 			if (arms !== 'none') for (const [k, name] of ['right_arm', 'left_arm'].entries()) {
 				if (arms !== 'both' && !name.startsWith(arms) || !have[name]) continue; const list = [], a = have[name], l = legs[k], late = Math.round(tempo / 12), swing = (i) => { const q = plan[clamp(i - late, 0, frames)], v = sub(q.feet[k].at, q.p), h = q.yaw * R; return clamp((Math.sin(h) * v[0] + Math.cos(h) * v[1]) / ((step ?? S.step) * scale), -1, 1) * S.arm; };
@@ -90,6 +97,24 @@ export function registerContact({ tool, call, str, num, bool, id, rig }) {
 			const pace = (g.end / frames) * tempo, notes = []; if (pace > S.pace * 1.35) notes.push(`${round(pace)} steps per second is too fast to look natural. Use about ${natural} frames or longer steps`); if (pace < S.pace * 0.6) notes.push('Very slow steps. Use fewer frames or stop on the way'); if ((step ?? S.step) > (style === 'run' ? 26 : 14)) notes.push('The steps are longer than the legs can reach');
 			return { ok: true, start, end: start + frames, steps: g.plants.length, step_length: round(g.step), steps_per_second: round(pace), speed: round(c.length / frames * tempo), ...(notes.length ? { notes } : {}) };
 		} finally { await call('timeline', { frame: back }); }
+	});
+
+	tool('aim_knees', 'Makes the knees of an existing animation point forward again. The feet of a character with IK move, but the control that decides where the knee points, often named "Leg angle (ignore)", usually stays behind, and then the legs look bowed. This moves that control along with each leg. walk_steps does it by itself.', {
+		id, start: num('First frame'), end: num('Last frame'), legs: { type: 'array', items: { type: 'string', enum: ['left_leg', 'right_leg'] } }, turn_out: num('Degrees the knees point outward, 0 by default. 5 to 15 for a wide, heavy stance'), step: num('Frames between keyframes, 2 by default and 4 for long parts'),
+	}, ['id', 'start', 'end'], async ({ id: who, start, end, legs: names = ['left_leg', 'right_leg'], turn_out: out = 0, step = end - start > 200 ? 4 : 2 }) => {
+		if (end < start || (end - start) / step > 2000) throw new Error('end must be after start, with at most 2000 steps'); const { frame: back } = await status(), { root, have } = await limbs(who, names), list = names.filter((n) => have[n].target && have[n].angle_target); if (!list.length) throw new Error('These legs have no IK. Use setup_ik first');
+		const made = Object.fromEntries(list.map((n) => [n, []])), most = Object.fromEntries(list.map((n) => [n, 0])), frames = []; for (let f = start; f <= end; f += Math.max(1, Math.round(step))) frames.push(f); if (frames.at(-1) !== end) frames.push(end);
+		try {
+			for (const frame of frames) {
+				await call('timeline', { frame }); const W = own(await call('get_object', { id: root.id })), size = len(W.slice(8, 11)), axis = (n) => W.slice(n * 4, n * 4 + 3).map((v) => v / len(W.slice(n * 4, n * 4 + 3))), [X, Y, Z] = [axis(0), axis(1), axis(2)];
+				for (const n of list) {
+					const hip = (await call('get_object', { id: have[n].part })).object.world_position, foot = (await call('get_object', { id: have[n].target })).object.world_position, c = await call('get_object', { id: have[n].angle_target }), a = out * R * (n === 'left_leg' ? 1 : -1), ahead = Y.map((v, i) => v * Math.cos(a) + X[i] * Math.sin(a)), to = kneePoint(hip, foot, ahead, Z, 24 * size);
+					const mid = hip.map((v, i) => (v + foot[i]) / 2), u = sub(c.object.world_position, mid), v = sub(to, mid), side = (w) => Math.atan2(w[0] * X[0] + w[1] * X[1] + w[2] * X[2], w[0] * Y[0] + w[1] * Y[1] + w[2] * Y[2]) / R; most[n] = Math.max(most[n], Math.abs(((side(u) - side(v) + 540) % 360) - 180)); made[n].push({ frame, values: posOf(apply(to, invert(c.parent_matrix))), transition: 'linear' });
+				}
+			}
+			for (const n of list) { await clear(have[n].angle_target, start, end); await keys(have[n].angle_target, made[n]); }
+		} finally { await call('timeline', { frame: back }); }
+		return { ok: true, start, end, legs: list, largest_error_before: Object.fromEntries(list.map((n) => [n, round(most[n])])), unit: 'degrees' };
 	});
 
 	tool('hold_item', `Lets a character hold a long item such as a sword, staff or spear in one or two hands, and moves it through poses. The hands follow the item exactly, and the item is kept out of the head and the body. Everything is measured from the character: it stands at [0, 0, 0], faces +Y, its right side is -X, its shoulders are at height 22 and its head is between 24 and 32. The item is attached to the character. A swing looks strong with a slow wind-up, a fast strike and a slow end.`, {

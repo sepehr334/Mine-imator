@@ -61,7 +61,7 @@ function tl_update_values_ease(vid, cachechannel = false)
 			updateflags = e_tl_update.APPEARANCE
 		
 		else if (!((vid >= e_value.SPAWN && vid <= e_value.CAM_HEIGHT) ||
-				   (vid >= e_value.CAM_FX_SHAKE_MODE && vid <= e_value.ENV_BRIGHTNESS) ||
+				   (vid >= e_value.CAM_FX_SHAKE_MODE && vid <= e_value.ENV_GODRAY_DENSITY) ||
 				   (vid >= e_value.SOUND_OBJ && vid <= e_value.ITEM_NAME) ||
 				   (vid >= e_value.TRANSITION && vid <= e_value.EASE_OUT_Y)))
 			updateflags = e_tl_update.ALL

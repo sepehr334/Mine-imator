@@ -16,7 +16,7 @@ function tl_update_list_filter(tl)
 		return false
 
 	// Doesn't match search
-	if (app.timeline_search != "" && !string_contains(string_upper(tl.display_name), string_upper(app.timeline_search)))
+	if (app.timeline_search != "" && !string_search(tl.display_name, app.timeline_search))
 		return false
 	
 	// Filtered color

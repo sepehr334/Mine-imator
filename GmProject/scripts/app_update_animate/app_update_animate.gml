@@ -250,9 +250,9 @@ function app_update_animate(temppose = false, restoreenv = null)
 
 	if (temppose && prevenv = null && timeline_environment != null)
 	{
-		savedenv = array_create(e_value.ENV_BRIGHTNESS + 1)
+		savedenv = array_create(e_value.ENV_GODRAY_DENSITY + 1)
 
-		for (var vid = e_value.ENV_IMAGE_SHOW; vid <= e_value.ENV_BRIGHTNESS; vid++)
+		for (var vid = e_value.ENV_IMAGE_SHOW; vid <= e_value.ENV_GODRAY_DENSITY; vid++)
 			savedenv[@vid] = tl_value_default(vid)
 	}
 

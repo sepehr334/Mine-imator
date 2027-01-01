@@ -126,7 +126,8 @@ export function registerModel({ tool, call, str, num, bool, id }) {
 	}, ['path'], async ({ path: file, position, rotation, scale, name, parent, animation, ...when }) => {
 		const folder = await mkdtemp(path.join(os.tmpdir(), 'mine-imator-'));
 		try {
-			const model = await convertBb(file, folder), { resources } = await call('import_asset', { path: model.file }), res = resources?.find((r) => r.type === 'model') ?? resources?.[0]; if (!res) throw new Error('The model could not be imported');
+			const model = await convertBb(file, folder), { resources, objects } = await call('import_asset', { path: model.file }), res = resources?.find((r) => r.type === 'model') ?? resources?.[0]; if (!res) throw new Error('The model could not be imported');
+			for (const o of objects ?? []) await call('remove_object', { id: o.id }); // The app places it in the middle itself
 			const { object } = await call('create_object', { type: 'model', asset: res.id, name: name ?? model.name, position, rotation, parent, ...(scale ? { scale: Array.isArray(scale) ? scale : [scale, scale, scale] } : {}) }); known.set(object.id, model);
 			return { ok: true, object: { id: object.id, name: object.name }, resource: res.id, parts: Object.values(model.bones).map((b) => b.part), animations: Object.entries(model.anims).map(([n, a]) => ({ name: n, seconds: a.length, loop: a.loop })), ...(model.skipped ? { skipped_meshes: model.skipped } : {}), ...(animation ? { played: await play(object.id, model, animation, when) } : {}) };
 		} finally { await rm(folder, { recursive: true, force: true }); }

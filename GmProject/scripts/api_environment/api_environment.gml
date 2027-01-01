@@ -17,7 +17,7 @@ function api_environment(map)
 	for (var i = 0; i < array_length(pairs); i++)
 	{
 		var pair = pairs[i];
-		if (pair[0] < e_value.ENV_IMAGE_SHOW || pair[0] > e_value.ENV_BRIGHTNESS)
+		if (pair[0] < e_value.ENV_IMAGE_SHOW || pair[0] > e_value.ENV_GODRAY_DENSITY)
 			return api_error("Only values that start with ENV_ can be used for the environment")
 	}
 

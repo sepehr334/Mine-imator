@@ -8,7 +8,7 @@ function minecraft_asset_get_state(asset, state, build = false, search = "")
 		return vars
 	
 	type = (asset.object_index = obj_model ? "model" : "block")
-	searchvalues = (search != "" && !string_contains(string_lower(minecraft_asset_get_name(type, asset.name)), search))
+	searchvalues = (search != "" && !string_search(minecraft_asset_get_name(type, asset.name), search))
 	
 	for (var i = 0; i < array_length(vars); i += 2)
 	{

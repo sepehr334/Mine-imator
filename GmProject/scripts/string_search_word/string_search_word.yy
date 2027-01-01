@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"string_search_word",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"string_search_word",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

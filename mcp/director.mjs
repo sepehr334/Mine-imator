@@ -317,6 +317,15 @@ export function registerDirector({ tool, call, str, num, bool, vec, map, id }) {
 		if (!object.keyframes.length && frame > 0) await call('set_keyframes', { id: who, keyframes: [{ frame: 0, values: {} }] });
 		await call('set_keyframes', { id: who, keyframes: [{ frame, values: {}, transition }] });
 	}
+	// Open, closed two frames later, and open again
+	const blinkOn = async (who, list) => {
+		const face = await needFace(who); if (!face.eyes) throw new Error('The face has no object named Eyes');
+		for (const f of list) {
+			const open = await onFrame(f, async () => read((await call('get_object', { id: face.eyes.id })).values, 'SCA_Z'));
+			await hold(face.eyes.id, f, 'easeoutquad');
+			await call('set_keyframes', { id: face.eyes.id, keyframes: [{ frame: f + 2, values: { SCA_Z: 0.0001 }, transition: 'linear' }, { frame: f + 3, values: { SCA_Z: 0.0001 }, transition: 'easeoutquad' }, { frame: f + 6, values: { SCA_Z: open }, transition: 'easeinoutquad' }] });
+		}
+	};
 	tool('blink', 'Lets a character with a face rig blink on the given frames, or now and then during a part of the animation.', {
 		id, frames: { type: 'array', items: { type: 'number' }, description: 'Frames to blink on' }, start: num('Or the first frame'), end: num('and the last frame'), every: num('with this many frames between blinks, 75 by default'),
 	}, ['id'], async ({ id: who, frames, start, end, every = 75 }) => {
@@ -513,5 +522,5 @@ export function registerDirector({ tool, call, str, num, bool, vec, map, id }) {
 		if (!trial) await call('set_options', { target: 'render', renderer: 'realistic', options: { subsurface_samples: samples, subsurface_backlight_strength: backlight } });
 		return { ok: true, values, note: trial ? 'Light from behind shows in every render. The soft blur on the skin only shows in the realistic renderer, which is locked in this trial version until the user enters a key in the app' : 'Render with the realistic renderer to see it' };
 	});
-	return { loadScene, limbsOf, addIk: (who, limbs) => addIk({ id: who, limbs }) };
+	return { loadScene, limbsOf, faceOf, addIk: (who, limbs) => addIk({ id: who, limbs }), blink: blinkOn };
 }

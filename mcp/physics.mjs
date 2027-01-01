@@ -76,7 +76,7 @@ export function registerPhysics({ tool, call, str, num, bool, id, rig }) {
 		for (const b of bodies) {
 			b.w = [any(1.2), any(1.2), any(0.8)].map((v) => v * spin);
 			if (mode === 'throw') { if (target) { const up = Math.max(height, target[2] - b.pos[2] + 4), vz = Math.sqrt(2 * GRAVITY * up), t = vz / GRAVITY + Math.sqrt((2 * Math.max(0, up - (target[2] - b.pos[2]))) / GRAVITY); b.v = [(target[0] - b.pos[0]) / t, (target[1] - b.pos[1]) / t, vz]; } else if (velocity) b.v = [...velocity]; else throw new Error('Give a target or a velocity'); b.w = add(b.w, mul(cross([0, 0, 1], b.v), 0.04 * spin)); }
-			if (mode === 'explode') { const d = sub(add(b.pos, [0, 0, b.half[2]]), center ?? [mid[0], mid[1], low - 8]), l = Math.max(len(d), 4); b.v = add(mul(d, (220 * power) / l / Math.max(1, l / 48)), [any(25), any(25), 90 * power * (0.6 + random() * 0.6)]); b.w = [any(9), any(9), any(6)].map((v) => v * spin * power); }
+			if (mode === 'explode') { const d = sub(add(b.pos, [0, 0, b.half[2]]), center ?? [mid[0], mid[1], low - 8]), l = Math.max(len(d), 4); b.v = add(mul(d, (130 * power) / l / Math.max(1, l / 48)), [any(25), any(25), 70 * power * (0.6 + random() * 0.6)]); b.w = [any(9), any(9), any(6)].map((v) => v * spin * power); }
 			if (mode === 'collapse') { b.delay = Math.round(((b.pos[2] - low) / 16) * 0.8 + random() * 3); const d = sub(b.pos, mid); b.v = [d[0] * 0.6 * power + any(14), d[1] * 0.6 * power + any(14), 0]; b.w = [any(3), any(3), any(1.5)].map((v) => v * spin); }
 		}
 		const tracks = simulate(bodies, { ground, seconds, fps, bounce, friction }), ends = []; for (const [i, b] of bodies.entries()) ends.push({ id: b.id, rests_at: tracks[i].at(-1).pos.map(round), last: await bake(b, tracks[i], start) });

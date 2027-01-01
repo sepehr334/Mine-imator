@@ -6,7 +6,7 @@
 
 function api_list_add(name, search, amount, limit)
 {
-	if (search != "" && !string_contains(string_lower(name), search))
+	if (search != "" && !string_search(name, search))
 		return amount
 
 	if (amount < limit)

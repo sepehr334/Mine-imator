@@ -1689,6 +1689,8 @@
     {"id":{"name":"bbmodel_save_children","path":"scripts/bbmodel_save_children/bbmodel_save_children.yy",},},
     {"id":{"name":"bbmodel_save_shapes","path":"scripts/bbmodel_save_shapes/bbmodel_save_shapes.yy",},},
     {"id":{"name":"bbmodel_save_source","path":"scripts/bbmodel_save_source/bbmodel_save_source.yy",},},
+    {"id":{"name":"string_search","path":"scripts/string_search/string_search.yy",},},
+    {"id":{"name":"string_search_word","path":"scripts/string_search_word/string_search_word.yy",},},
     {"id":{"name":"app_event_create","path":"scripts/app_event_create/app_event_create.yy",},},
     {"id":{"name":"app_event_draw","path":"scripts/app_event_draw/app_event_draw.yy",},},
     {"id":{"name":"app_event_game_end","path":"scripts/app_event_game_end/app_event_game_end.yy",},},

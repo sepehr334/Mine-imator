@@ -4,7 +4,7 @@ function sortlist_search_minecraft(name, search, model)
 	kind = model ? "model/" : "block/"
 	asset = model ? mc_assets.model_name_map[?name] : mc_assets.block_name_map[?name]
 	
-	if (string_contains(string_lower(minecraft_asset_get_name(kind, name)), search))
+	if (string_search(minecraft_asset_get_name(kind, name), search))
 		return 2
 
 	for (var i = 0; i < array_length(asset.default_state); i += 2)
