@@ -610,7 +610,6 @@ namespace CppProject
         }
 	}
 
-#if !RELEASE_MODE
 	BoolType Shader::CompileCodeD3D11(const QString& code, const QString& target, const QString& cacheName, Heap<char>& dst)
 	{
         ID3DBlob* data = nullptr;
