@@ -129,7 +129,7 @@ export function registerLooks({ tool, call, str, num, bool, map }) {
 	tool('list_clips', 'Lists the effect clips of a camera with their first and last frame, or moves one of them on the timeline.', { camera, move: str('Id of a clip to move'), to: num('New first frame of that clip') }, ['camera'], async ({ camera: cam, move, to }) => {
 		const { object } = await call('get_object', { id: cam }), { objects } = await call('scene', {}), clips = [];
 		for (const o of objects.filter((v) => v.parent === object.id && v.name?.endsWith(MARK))) { const { object: c } = await call('get_object', { id: o.id }), k = c.keyframes.filter((f, i, l) => f > 0 || l.length < 3); clips.push({ id: o.id, name: o.name, start: k[0], end: k.at(-1) }); }
-		if (move) { const clip = clips.find((c) => c.id === move); if (!clip || to === undefined) throw new Error('Give the id of a clip and the new frame'); await call('edit_keyframes', { id: move, start: clip.start, end: clip.end, offset: Math.round(to - clip.start) }); clip.end += to - clip.start; clip.start = to; }
+		if (move) { const clip = clips.find((c) => c.id === move); if (!clip || to === undefined) throw new Error('Give the id of a clip and the new frame'); await call('edit_keyframes', { id: move, mode: 'move', start: clip.start, end: clip.end, offset: Math.round(to - clip.start) }); clip.end += to - clip.start; clip.start = to; }
 		return { ok: true, clips };
 	});
 }

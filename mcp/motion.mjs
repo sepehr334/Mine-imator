@@ -46,6 +46,19 @@ async function readSchem(file) {
 	return (x, y, z) => (x < 0 || y < 0 || z < 0 || x >= W || y >= H || z >= L ? null : names[ids[(y * L + z) * W + x]]) ?? null;
 }
 
+// Tells for every .schem scenery which block is at a place in the world
+export async function sceneryWalls(call, scene, dir, notes) {
+	const walls = [];
+	for (const o of scene.objects.filter((v) => v.type === 'scenery' && !v.hidden)) {
+		const files = (scene.resources ?? []).map((r) => r.file).filter((f) => /\.schem$/i.test(f ?? '')), file = files.find((f) => path.parse(f).name === o.name) ?? files.find((f) => path.parse(f).name.replace(/ [a-z0-9]{8}$/, '') === o.name) ?? (files.length === 1 ? files[0] : undefined);
+		if (!file) { notes.push(`${o.name} could not be checked, only .schem sceneries with the name of their file can`); continue; }
+		const block = await readSchem(path.join(dir, file)), raw = gunzipSync(await readFile(path.join(dir, file))), s = readNbt(raw), { parent_matrix: m, object: v } = await call('get_object', { id: o.id });
+		const turn = (-(v.rotation[2]) * Math.PI) / 180, [cx, cy] = [Math.cos(turn), Math.sin(turn)]; if (v.rotation[0] || v.rotation[1] || m[0] !== 1) { notes.push(`${o.name} is tilted or attached, so it was not checked`); continue; }
+		walls.push({ name: o.name, at: (p) => { const q = [0, 1, 2].map((i) => p[i] - v.world_position[i]), x = (q[0] * cx + q[1] * cy) / v.scale[0], y = (-q[0] * cy + q[1] * cx) / v.scale[1]; return block(Math.floor(y / 16 + (s.Width & 65535) / 2), Math.floor(q[2] / v.scale[2] / 16), Math.floor(x / 16 + (s.Length & 65535) / 2)); } });
+	}
+	return walls;
+}
+
 // Settings of the realistic renderer that make the difference with the standard one
 export const SHADER_RENDER = {
 	samples: 32, indirect: true, indirect_strength: 2, indirect_bounces: 2, indirect_precision: 0.5, reflections: true, reflections_precision: 0.6, water_reflections: true, water_roughness: 0.06, water_wave_strength: 0.25,
@@ -90,13 +103,7 @@ export function registerMotion({ tool, call, str, num, bool, vec, id }) {
 	}, ['id', 'start', 'end'], async ({ id: who, parts = [], start, end, step = 2, margin = 4, cuts = [] }) => {
 		const project = await status(), dir = path.dirname(project.file), scene = await call('scene', {}), notes = [], walls = [];
 		if ((end - start) / step * (parts.length + 1) > 2400) throw new Error('Too much for one check. Use a larger step, fewer parts or a shorter piece');
-		for (const o of scene.objects.filter((v) => v.type === 'scenery' && !v.hidden)) {
-			const files = (scene.resources ?? []).map((r) => r.file).filter((f) => /\.schem$/i.test(f ?? '')), file = files.find((f) => path.parse(f).name === o.name) ?? (files.length === 1 ? files[0] : undefined);
-			if (!file) { notes.push(`${o.name} could not be checked, only .schem sceneries with the name of their file can`); continue; }
-			const block = await readSchem(path.join(dir, file)), raw = gunzipSync(await readFile(path.join(dir, file))), s = readNbt(raw), { parent_matrix: m, object: v } = await call('get_object', { id: o.id });
-			const turn = (-(v.rotation[2]) * Math.PI) / 180, [cx, cy] = [Math.cos(turn), Math.sin(turn)]; if (v.rotation[0] || v.rotation[1] || m[0] !== 1) { notes.push(`${o.name} is tilted or attached, so it was not checked`); continue; }
-			walls.push((p) => { const q = [0, 1, 2].map((i) => p[i] - v.world_position[i]), x = (q[0] * cx + q[1] * cy) / v.scale[0], y = (-q[0] * cy + q[1] * cx) / v.scale[1]; return block(Math.floor(y / 16 + (s.Width & 65535) / 2), Math.floor(q[2] / v.scale[2] / 16), Math.floor(x / 16 + (s.Length & 65535) / 2)); });
-		}
+		walls.push(...(await sceneryWalls(call, scene, dir, notes)).map((w) => w.at));
 		const hits = {}, tracks = new Map([undefined, ...parts].map((p) => [p, []])), dirs = margin ? [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]] : [[0, 0, 0]];
 		try {
 			for (let f = start; f <= end; f += step) { await call('timeline', { frame: f }); for (const [part, list] of tracks) { const { object } = await call('get_object', { id: who, part }), p = object.world_position; list.push([f, p]); for (const w of walls) for (const d of dirs) { const b = w(p.map((v, i) => v + d[i] * margin)); if (b) { const k = part ?? 'object'; (hits[k] ??= { frames: [], blocks: new Set() }).blocks.add(b); if (hits[k].frames.at(-1) !== f) hits[k].frames.push(f); } } } }

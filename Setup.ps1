@@ -360,12 +360,13 @@ function Invoke-MsysBash {
     }
     $msysWorkingDirectory = $WorkingDirectory.Replace('\', '/')
     $normalizedCommand = $Command.Replace("`r`n", "`n").Replace("`r", "`n")
-    # Keep the active MSVC tools ahead of MSYS2. MSYS2 also ships link.exe,
-    # which must not shadow Visual Studio's linker.
+    # Keep the active MSVC tools ahead of MSYS2, which also ships link.exe.
+    # The rest comes after MSYS2: the make, awk and sed of another program, such as
+    # Git, get their arguments without some of the backslashes.
     $bashCommand =
-        "set -e; export PATH=`"`$PATH:/usr/bin:/bin`"; " +
-        # A make of another program doesn't know the paths of MSYS2
-        "make() { /usr/bin/make `"`$@`"; }; " +
+        "set -e; export PATH=`"/usr/bin:/bin:`$PATH`"; " +
+        "msvc=`$(PATH=`"`${PATH#/usr/bin:/bin:}`" type -P cl || true); " +
+        "if [ -n `"`$msvc`" ]; then export PATH=`"`${msvc%/*}:`$PATH`"; fi; " +
         "cd '$msysWorkingDirectory'; $normalizedCommand"
 
     $bashCommand | & $bashExecutable -s
