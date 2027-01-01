@@ -126,14 +126,15 @@ function api_edit_keyframes(map)
 	// Remove the keyframes that get another position
 	if (mode = "move" || mode = "scale" || mode = "reverse")
 	{
-		api_select(null)
+		var removelist = [];
 		for (var i = 0; i < array_length(tls); i++)
 		{
 			var t = tls[i];
 			for (var k = 0; k < ds_list_size(t.keyframe_list); k++)
 				if (t.keyframe_list[|k].position >= startframe && t.keyframe_list[|k].position <= endframe)
-					tl_keyframe_select(t.keyframe_list[|k])
+					array_add(removelist, t.keyframe_list[|k])
 		}
+		api_select(null, removelist)
 		action_tl_keyframes_remove()
 	}
 	else if (mode = "transition")

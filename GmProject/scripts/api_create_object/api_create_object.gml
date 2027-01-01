@@ -128,7 +128,7 @@ function api_create_object(map)
 		return null
 
 	// Create
-	tl_deselect_all()
+	api_select(null)
 	api_created_tl = null
 
 	if (tab = null)

@@ -64,7 +64,6 @@ function api_render(map, movie)
 	if (!movie)
 		timeline_marker = max(0, round(value_get_real(map[?"frame"], timeline_marker)))
 
-	api_select(null)
 	api_seek(timeline_marker)
 
 	// Restored after the render

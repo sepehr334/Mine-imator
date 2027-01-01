@@ -64,10 +64,12 @@ function api_walk(map)
 	api_apply_values(tl, endpairs, endframe)
 
 	// Fill the time between the keyframes with the cycle
-	tl_deselect_all()
+	var startlist = [];
 	for (var k = 0; k < ds_list_size(tl.keyframe_list); k++)
 		if (tl.keyframe_list[|k].position = startframe)
-			tl_keyframe_select(tl.keyframe_list[|k])
+			array_add(startlist, tl.keyframe_list[|k])
+	
+	api_select(tl, startlist)
 
 	app_update_tl_edit()
 	timeline_settings_import_loop_tl = tl

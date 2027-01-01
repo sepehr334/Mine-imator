@@ -11,7 +11,7 @@ function api_remove_keyframes(map)
 	if (!ds_list_valid(framelist))
 		return api_error("The list of frames is missing")
 
-	api_select(null)
+	var removelist = [];
 	amount = 0
 
 	for (var k = 0; k < ds_list_size(tl.keyframe_list); k++)
@@ -22,7 +22,7 @@ function api_remove_keyframes(map)
 			if (framelist[|f] != kf.position)
 				continue
 
-			tl_keyframe_select(kf)
+			array_add(removelist, kf)
 			amount++
 			break
 		}
@@ -31,6 +31,7 @@ function api_remove_keyframes(map)
 	if (amount = 0)
 		return api_error("The object has no keyframes on these frames")
 
+	api_select(null, removelist)
 	action_tl_keyframes_remove()
 
 	api_reply_start()
