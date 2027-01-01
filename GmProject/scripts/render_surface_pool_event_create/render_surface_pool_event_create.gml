@@ -31,6 +31,8 @@ function render_surface_pool_event_create()
 	surface_reflections_raydata = null
 	surface_lens = null
 	surface_samples = null
+	surface_volume = null
+	surface_volume_light = null
 	
 	surface_grain_noise = null
 	gbuffers_cache_ready = false

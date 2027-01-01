@@ -280,7 +280,29 @@ function project_save_timeline()
 			json_save_var_bool("shadows", shadows)
 			
 			if (type_is_light(type))
+			{
 				json_save_var_bool("realistic_falloff", realistic_falloff)
+				json_save_var("light_volume", light_volume)
+			}
+
+			if (type = e_tl_type.SPOT_LIGHT)
+			{
+				json_save_var_save_id("light_tex", light_tex)
+				json_save_var("light_tex_scale", light_tex_scale)
+				json_save_var("light_tex_rotation", light_tex_rotation)
+				json_save_var("light_tex_speed", light_tex_speed)
+			}
+
+			if (type_is_shape(type))
+			{
+				json_save_var_bool("volume", volume)
+				json_save_var("volume_density", volume_density)
+				json_save_var("volume_softness", volume_softness)
+				json_save_var("volume_noise", volume_noise)
+				json_save_var("volume_noise_size", volume_noise_size)
+				json_save_var("volume_speed", volume_speed)
+				json_save_var("volume_emission", volume_emission)
+			}
 			
 			json_save_var_bool("ssao", ssao)
 			json_save_var_bool("fog", fog)

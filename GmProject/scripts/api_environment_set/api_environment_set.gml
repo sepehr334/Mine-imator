@@ -47,6 +47,19 @@ function api_environment_set(vid, val)
 		case e_value.ENV_WIND_DIRECTION:				action_env_wind_direction(val, false); break
 		case e_value.ENV_WIND_DIRECTIONAL_SPEED:		action_env_wind_directional_speed(val * 100, false); break
 		case e_value.ENV_WIND_DIRECTIONAL_STRENGTH:		action_env_wind_directional_strength(val, false); break
+		case e_value.ENV_VOLUME:				action_env_volume(val); break
+		case e_value.ENV_VOLUME_COLOR:			action_env_volume_color(val); break
+		case e_value.ENV_VOLUME_DENSITY:		action_env_volume_density(val * 100, false); break
+		case e_value.ENV_VOLUME_SCATTERING:		action_env_volume_scattering(val * 100, false); break
+		case e_value.ENV_VOLUME_SUN:			action_env_volume_sun(val * 100, false); break
+		case e_value.ENV_VOLUME_LIGHTS:			action_env_volume_lights(val * 100, false); break
+		case e_value.ENV_VOLUME_AMBIENT:		action_env_volume_ambient(val * 100, false); break
+		case e_value.ENV_VOLUME_HEIGHT:			action_env_volume_height(val, false); break
+		case e_value.ENV_VOLUME_FALLOFF:		action_env_volume_falloff(val, false); break
+		case e_value.ENV_VOLUME_NOISE:			action_env_volume_noise(val * 100, false); break
+		case e_value.ENV_VOLUME_NOISE_SIZE:		action_env_volume_noise_size(val, false); break
+		case e_value.ENV_VOLUME_SPEED:			action_env_volume_speed(val, false); break
+		case e_value.ENV_VOLUME_DISTANCE:		action_env_volume_distance(val, false); break
 		case e_value.ENV_TEXTURE_ANI_SPEED:				action_env_texture_animation_speed(val * 100, false); break
 		case e_value.ENV_BRIGHTNESS:					action_env_brightness(val * 100, false); break
 		default: api_error(value_name_list[|vid] + " needs an object of the type environment")

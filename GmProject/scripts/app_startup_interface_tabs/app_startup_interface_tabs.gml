@@ -104,6 +104,25 @@ function app_startup_interface_tabs()
 			tbx_wind_directional_speed.suffix = "%"
 			tbx_wind_directional_strength = new_textbox_decimals()
 			
+			tbx_volume_density = new_textbox_ndecimals()
+			tbx_volume_density.suffix = "%"
+			tbx_volume_scattering = new_textbox_ndecimals()
+			tbx_volume_scattering.suffix = "%"
+			tbx_volume_sun = new_textbox_ndecimals()
+			tbx_volume_sun.suffix = "%"
+			tbx_volume_lights = new_textbox_ndecimals()
+			tbx_volume_lights.suffix = "%"
+			tbx_volume_ambient = new_textbox_ndecimals()
+			tbx_volume_ambient.suffix = "%"
+			tbx_volume_height = new_textbox_ndecimals()
+			tbx_volume_falloff = new_textbox_ndecimals()
+			tbx_volume_noise = new_textbox_ndecimals()
+			tbx_volume_noise.suffix = "%"
+			tbx_volume_noise_size = new_textbox_ndecimals()
+			tbx_volume_speed = new_textbox_ndecimals()
+			tbx_volume_distance = new_textbox_ndecimals()
+			tbx_volume_quality = new_textbox_integer()
+			
 			tbx_texture_animation_speed = new_textbox_ninteger()
 			tbx_texture_animation_speed.suffix = "%"
 			
@@ -696,6 +715,22 @@ function app_startup_interface_tabs()
 			tbx_glint_strength = new_textbox_integer()
 			tbx_glint_strength.suffix = "%"
 			tbx_depth = new_textbox_ninteger()
+			tbx_volume_density = new_textbox_ndecimals()
+			tbx_volume_density.suffix = "%"
+			tbx_volume_softness = new_textbox_ndecimals()
+			tbx_volume_softness.suffix = "%"
+			tbx_volume_noise = new_textbox_ndecimals()
+			tbx_volume_noise.suffix = "%"
+			tbx_volume_noise_size = new_textbox_ndecimals()
+			tbx_volume_speed = new_textbox_ndecimals()
+			tbx_volume_emission = new_textbox_ndecimals()
+			tbx_volume_emission.suffix = "%"
+			tbx_light_volume = new_textbox_ndecimals()
+			tbx_light_volume.suffix = "%"
+			tbx_light_tex_scale = new_textbox_ndecimals()
+			tbx_light_tex_scale.suffix = "%"
+			tbx_light_tex_rotation = new_textbox_ndecimals()
+			tbx_light_tex_speed = new_textbox_ndecimals()
 		}
 	}
 	

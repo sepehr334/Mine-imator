@@ -81,7 +81,8 @@ function project_update_counts()
 			temp.count++
 
 		var refs = [
-			glint_tex
+			glint_tex,
+			light_tex
 		];
 		
 		if (has_block_tex && part_of = null)

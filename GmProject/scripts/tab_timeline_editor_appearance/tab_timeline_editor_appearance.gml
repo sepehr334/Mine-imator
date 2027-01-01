@@ -18,9 +18,85 @@ function tab_timeline_editor_appearance()
 		}
 
 		tab_set_columns(false)
+
+		// Light beams
+		tab_control_dragger()
+		draw_dragger("timeline_editor/light_volume", dx, dy, dragger_width, round(tl_edit.light_volume * 100), .5, 0, no_limit, 100, 1, tab.appearance.tbx_light_volume, action_tl_light_volume)
+		tab_next()
+
+		// Picture projected by the light
+		if (tl_edit.type = e_tl_type.SPOT_LIGHT)
+		{
+			var sprite = null;
+			content_text = text_get("list/none")
+			if (tl_edit.light_tex != null)
+			{
+				content_text = tl_edit.light_tex.display_name
+				sprite = tl_edit.light_tex.texture
+			}
+
+			tab_control_menu(ui_large_height)
+			draw_button_menu("timeline_editor/light_tex", e_menu.LIST, dx, dy, dw, ui_large_height, tl_edit.light_tex, content_text, action_tl_light_tex, false, sprite)
+			tab_next()
+
+			if (tl_edit.light_tex != null)
+			{
+				tab_control_dragger()
+				draw_dragger("timeline_editor/light_tex_scale", dx, dy, dragger_width, round(tl_edit.light_tex_scale * 100), .5, 1, no_limit, 100, 1, tab.appearance.tbx_light_tex_scale, action_tl_light_tex_scale)
+				tab_next()
+
+				tab_control_dragger()
+				draw_dragger("timeline_editor/light_tex_rotation", dx, dy, dragger_width, tl_edit.light_tex_rotation, .5, -no_limit, no_limit, 0, 0.1, tab.appearance.tbx_light_tex_rotation, action_tl_light_tex_rotation)
+				tab_next()
+
+				tab_control_dragger()
+				draw_dragger("timeline_editor/light_tex_speed", dx, dy, dragger_width, tl_edit.light_tex_speed, .5, -no_limit, no_limit, 0, 0.1, tab.appearance.tbx_light_tex_speed, action_tl_light_tex_speed)
+				tab_next()
+			}
+		}
+
 		return 0
 	}
-	
+
+	// Fill the shape with smoke, clouds or fog
+	if (type_is_shape(tl_edit.type) && tl_edit.type != e_tl_type.SURFACE)
+	{
+		tab_control_switch()
+		draw_button_collapse("timeline_editor/volume", collapse_map[?"timeline_editor/volume"], action_tl_volume, tl_edit.volume, "timeline_editor/volume", "timeline_editor/volume_tip")
+		tab_next()
+
+		if (tl_edit.volume && collapse_map[?"timeline_editor/volume"])
+		{
+			tab_collapse_start()
+
+			tab_control_dragger()
+			draw_dragger("timeline_editor/volume_density", dx, dy, dragger_width, round(tl_edit.volume_density * 100), .5, 0, no_limit, 100, 1, tab.appearance.tbx_volume_density, action_tl_volume_density)
+			tab_next()
+
+			tab_control_dragger()
+			draw_dragger("timeline_editor/volume_softness", dx, dy, dragger_width, round(tl_edit.volume_softness * 100), .5, 0, 100, 50, 1, tab.appearance.tbx_volume_softness, action_tl_volume_softness)
+			tab_next()
+
+			tab_control_dragger()
+			draw_dragger("timeline_editor/volume_noise", dx, dy, dragger_width, round(tl_edit.volume_noise * 100), .5, 0, 100, 70, 1, tab.appearance.tbx_volume_noise, action_tl_volume_noise)
+			tab_next()
+
+			tab_control_dragger()
+			draw_dragger("timeline_editor/volume_noise_size", dx, dy, dragger_width, tl_edit.volume_noise_size, .5, 0.5, no_limit, 12, 0.1, tab.appearance.tbx_volume_noise_size, action_tl_volume_noise_size)
+			tab_next()
+
+			tab_control_dragger()
+			draw_dragger("timeline_editor/volume_speed", dx, dy, dragger_width, tl_edit.volume_speed, .5, -no_limit, no_limit, 8, 0.1, tab.appearance.tbx_volume_speed, action_tl_volume_speed)
+			tab_next()
+
+			tab_control_dragger()
+			draw_dragger("timeline_editor/volume_emission", dx, dy, dragger_width, round(tl_edit.volume_emission * 100), .5, 0, no_limit, 0, 1, tab.appearance.tbx_volume_emission, action_tl_volume_emission)
+			tab_next()
+
+			tab_collapse_end()
+		}
+	}
+
 	if (!setting_advanced_mode)
 	{
 		// Enchanted

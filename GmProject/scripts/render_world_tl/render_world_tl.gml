@@ -67,6 +67,11 @@ function render_world_tl()
 	if ((value_inherit[e_value.ALPHA] * 1000) = 0)
 		return 0
 	
+	// Filled with a medium instead of having a surface, keep a hint of the shape in the quick renderer
+	var volumeshape = (volume && type_is_shape(type) && type != e_tl_type.SURFACE);
+	if (volumeshape && renderer_current != e_renderer.QUICK && (!render_fast_pass || render_depth_pass))
+		return 0
+
 	// Set render options
 	if (render_res_diffuse != null && render_res_diffuse.object_index = obj_resource)
 		render_apply_res(render_res_diffuse)
@@ -79,6 +84,9 @@ function render_world_tl()
 	
 	shader_blend_color = render_fast_pass ? c_white : value_inherit[e_value.RGB_MUL]
 	shader_blend_alpha = value_inherit[e_value.ALPHA]
+	
+	if (volumeshape && renderer_current = e_renderer.QUICK)
+		shader_blend_alpha *= 0.25
 	
 	if (render_mode != e_render_mode.CLICK)
 		render_set_uniform_color(e_uniform.BLEND_COLOR, shader_blend_color, shader_blend_alpha)

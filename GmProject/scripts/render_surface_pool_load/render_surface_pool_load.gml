@@ -26,6 +26,8 @@ function render_surface_pool_load(pool)
 	render_surface_lens = pool.surface_lens
 	render_surface_grain_noise = pool.surface_grain_noise
 	render_surface_samples = pool.surface_samples
+	render_surface_volume = pool.surface_volume
+	render_surface_volume_light = pool.surface_volume_light
 	render_gbuffers_cache_ready = pool.gbuffers_cache_ready
 
 	render_shadow_cache = pool.shadow_cache

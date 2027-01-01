@@ -1622,6 +1622,23 @@ function list_init(name)
 			break
 		}
 		
+		// Picture of a spot light
+		case "timeline_editor/light_tex":
+		{
+			// None
+			menu_add_item(null, text_get("list/none"))
+
+			// Add existing resources
+			for (var i = 0; i < ds_list_size(res_list.display_list); i++)
+			{
+				var res = res_list.display_list[|i];
+				if (res.texture)
+					menu_add_item(res, res.display_name, res.texture)
+			}
+
+			break
+		}
+
 		// Background sky sun texture
 		case "timeline_editor/glint/tex":
 		{

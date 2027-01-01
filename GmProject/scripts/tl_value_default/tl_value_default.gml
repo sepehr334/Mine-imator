@@ -143,6 +143,19 @@ function tl_value_default(valueid)
 		case e_value.ENV_WIND_DIRECTION: return app.env_wind_direction
 		case e_value.ENV_WIND_DIRECTIONAL_SPEED: return app.env_wind_directional_speed
 		case e_value.ENV_WIND_DIRECTIONAL_STRENGTH: return app.env_wind_directional_strength
+		case e_value.ENV_VOLUME: return app.env_volume
+		case e_value.ENV_VOLUME_COLOR: return app.env_volume_color
+		case e_value.ENV_VOLUME_DENSITY: return app.env_volume_density
+		case e_value.ENV_VOLUME_SCATTERING: return app.env_volume_scattering
+		case e_value.ENV_VOLUME_SUN: return app.env_volume_sun
+		case e_value.ENV_VOLUME_LIGHTS: return app.env_volume_lights
+		case e_value.ENV_VOLUME_AMBIENT: return app.env_volume_ambient
+		case e_value.ENV_VOLUME_HEIGHT: return app.env_volume_height
+		case e_value.ENV_VOLUME_FALLOFF: return app.env_volume_falloff
+		case e_value.ENV_VOLUME_NOISE: return app.env_volume_noise
+		case e_value.ENV_VOLUME_NOISE_SIZE: return app.env_volume_noise_size
+		case e_value.ENV_VOLUME_SPEED: return app.env_volume_speed
+		case e_value.ENV_VOLUME_DISTANCE: return app.env_volume_distance
 		case e_value.ENV_TEXTURE_ANI_SPEED: return app.env_texture_animation_speed
 		case e_value.ENV_BRIGHTNESS: return app.env_brightness
 		case e_value.PATH_OBJ:

@@ -215,6 +215,10 @@ function project_load_find_save_ids(isproject = false)
 		// Glint
 		glint_tex = save_id_find(save_id_map[?glint_tex])
 		
+		// Picture of a spot light
+		if (light_tex != null)
+			light_tex = save_id_find(save_id_map[?light_tex])
+		
 		// Set part list
 		if (part_list != null)
 			for (var i = 0; i < ds_list_size(part_list); i++)

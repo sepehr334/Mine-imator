@@ -26,6 +26,8 @@ function render_surface_pool_clear()
 	render_surface_lens = null
 	render_surface_grain_noise = null
 	render_surface_samples = null
+	render_surface_volume = null
+	render_surface_volume_light = null
 	
 	render_gbuffers_cache_ready = false
 

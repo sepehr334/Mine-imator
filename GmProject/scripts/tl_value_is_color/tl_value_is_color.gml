@@ -35,5 +35,6 @@ function tl_value_is_color(vid)
 			vid = e_value.ENV_LEAVES_DARK_OAK_COLOR ||
 			vid = e_value.ENV_LEAVES_MANGROVE_COLOR ||
 			vid = e_value.ENV_FOG_COLOR ||
+			vid = e_value.ENV_VOLUME_COLOR ||
 			vid = e_value.TEXT_OUTLINE_COLOR)
 }

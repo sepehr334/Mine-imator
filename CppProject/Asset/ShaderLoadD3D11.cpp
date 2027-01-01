@@ -3,6 +3,10 @@
 #include "Render/GraphicsApiHandler.hpp"
 #include "Render/Vertex.hpp"
 
+#include <QCoreApplication>
+#include <QCryptographicHash>
+#include <QDir>
+
 namespace CppProject
 {
     ID3D11InputLayout* Shader::d3dInputLayout[4] = { nullptr, nullptr, nullptr, nullptr };
@@ -457,6 +461,13 @@ namespace CppProject
         }
     #endif
 
+    #if RELEASE_MODE
+        // The included copies only match the included sources
+        for (const QString& sourceName : sourceDependencies)
+            if (!sourceName.startsWith(":"))
+                useCache = false;
+    #endif
+
         auto loadStage = [&](const QString& code, const QString& target, const QString& suffix, Heap<char>& dst, BoolType required)
         {
             QString path = cachePath(suffix);
@@ -465,10 +476,15 @@ namespace CppProject
             #if !RELEASE_MODE
                 return CompileCodeD3D11(code, target, path, dst);
             #else
-                if (required)
-                    WARNING("No cache found for shader: " + name);
-               
-                return false;
+                // Name the compiled copy after its code, so that an edit makes a new one
+                QString directory = QCoreApplication::applicationDirPath() + "/Data/Shaders/Compiled/";
+                QString hash = QCryptographicHash::hash((target + code).toUtf8(), QCryptographicHash::Sha1).toHex().left(12);
+                path = directory + name + "." + hash + suffix;
+                if (!QFile::exists(path))
+                {
+                    QDir().mkpath(directory);
+                    return CompileCodeD3D11(code, target, path, dst);
+                }
             #endif
             }
 
@@ -634,12 +650,11 @@ namespace CppProject
         if (!file.open(QFile::WriteOnly))
         {
             WARNING("Could not open file: " + file.errorString());
-            return false;
+            return true; // Still usable, only not saved
         }
         file.write(dst.Data(), dst.Size());
 
         return true;
 	}
-#endif
 }
 #endif

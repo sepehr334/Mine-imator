@@ -44,6 +44,7 @@ function tl_value_interpolate(valueid, p, valuestart, valueend)
 		case e_value.ENV_LEAVES_DARK_OAK_COLOR:
 		case e_value.ENV_LEAVES_MANGROVE_COLOR:
 		case e_value.ENV_FOG_COLOR:
+		case e_value.ENV_VOLUME_COLOR:
 		case e_value.ENV_FOG_OBJECT_COLOR:
 		case e_value.TEXT_OUTLINE_COLOR: return merge_color(valuestart, valueend, clamp(p, 0, 1)) // Color mix
 		case e_value.CAM_WIDTH:
@@ -78,6 +79,7 @@ function tl_value_interpolate(valueid, p, valuestart, valueend)
 		case e_value.ENV_BIOME:
 		case e_value.ENV_FOG_SHOW:
 		case e_value.ENV_WIND:
+		case e_value.ENV_VOLUME:
 		case e_value.VISIBLE:
 		case e_value.TEXTURE_OBJ:
 		case e_value.TEXTURE_MATERIAL_OBJ:

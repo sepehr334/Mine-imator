@@ -594,6 +594,70 @@ function tab_properties_environment()
 		tab_collapse_end()
 	}
 	
+	// Volumetric light
+	tab_control_switch()
+	draw_button_collapse("environment/volume", collapse_map[?"environment/volume"], action_env_volume, env_volume, "environment/volume", "environment/volume_tip")
+	tab_next()
+
+	if (env_volume && collapse_map[?"environment/volume"])
+	{
+		tab_collapse_start()
+
+		tab_control_color()
+		draw_button_color("environment/volume/color", dx, dy, dw, env_volume_color, c_white, false, action_env_volume_color)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/density", dx, dy, dragger_width, round(env_volume_density * 100), .25, 0, no_limit, 25, 1, tab.environment.tbx_volume_density, action_env_volume_density)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/scattering", dx, dy, dragger_width, round(env_volume_scattering * 100), .25, 0, 95, 60, 1, tab.environment.tbx_volume_scattering, action_env_volume_scattering)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/sun", dx, dy, dragger_width, round(env_volume_sun * 100), .5, 0, no_limit, 100, 1, tab.environment.tbx_volume_sun, action_env_volume_sun)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/lights", dx, dy, dragger_width, round(env_volume_lights * 100), .5, 0, no_limit, 100, 1, tab.environment.tbx_volume_lights, action_env_volume_lights)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/ambient", dx, dy, dragger_width, round(env_volume_ambient * 100), .25, 0, no_limit, 35, 1, tab.environment.tbx_volume_ambient, action_env_volume_ambient)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/height", dx, dy, dragger_width, env_volume_height, 1, -no_limit, no_limit, 0, 1, tab.environment.tbx_volume_height, action_env_volume_height)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/falloff", dx, dy, dragger_width, env_volume_falloff, 1, 0, no_limit, 256, 1, tab.environment.tbx_volume_falloff, action_env_volume_falloff)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/noise", dx, dy, dragger_width, round(env_volume_noise * 100), .25, 0, 100, 35, 1, tab.environment.tbx_volume_noise, action_env_volume_noise)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/noise_size", dx, dy, dragger_width, env_volume_noise_size, .5, 1, no_limit, 96, 1, tab.environment.tbx_volume_noise_size, action_env_volume_noise_size)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/speed", dx, dy, dragger_width, env_volume_speed, .25, -no_limit, no_limit, 16, 1, tab.environment.tbx_volume_speed, action_env_volume_speed)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/distance", dx, dy, dragger_width, env_volume_distance, 10, 16, no_limit, 4000, 10, tab.environment.tbx_volume_distance, action_env_volume_distance)
+		tab_next()
+
+		tab_control_dragger()
+		draw_dragger("environment/volume/quality", dx, dy, dragger_width, env_volume_quality, .25, 8, 128, 32, 1, tab.environment.tbx_volume_quality, action_env_volume_quality)
+		tab_next()
+
+		tab_collapse_end()
+	}
+
 	// Wind
 	tab_control_switch()
 	draw_button_collapse("environment/wind", collapse_map[?"environment/wind"], action_env_wind, env_wind, "environment/wind")

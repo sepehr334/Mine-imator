@@ -204,6 +204,9 @@ function render_high()
 		
 		render_high_create_gbuffers()
 		
+		// Volumetric light
+		render_high_volume_start()
+		
 		// Shadows
 		if (render_shadows)
 			render_high_shadows()
@@ -227,6 +230,10 @@ function render_high()
 		// Fog
 		if (env_fog_show && renderer_current != e_renderer.STANDARD)
 			render_high_fog(finalsurf)
+		
+		// Smoke, clouds and light beams
+		if (render_volume_enabled)
+			render_high_volume(finalsurf)
 
 		// Apply HDR effects before tonemapping (DoF, Bloom, Glow, Lens Dirt)
 		render_fx_refresh(true, true, true)

@@ -67,7 +67,8 @@ function tl_value_clamp(vid, val)
 		case e_value.ENV_LEAVES_ACACIA_COLOR:
 		case e_value.ENV_LEAVES_DARK_OAK_COLOR:
 		case e_value.ENV_LEAVES_MANGROVE_COLOR:
-		case e_value.ENV_FOG_COLOR: return clamp(val, c_black, c_white)
+		case e_value.ENV_FOG_COLOR:
+		case e_value.ENV_VOLUME_COLOR: return clamp(val, c_black, c_white)
 		case e_value.BEND_ANGLE_X:
 		case e_value.BEND_ANGLE_Y:
 		case e_value.BEND_ANGLE_Z: return clamp(val, -180, 180)
@@ -102,6 +103,17 @@ function tl_value_clamp(vid, val)
 		case e_value.ENV_FOG_HEIGHT: return clamp(val, 10, 2000)
 		case e_value.ENV_WIND_SPEED: return clamp(val, 0, 1)
 		case e_value.ENV_WIND_STRENGTH: return clamp(val, 0, no_limit)
+		case e_value.ENV_VOLUME_DENSITY: return clamp(val, 0, no_limit)
+		case e_value.ENV_VOLUME_SCATTERING: return clamp(val, 0, 0.95)
+		case e_value.ENV_VOLUME_SUN: return clamp(val, 0, no_limit)
+		case e_value.ENV_VOLUME_LIGHTS: return clamp(val, 0, no_limit)
+		case e_value.ENV_VOLUME_AMBIENT: return clamp(val, 0, no_limit)
+		case e_value.ENV_VOLUME_HEIGHT: return clamp(val, -no_limit, no_limit)
+		case e_value.ENV_VOLUME_FALLOFF: return clamp(val, 0, no_limit)
+		case e_value.ENV_VOLUME_NOISE: return clamp(val, 0, 1)
+		case e_value.ENV_VOLUME_NOISE_SIZE: return clamp(val, 1, no_limit)
+		case e_value.ENV_VOLUME_SPEED: return clamp(val, -no_limit, no_limit)
+		case e_value.ENV_VOLUME_DISTANCE: return clamp(val, 16, no_limit)
 		case e_value.ENV_TEXTURE_ANI_SPEED: return max(val, 0)
 		case e_value.ENV_BRIGHTNESS: return max(val, 0)
 		case e_value.SOUND_VOLUME: return clamp(val, 0, 1)

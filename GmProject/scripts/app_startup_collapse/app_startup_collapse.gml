@@ -38,6 +38,7 @@ function app_startup_collapse()
 	collapse_register("environment/ground")
 	collapse_register("environment/fog")
 	collapse_register("environment/wind")
+	collapse_register("environment/volume", true)
 	
 	collapse_register("frame_editor/itemslot")
 	
@@ -75,6 +76,7 @@ function app_startup_collapse()
 	
 	collapse_register("timeline_editor/inherit")
 	collapse_register("timeline_editor/glint", true)
+	collapse_register("timeline_editor/volume", true)
 	collapse_register("timeline_editor/glow", true)
 	collapse_register("timeline_editor/depth", true)
 	collapse_register("timeline_editor/mode_visibility")

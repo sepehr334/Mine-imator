@@ -144,6 +144,17 @@ function render_startup()
 			  render_surface_indirect_raydata, render_surface_reflections_raydata,
 			  render_surface_samples, render_surface_post, render_surface_specular_base, depth_near, depth_far, render_fx_index;
 
+	globalvar render_volume_enabled, render_volume_zones, render_volume_zone_matrix, render_volume_zone_shape, render_volume_zone_noise, render_volume_zone_position, render_volume_zone_color,
+			  render_surface_volume, render_surface_volume_light, render_light_tex, render_light_tex_scale, render_light_tex_angle;
+
+	render_volume_enabled = false
+	render_volume_zones = 0
+	render_surface_volume = null
+	render_surface_volume_light = null
+	render_light_tex = null
+	render_light_tex_scale = 1
+	render_light_tex_angle = 0
+
 	render_surface_pool_list = ds_list_create()
 	render_surface_pool_current = null
 

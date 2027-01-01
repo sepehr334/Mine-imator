@@ -26,6 +26,15 @@ function render_world_start_light(from, to, offset, tl)
 	{
 		render_light_fov = tl.value[e_value.LIGHT_SPOT_RADIUS]
 		render_light_spot_sharpness = tl.value[e_value.LIGHT_SPOT_SHARPNESS]
+
+		// Picture projected by the light
+		render_light_tex = null
+		if (tl.light_tex != null && instance_exists(tl.light_tex) && tl.light_tex.object_index = obj_resource && tl.light_tex.texture)
+		{
+			render_light_tex = tl.light_tex.texture
+			render_light_tex_scale = max(0.01, tl.light_tex_scale)
+			render_light_tex_angle = degtorad(tl.light_tex_rotation + tl.light_tex_speed * app.env_time / 60)
+		}
 	}
 	
 	gpu_set_ztestenable(true)

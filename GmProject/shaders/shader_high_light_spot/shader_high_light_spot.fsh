@@ -20,6 +20,10 @@ uniform float uDepthBufferSize; // static
 uniform int uShadowBlurQuality; // static
 uniform vec2 uPCSSKernel[64]; // static
 
+uniform int uLightTextureEnabled; // static
+uniform sampler2D uLightTexture; // static pass_uv
+uniform vec4 uLightTextureTransform; // static
+
 uniform vec3 uSSSRadius;
 
 uniform vec3 uCameraPosition; // static
@@ -43,6 +47,7 @@ varying vec4 vColor;
 #pragma shady: inline(common_material.SSS_TRANSLUCENCY_LIB)
 #pragma shady: inline(common_pcss.PCSS_COMMON_LIB)
 #pragma shady: inline(common_shadows.PCSS_PLANE_LIB)
+#pragma shady: inline(common_light_texture.LIGHT_TEXTURE_LIB)
 
 float getSpotDepth(vec2 coord)
 {
@@ -157,6 +162,9 @@ void main()
 				else
 					difMask = 0.0;
 				
+				if (difMask > 0.0 && uLightTextureEnabled > 0)
+					lightCol *= getLightTexture(fragCoord);
+				
 				dif *= difMask;
 				
 				// Calculate shadow
@@ -195,7 +203,7 @@ void main()
 			vec3 sphereLightDir = getSphereLightDirection(normal, uCameraPosition, vPosition, uLightPosition - vPosition, uLightSize * 0.5, roughness, sphereNormalization);
 			vec3 specular = getSpecular(normal, sphereLightDir, uCameraPosition, vPosition, specularF0, roughness) * sphereNormalization;
 			float specularStrength = uLightSpecular * (uLightRealisticFalloff > 0 ? uLightStrength : 1.0);
-			spec = uLightColor.rgb * shadow * specularStrength * dif * specular;
+			spec = (uLightTextureEnabled > 0 ? lightCol / max(uLightStrength, 0.0001) : uLightColor.rgb) * shadow * specularStrength * dif * specular;
 		}
 	}
 	

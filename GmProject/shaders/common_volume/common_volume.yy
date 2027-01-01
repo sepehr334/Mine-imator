@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"common_volume",
+  "name":"common_volume",
+  "parent":{
+    "name":"Common",
+    "path":"folders/Shaders/Common.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

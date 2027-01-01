@@ -14,6 +14,7 @@
 
 #undef __glext_h_
 #include <qopenglext.h>
+#include <QCoreApplication>
 
 #define ENABLE_OPENGL_40 1
 #define ENABLE_OPENGL_43 1
@@ -140,6 +141,12 @@ namespace CppProject
 		return it.value();
 	}
 
+	QString Shader::GetSourcePath(const QString& filename)
+	{
+		QString replaced = QCoreApplication::applicationDirPath() + "/Data/Shaders/" + filename;
+		return QFile::exists(replaced) ? replaced : ":/Shaders/" + filename;
+	}
+
 	void Shader::Load(BoolType useCache)
 	{
 		// Reload macro sources as well as compiled code after a shader edit
@@ -169,8 +176,8 @@ namespace CppProject
 			fsName = ASSETS_DIR + fsName;
 		}
 	#else // Load from memory
-		vsName = ":" + vsName;
-		fsName = ":" + fsName;
+		vsName = GetSourcePath(name + ".vsh");
+		fsName = GetSourcePath(name + ".fsh");
 	#endif
 
 		// Reset shader
@@ -330,7 +337,7 @@ namespace CppProject
 		else
 			filename = ASSETS_DIR "/Shaders/" + shaderName + extension;
 	#else
-		filename = ":/Shaders/" + shaderName + extension;
+		filename = GetSourcePath(shaderName + extension);
 	#endif
 
 		// Cache unexpanded bodies so callers still collect dependencies and detect include cycles

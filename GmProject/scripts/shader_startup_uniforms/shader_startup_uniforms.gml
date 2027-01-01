@@ -193,6 +193,27 @@ function shader_startup_uniforms()
 		"uWindSpeed",
 		"uWindStrength",
 		"uWindTerrain",
-		"uZoomAmount"
+		"uZoomAmount",
+		"uLightAngle",
+		"uLightSpot",
+		"uLightTextureEnabled",
+		"uLightTextureTransform",
+		"uVolumeBlur",
+		"uVolumeColor",
+		"uVolumeDensity",
+		"uVolumeDistance",
+		"uVolumeHeight",
+		"uVolumeNoise",
+		"uVolumeOffset",
+		"uVolumeScattering",
+		"uVolumeSteps",
+		"uVolumeTime",
+		"uVolumeZone",
+		"uVolumeZones",
+		"uVolumeZoneColor",
+		"uVolumeZoneMatrix",
+		"uVolumeZoneNoise",
+		"uVolumeZonePosition",
+		"uVolumeZoneShape"
 	]
 }

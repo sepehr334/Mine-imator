@@ -101,6 +101,21 @@ function project_reset_environment()
 	env_wind_directional_speed = 0.2
 	env_wind_directional_strength = 1.5
 	
+	env_volume = false
+	env_volume_color = c_white
+	env_volume_density = 0.25
+	env_volume_scattering = 0.6
+	env_volume_sun = 1
+	env_volume_lights = 1
+	env_volume_ambient = 0.35
+	env_volume_height = 0
+	env_volume_falloff = 256
+	env_volume_noise = 0.35
+	env_volume_noise_size = 96
+	env_volume_speed = 16
+	env_volume_distance = 4000
+	env_volume_quality = 32
+	
 	env_texture_animation_speed = 1
 	env_brightness = 1
 	

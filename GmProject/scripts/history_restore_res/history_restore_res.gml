@@ -153,6 +153,10 @@ function history_restore_res(save)
 		for (var s = 0; s < save.usage_tl_glint_tex_amount; s++)
 			with (save_id_find(save.usage_tl_glint_tex_save_id[s]))
 				glint_tex = res
+		
+		for (var s = 0; s < save.usage_tl_light_tex_amount; s++)
+			with (save_id_find(save.usage_tl_light_tex_save_id[s]))
+				light_tex = res
 
 		for (var s = 0; s < save.usage_tl_block_tex_amount; s++)
 			with (save_id_find(save.usage_tl_block_tex_save_id[s]))

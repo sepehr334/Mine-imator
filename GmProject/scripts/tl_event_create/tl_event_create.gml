@@ -229,6 +229,19 @@ function tl_event_create()
 	texture_filtering = false
 	shadows = true
 	realistic_falloff = false
+	
+	volume = false
+	volume_density = 1
+	volume_softness = 0.5
+	volume_noise = 0.7
+	volume_noise_size = 12
+	volume_speed = 8
+	volume_emission = 0
+	light_volume = 1
+	light_tex = null
+	light_tex_scale = 1
+	light_tex_rotation = 0
+	light_tex_speed = 0
 	ssao = true
 	wind = false
 	wind_terrain = true

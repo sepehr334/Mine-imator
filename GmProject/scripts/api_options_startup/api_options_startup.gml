@@ -62,6 +62,20 @@ function api_options_startup()
 
 	// Lights
 	api_option_add("object/light_realistic_falloff", action_tl_realistic_falloff, "bool")
+	api_option_add("object/light_volume", action_tl_light_volume, "number", 0, 100, 100)
+	api_option_add("object/light_texture", action_tl_light_tex, "resource")
+	api_option_add("object/light_texture_scale", action_tl_light_tex_scale, "number", 0.01, 100, 100)
+	api_option_add("object/light_texture_rotation", action_tl_light_tex_rotation, "number", -100000, 100000)
+	api_option_add("object/light_texture_speed", action_tl_light_tex_speed, "number", -100000, 100000)
+
+	// Shapes filled with smoke, clouds or fog
+	api_option_add("object/volume", action_tl_volume, "bool")
+	api_option_add("object/volume_density", action_tl_volume_density, "number", 0, 100, 100)
+	api_option_add("object/volume_softness", action_tl_volume_softness, "number", 0, 1, 100)
+	api_option_add("object/volume_noise", action_tl_volume_noise, "number", 0, 1, 100)
+	api_option_add("object/volume_noise_size", action_tl_volume_noise_size, "number", 0.5, 100000)
+	api_option_add("object/volume_speed", action_tl_volume_speed, "number", -100000, 100000)
+	api_option_add("object/volume_emission", action_tl_volume_emission, "number", 0, 100, 100)
 
 	// Texts
 	api_option_add("object/text_3d", action_tl_text_3d, "bool")
@@ -263,6 +277,7 @@ function api_options_startup()
 
 	// Environment
 	api_option_add("environment/ground_block", action_env_ground_slot, "ground")
+	api_option_add("environment/volume_quality", action_env_volume_quality, "number", 8, 128)
 	api_option_add("environment/ground_texture", action_env_ground_tex, "resource")
 	api_option_add("environment/clouds_mode", action_env_sky_clouds_mode, "name", [ "normal", "flat", "faded" ])
 	api_option_add("environment/clouds_size_xy", action_env_sky_clouds_size_xy, "number", 1, 100000)

@@ -338,6 +338,14 @@ function render_high_shadows()
 			
 			#endregion
 			
+			// Add the visible beam
+			if (render_volume_enabled && light_volume > 0)
+			{
+				var beamlight = id;
+				with (app)
+					render_high_volume_light(beamlight, true)
+			}
+			
 			// Add diffuse/specular
 			gpu_set_blendmode(bm_add)
 			
@@ -360,6 +368,21 @@ function render_high_shadows()
 	
 	#endregion
 	
+	// Visible glow around shadowless point lights
+	if (render_volume_enabled)
+	{
+		for (var i = 0; i < ds_list_size(render_shadowless_point_list); i++)
+		{
+			var glowlight = render_shadowless_point_list[|i];
+			if (glowlight.light_volume <= 0)
+				continue
+
+			render_world_start_light(glowlight.world_pos, point3D_add(glowlight.world_pos, vec3(0, 1, 0)), point3D(0), glowlight)
+			render_world_done()
+			render_high_volume_light(glowlight, false)
+		}
+	}
+
 	// Render shadowless point lights
 	render_high_shadows_shadowless()
 	

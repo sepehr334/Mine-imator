@@ -6,6 +6,12 @@ function api_option_supported(name, tl)
 {
 	var type = tl.type;
 
+	if (string_copy(name, 1, 6) = "volume")
+		return (type_is_shape(type) && type != e_tl_type.SURFACE)
+
+	if (string_copy(name, 1, 13) = "light_texture")
+		return (type = e_tl_type.SPOT_LIGHT)
+
 	if (string_copy(name, 1, 6) = "light_")
 		return (type = e_tl_type.POINT_LIGHT || type = e_tl_type.SPOT_LIGHT)
 

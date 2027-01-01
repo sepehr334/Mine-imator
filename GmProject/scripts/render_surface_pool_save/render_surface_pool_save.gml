@@ -30,6 +30,8 @@ function render_surface_pool_save()
 	pool.surface_lens = render_surface_lens
 	pool.surface_grain_noise = render_surface_grain_noise
 	pool.surface_samples = render_surface_samples
+	pool.surface_volume = render_surface_volume
+	pool.surface_volume_light = render_surface_volume_light
 	pool.gbuffers_cache_ready = render_gbuffers_cache_ready
 
 	pool.sun_cascades = render_cascades

@@ -61,6 +61,9 @@ namespace CppProject
 		BoolType LoadShadyMacro(QString shaderName, QString macroName, QString extension,
 			QString& code, QStringList includeStack);
 
+		// Returns the path of a replaced shader source in the data folder, or the included one.
+		static QString GetSourcePath(const QString& filename);
+
 		// Returns whether the shader is successfully loaded.
 		BoolType IsLoaded() const;
 
