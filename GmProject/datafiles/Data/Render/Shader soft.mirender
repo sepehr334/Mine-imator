@@ -1,0 +1,67 @@
+{
+    "format":  35,
+    "created_in":  "2.1",
+    "render":  {
+                   "standard":  {
+                                    "ssao":  true,
+                                    "ssao_blur_passes":  3,
+                                    "shadows":  true,
+                                    "shadows_blur_quality":  30,
+                                    "shadows_sun_cascades":  3,
+                                    "shadows_sun_buffer_size":  4096,
+                                    "shadows_spot_buffer_size":  1024,
+                                    "shadows_point_buffer_size":  512,
+                                    "glow":  true,
+                                    "aa":  true,
+                                    "aa_power":  1,
+                                    "dof_quality":  16,
+                                    "dof_realistic_blur":  true,
+                                    "motion_blur_quality":  8
+                                },
+                   "realistic":  {
+                                     "samples":  32,
+                                     "ssao":  true,
+                                     "ssao_blur_passes":  4,
+                                     "shadows":  true,
+                                     "shadows_blur_quality":  20,
+                                     "shadows_sun_cascades":  3,
+                                     "shadows_sun_buffer_size":  4096,
+                                     "shadows_spot_buffer_size":  1024,
+                                     "shadows_point_buffer_size":  512,
+                                     "shadows_jittered":  false,
+                                     "shadows_transparent":  true,
+                                     "subsurface_samples":  12,
+                                     "indirect":  true,
+                                     "indirect_precision":  0.5,
+                                     "indirect_resolution":  1,
+                                     "indirect_bounces":  2,
+                                     "reflections":  true,
+                                     "reflections_precision":  0.6,
+                                     "reflections_resolution":  1,
+                                     "reflections_bounces":  1,
+                                     "glow":  true,
+                                     "aa":  true,
+                                     "aa_mode":  0,
+                                     "aa_power":  1,
+                                     "dof_quality":  16
+                                 },
+                   "specialeffects":  {
+                                          "ssao_radius":  14,
+                                          "ssao_power":  0.8,
+                                          "glow_radius":  1.5,
+                                          "glow_intensity":  0.9,
+                                          "tonemapper":  8,
+                                          "exposure":  1.35,
+                                          "shadows_blur_size":  2.4,
+                                          "subsurface_backlight_strength":  2.5,
+                                          "indirect_strength":  2.2
+                                      },
+                   "materials":  {
+                                     "block_emissive":  2,
+                                     "block_subsurface":  6,
+                                     "water_reflections":  true,
+                                     "water_roughness":  0.1,
+                                     "water_wave_strength":  0.15
+                                 }
+               }
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"bbmodel_save_shapes",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"bbmodel_save_shapes",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

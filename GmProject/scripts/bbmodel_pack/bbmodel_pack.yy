@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"bbmodel_pack",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"bbmodel_pack",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

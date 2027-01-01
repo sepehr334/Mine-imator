@@ -2,6 +2,17 @@
 
 function action_res_model_load(fn)
 {
+	// Models from other programs are converted first
+	if (!history_undo && !history_redo && string_lower(filename_ext(fn)) = ".bbmodel")
+	{
+		fn = bbmodel_convert(fn)
+		if (fn = "")
+		{
+			error("error/load_model")
+			return 0
+		}
+	}
+
 	if (history_undo)
 	{
 		with (history_data)

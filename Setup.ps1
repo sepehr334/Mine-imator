@@ -364,6 +364,8 @@ function Invoke-MsysBash {
     # which must not shadow Visual Studio's linker.
     $bashCommand =
         "set -e; export PATH=`"`$PATH:/usr/bin:/bin`"; " +
+        # A make of another program doesn't know the paths of MSYS2
+        "make() { /usr/bin/make `"`$@`"; }; " +
         "cd '$msysWorkingDirectory'; $normalizedCommand"
 
     $bashCommand | & $bashExecutable -s

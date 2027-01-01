@@ -48,6 +48,7 @@ function api_import_asset(map)
 		case ".litematic":
 		case ".blocks":
 		case ".mimodel":
+		case ".bbmodel":
 		case ".json":
 		case ".mp3":
 		case ".wav":

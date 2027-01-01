@@ -87,6 +87,19 @@ function asset_load(fn = "")
 			action_lib_scenery_load(fn)
 			return true
 		
+		case ".bbmodel":
+		{
+			log("Converting Blockbench model", fn)
+			fn = bbmodel_convert(fn)
+			if (fn = "")
+			{
+				error("error/load_model")
+				return false
+			}
+			action_res_model_load(fn)
+			return true
+		}
+		
 		case ".mimodel":
 		case ".json":
 			log("Opening model", fn)
