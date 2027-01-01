@@ -1,0 +1,70 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [custom-build]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 350
+    env:
+      DEV_DIR: C:\Dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Perl
+        shell: pwsh
+        run: |
+          if (-not (Test-Path C:\Strawberry\perl\bin\perl.exe)) {
+            choco install strawberryperl -y --no-progress
+          }
+          'C:\Strawberry\perl\bin' | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Restore Qt
+        id: qt
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\Dev
+          key: dev-win64-${{ hashFiles('Setup.ps1', 'WinUtils.ps1') }}
+
+      - name: Build Qt and unpack libraries
+        if: steps.qt.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          ./Setup.ps1 Qt
+          Remove-Item C:\Dev\Qt\5.15.19\build -Recurse -Force
+
+      - name: Save Qt
+        if: steps.qt.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: C:\Dev
+          key: ${{ steps.qt.outputs.cache-primary-key }}
+
+      - name: Build Mine-imator
+        shell: pwsh
+        run: ./Setup.ps1 Release
+
+      - name: Check output
+        shell: pwsh
+        run: |
+          $exe = Get-Item install/Mine-imator/Mine-imator.exe
+          "{0:N1} MB  {1}" -f ($exe.Length / 1MB), (Get-FileHash $exe).Hash
+          Copy-Item LICENSE, THIRD_PARTY_NOTICES.md install/Mine-imator/
+          Copy-Item LICENSES install/Mine-imator/ -Recurse -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mine-imator-2.1-test-win64
+          path: install/Mine-imator
+          if-no-files-found: error
+          retention-days: 14
