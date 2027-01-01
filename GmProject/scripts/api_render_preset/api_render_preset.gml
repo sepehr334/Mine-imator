@@ -16,6 +16,9 @@ function api_render_preset(map)
 	}
 
 	if (is_undefined(render_preset_map[?preset]))
+		preset += ".mirender"
+	
+	if (is_undefined(render_preset_map[?preset]))
 		return api_error("Unknown render preset \"" + preset + "\"")
 
 	renderer_edit = renderer

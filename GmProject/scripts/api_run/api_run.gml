@@ -68,6 +68,7 @@ function api_run(json)
 				case "set_path":			api_set_path(map); break
 				case "load_keyframes":		api_load_keyframes(map); break
 				case "walk":				api_walk(map); break
+				case "edit_keyframes":		api_edit_keyframes(map); break
 				case "marker":				api_marker(map); break
 				case "get_settings":		api_get_settings(); break
 				case "undo":				api_undo(map, false); break

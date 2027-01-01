@@ -1586,6 +1586,7 @@
     {"id":{"name":"text_arabic_font_load","path":"scripts/text_arabic_font_load/text_arabic_font_load.yy",},},
     {"id":{"name":"text_has_rtl","path":"scripts/text_has_rtl/text_has_rtl.yy",},},
     {"id":{"name":"text_shape","path":"scripts/text_shape/text_shape.yy",},},
+    {"id":{"name":"api_edit_keyframes","path":"scripts/api_edit_keyframes/api_edit_keyframes.yy",},},
     {"id":{"name":"app_event_create","path":"scripts/app_event_create/app_event_create.yy",},},
     {"id":{"name":"app_event_draw","path":"scripts/app_event_draw/app_event_draw.yy",},},
     {"id":{"name":"app_event_game_end","path":"scripts/app_event_game_end/app_event_game_end.yy",},},

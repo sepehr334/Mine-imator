@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_edit_keyframes",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_edit_keyframes",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

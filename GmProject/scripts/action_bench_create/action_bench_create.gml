@@ -131,6 +131,8 @@ function action_bench_create(button = e_bench_button.CREATE)
 			hobj.spawn_amount = 0
 			hobj.open_editor = (button = e_bench_button.EDIT || button = e_bench_button.CREATE_AND_EDIT)
 			hobj.value_default = []
+			hobj.api_value_ids = []
+			hobj.api_values = []
 			hobj.parent_save_id = save_id_get(app)
 			hobj.scenery_res_id = null
 			hobj.place_block_save = null
@@ -449,6 +451,14 @@ function action_bench_create(button = e_bench_button.CREATE)
 					tl_value_copy_vec3(e_value.POS_X, value, value_default)
 					tl_value_copy_vec3(e_value.ROT_X, value, value_default)
 					tl_value_copy_vec3(e_value.SCA_X, value, value_default)
+					
+					// Values given to the API
+					for (var v = 0; v < array_length(history_data.api_value_ids); v++)
+					{
+						var vid = history_data.api_value_ids[v];
+						value_default[vid] = tl_value_find_save_id(vid, null, history_data.api_values[v])
+						value[vid] = value_default[vid]
+					}
 				}
 			}
 		}

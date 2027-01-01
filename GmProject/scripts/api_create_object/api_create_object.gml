@@ -225,7 +225,29 @@ function api_create_object(map)
 		action_tl_name(value_get_string(map[?"name"]))
 	}
 
-	api_apply_values(tl, pairs)
+	if (tab != null)
+	{
+		// Saved in the creation too, and without adding a keyframe
+		for (var i = 0; i < array_length(pairs); i++)
+		{
+			var pair, val;
+			pair = pairs[i]
+			val = tl_value_clamp(pair[0], pair[1])
+			tl.value[pair[0]] = val
+			tl.value_default[pair[0]] = val
+			hobj.api_value_ids[i] = pair[0]
+			hobj.api_values[i] = tl_value_get_save_id(pair[0], val)
+		}
+		
+		with (tl)
+			update_matrix = true
+		
+		tl_update_matrix()
+		project_update_counts()
+	}
+	else
+		api_apply_values(tl, pairs)
+	
 	api_select(tl)
 	tl_update_list()
 

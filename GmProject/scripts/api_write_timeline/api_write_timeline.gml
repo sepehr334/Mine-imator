@@ -22,6 +22,7 @@ function api_write_timeline(tl, objname = null)
 		}
 
 		json_save_var("position", tl_value_get_vec3(e_value.POS_X))
+		json_save_var("world_position", world_pos)
 		json_save_var("rotation", tl_value_get_vec3(e_value.ROT_X))
 		json_save_var("scale", tl_value_get_vec3(e_value.SCA_X))
 		json_save_var_bool("animated", animated)
@@ -31,6 +32,9 @@ function api_write_timeline(tl, objname = null)
 		for (var k = 0; k < ds_list_size(keyframe_list); k++)
 			json_save_array_value(keyframe_list[|k].position)
 		json_save_array_done()
+
+		if (type = e_tl_type.PATH)
+			json_save_var("path_length", path_length)
 
 		if (part_list != null && ds_list_size(part_list) > 0)
 		{
