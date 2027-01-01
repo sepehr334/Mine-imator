@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_write_asset",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_write_asset",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

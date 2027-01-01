@@ -17,6 +17,10 @@ function api_list_assets(map)
 		case "block":			list = bench_settings.block_picker.list; break
 		case "value":			list = value_name_list; break
 		case "transition":		list = transition_list; break
+		case "trim_pattern":	list = minecraft_armor_trim_pattern_list; break
+		case "trim_material":	list = minecraft_armor_trim_material_list; break
+		case "banner_pattern":	list = minecraft_pattern_list; break
+		case "particle":		break
 		case "item":			break
 		case "biome":			break
 		default:				return api_error("Unknown kind of asset \"" + kind + "\"")
@@ -38,6 +42,11 @@ function api_list_assets(map)
 			for (var i = 0; i < ds_list_size(list); i++)
 				amount = api_list_add(list[|i], search, amount, limit)
 		}
+	}
+	else if (kind = "particle")
+	{
+		for (var i = 0; i < ds_list_size(particle_template_list); i++)
+			amount = api_list_add(particle_template_list[|i].name, search, amount, limit)
 	}
 	else
 	{

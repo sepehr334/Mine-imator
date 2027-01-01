@@ -23,6 +23,71 @@ function api_option_parse(name, option, val)
 			return val * option[4]
 		}
 
+		case "text":
+		{
+			if (!is_string(val) || val = "")
+				return api_error(name + " must be a text")
+
+			return val
+		}
+
+		case "bool3":
+		{
+			var flags = [ false, false, false ];
+			for (var a = X; a <= Z; a++)
+			{
+				var flag = val;
+				if (!is_bool(val) && ds_list_valid(val) && ds_list_size(val) = 3)
+					flag = val[|a]
+
+				if (!is_bool(flag))
+					return api_error(name + " must be true, false or a list of three of them")
+
+				flags[a] = (flag ? true : false)
+			}
+
+			return flags
+		}
+
+		case "particle_template":
+		{
+			if (!is_string(val) || is_undefined(particle_template_map[?val]))
+				return api_error(name + " has an unknown sprite. See list_assets with the kind particle")
+
+			return val
+		}
+
+		case "particle_source":
+		{
+			if (val = "sheet")
+				return particle_sheet
+
+			if (val = "template")
+				return particle_template
+
+			var src = api_find_timeline(val);
+			if (src = null)
+				return null
+
+			if (src.part_of != null || src.type >= e_temp_type.amount || src.type = e_tl_type.PARTICLE_SPAWNER || src.type = e_tl_type.SCENERY)
+				return api_error("This type of object can't be used as a particle")
+
+			return src
+		}
+
+		case "particle_texture":
+		case "particle_pack":
+		{
+			if (val = "default")
+				return project_pack_res
+
+			var sheet = (is_string(val) ? save_id_find(val) : null);
+			if (sheet = null || sheet.object_index != obj_resource || (sheet.type != e_res_type.PACK && (option[1] = "particle_pack" || sheet.type != e_res_type.PARTICLE_SHEET)))
+				return api_error(name + " must be default or the id of a pack" + (option[1] = "particle_pack" ? "" : " or particle sheet"))
+
+			return sheet
+		}
+
 		case "vec3":
 		{
 			var vec = api_get_vec3(val, null);

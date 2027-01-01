@@ -8,6 +8,7 @@ function api_get_object(map)
 
 	api_reply_start()
 	api_write_timeline(tl, "object")
+	api_write_asset(tl)
 
 	// Only values that differ from the defaults are included
 	project_save_values("values", tl.value, value_default)

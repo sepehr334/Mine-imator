@@ -3,21 +3,13 @@
 
 function api_update_object(map)
 {
-	var tl, newname, newparent, par, hidden, pairs, state;
+	var tl, newname, newparent, par, hidden, pairs;
 	tl = api_get_timeline(map)
 	if (tl = null)
 		return null
 	
 	pairs = api_parse_values(map[?"values"])
-	state = null
-	
-	if (ds_map_valid(map[?"state"]))
-	{
-		if (tl.part_of != null || (tl.type != e_tl_type.CHARACTER && tl.type != e_tl_type.EQUIPMENT))
-			return api_error("Only the state of characters and equipment can be changed")
-		
-		state = api_get_state(mc_assets.model_name_map[?tl.temp.model_name], map[?"state"])
-	}
+	api_change_asset(tl, map, false)
 	
 	if (api_error_text != "")
 		return null
@@ -55,12 +47,7 @@ function api_update_object(map)
 	if (hidden != tl.hide)
 		action_tl_hide(tl)
 	
-	if (state != null)
-	{
-		temp_edit = tl.temp
-		obj_edit = tl.temp
-		action_lib_model_state(state)
-	}
+	api_change_asset(tl, map, true)
 	
 	api_apply_values(tl, pairs)
 	tl_update_matrix()
