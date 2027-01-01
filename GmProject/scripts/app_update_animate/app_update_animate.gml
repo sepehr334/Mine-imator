@@ -193,6 +193,10 @@ function app_update_animate(temppose = false, restoreenv = null)
 			break
 	}
 	
+	// Camera chosen by an API render
+	if (api_render_active && api_render_camera_custom)
+		timeline_camera = api_render_camera
+	
 	// Invalidate camera effects
 	tl_camera_effects_reset()
 	

@@ -61,15 +61,11 @@ function api_render(map, movie)
 	if (!directory_exists_lib(filename_dir(fn)))
 		return api_error("The folder of the file could not be created")
 
-	// Select the camera to make it the active one
 	if (!movie)
 		timeline_marker = max(0, round(value_get_real(map[?"frame"], timeline_marker)))
 
-	api_select(cam)
+	api_select(null)
 	api_seek(timeline_marker)
-
-	if (!movie && camname = "work")
-		timeline_camera = null
 
 	// Restored after the render
 	api_render_width = project_video_width
@@ -77,7 +73,14 @@ function api_render(map, movie)
 	api_render_region_start = timeline_region_start
 	api_render_region_end = timeline_region_end
 	api_render_file = fn
+	api_render_camera = cam
+	api_render_camera_custom = (camname != "")
 	api_render_active = true
+	
+	// Used by app_update_animate for the following frames
+	if (api_render_camera_custom)
+		timeline_camera = cam
+	
 	project_video_width = width
 	project_video_height = height
 

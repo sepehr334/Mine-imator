@@ -56,8 +56,14 @@ function tl_value_set(vid = undefined, val = undefined, add = false, mul = false
 	{
 		// Add keyframes
 		for (var k = 0; k < history_data.kf_add_amount; k++)
+		{
 			with (save_id_find(history_data.kf_add_tl_save_id[k]))
-				tl_keyframe_add(history_data.kf_add_pos[k])
+			{
+				var newkf = tl_keyframe_add(history_data.kf_add_pos[k]);
+				for (var v = 0; v < e_value.amount; v++)
+					newkf.value[v] = tl_value_find_save_id(v, null, history_data.kf_add_value[k, v])
+			}
+		}
 		
 		// Restore keyframes
 		for (var k = 0; k < history_data.kf_set_amount; k++)

@@ -91,6 +91,13 @@ function api_create_object(map)
 			return api_error("The asset must be the id of an imported model")
 	}
 
+	else if (tab = e_bench_tab.TEXT && value_get_string(map[?"font"]) != "")
+	{
+		res = save_id_find(value_get_string(map[?"font"]))
+		if (res = null || res.object_index != obj_resource || res.type != e_res_type.FONT)
+			return api_error("The font must be the id of an imported font")
+	}
+	
 	var par, pos, rot, sca, pairs;
 	par = app
 	if (value_get_string(map[?"parent"]) != "")
@@ -133,7 +140,10 @@ function api_create_object(map)
 		else if (tab = e_bench_tab.ITEM)
 			action_bench_item_slot(slot)
 		else if (tab = e_bench_tab.TEXT)
+		{
 			bench_settings.text = value_get_string(map[?"text"])
+			bench_settings.text_font = (res != null ? res : project_pack_res)
+		}
 		else if (tab = e_bench_tab.MODEL)
 			action_bench_model(res)
 

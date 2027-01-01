@@ -4,6 +4,7 @@
 function api_run(json)
 {
 	var map, command, busy, undobefore, undosteps;
+	command = ""
 	api_running = true
 	api_error_text = ""
 	api_busy_text = ""
@@ -71,6 +72,8 @@ function api_run(json)
 	}
 
 	undosteps = max(0, (history_amount - history_pos) - undobefore)
+	if (command = "redo")
+		undosteps = 0
 
 	// Discard an unfinished answer
 	if (api_error_text != "" && api_reply_active)

@@ -71,6 +71,11 @@ function tl_value_set_start(script, combine, refreshscene = true)
 				history_data.kf_add_tl_save_id[history_data.kf_add_amount] = save_id_get(timeline)
 				history_data.kf_add_index[history_data.kf_add_amount] = ds_list_find_index(timeline.keyframe_list, id)
 				history_data.kf_add_pos[history_data.kf_add_amount] = position
+				
+				// Save the other values too, the marker may be elsewhere on redo
+				for (var v = 0; v < e_value.amount; v++)
+					history_data.kf_add_value[history_data.kf_add_amount, v] = tl_value_get_save_id(v, value[v])
+				
 				history_data.kf_add_amount++
 			}
 			

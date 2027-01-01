@@ -56,7 +56,18 @@ function action_tl_keyframe_create(timeline, position)
 		}
 		
 		if (!history_redo)
+		{
 			hobj.kf_index = ds_list_find_index(tl.keyframe_list, kf)
+			
+			// Save the values, the marker may be elsewhere on redo
+			for (var v = 0; v < e_value.amount; v++)
+				hobj.kf_value[v] = tl_value_get_save_id(v, kf.value[v])
+		}
+		else
+		{
+			for (var v = 0; v < e_value.amount; v++)
+				kf.value[v] = tl_value_find_save_id(v, null, history_data.kf_value[v])
+		}
 	}
 	
 	tl_update_length()
