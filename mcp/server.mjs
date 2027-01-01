@@ -9,6 +9,8 @@ import http from 'node:http';
 import { register } from './studio.mjs';
 import { registerDirector } from './director.mjs';
 import { registerMotion } from './motion.mjs';
+import { registerContact } from './contact.mjs';
+import { registerFilm } from './film.mjs';
 
 const APP_DIR = process.env.MINEIMATOR_DIR;
 const WAIT_BUSY_MS = 200_000; // Large projects take minutes to load
@@ -250,8 +252,10 @@ tool('render_frames', 'Renders several frames in a small size and shows them tog
 command('cancel_render', 'cancel_render', 'Stops the running render.', {});
 
 register({ tool, call, str, num, bool, vec, map, id, appDir: APP_DIR ?? '' });
-registerDirector({ tool, call, str, num, bool, vec, map, id, appDir: APP_DIR ?? '' });
+const rig = registerDirector({ tool, call, str, num, bool, vec, map, id, appDir: APP_DIR ?? '' });
 registerMotion({ tool, call, str, num, bool, vec, map, id, appDir: APP_DIR ?? '' });
+registerContact({ tool, call, str, num, bool, id, rig });
+registerFilm({ tool, call, str, num, bool });
 
 tool('run_steps', 'Runs several tools in order with one request, and stops at the first error. Use it to build a whole scene quickly. Text like $1.object.id in the arguments is replaced by that part of the answer of step 1.', {
 	steps: { type: 'array', minItems: 1, maxItems: 100, items: { type: 'object', required: ['tool'], properties: { tool: str('Name of the tool'), args: map('Arguments of the tool') } } },

@@ -203,9 +203,7 @@ export function registerDirector({ tool, call, str, num, bool, vec, map, id }) {
 		};
 	}, READ);
 
-	tool('setup_ik', 'Adds IK controls to the arms or legs of a character, so that a hand or foot stays on a place or follows an object while the body moves.', {
-		id, limbs: { type: 'array', items: { type: 'string', enum: Object.keys(LIMBS) }, minItems: 1 },
-	}, ['id', 'limbs'], async ({ id: who, limbs }) => {
+	const addIk = async ({ id: who, limbs }) => {
 		const scene = await loadScene();
 		const root = await scene.find(who);
 		const have = await limbsOf(scene, root);
@@ -237,7 +235,10 @@ export function registerDirector({ tool, call, str, num, bool, vec, map, id }) {
 			}
 		}
 		return { ok: true, added: made, had_ik: limbs.filter((l) => !todo.includes(l)) };
-	});
+	};
+	tool('setup_ik', 'Adds IK controls to the arms or legs of a character, so that a hand or foot stays on a place or follows an object while the body moves.', {
+		id, limbs: { type: 'array', items: { type: 'string', enum: Object.keys(LIMBS) }, minItems: 1 },
+	}, ['id', 'limbs'], addIk);
 	tool('move_limb', 'Moves a hand or foot that has IK to a place, another object, or a distance from where it is, for example to grab a cup or put a hand on a table. The arm or leg bends by itself.', {
 		id, limb: { type: 'string', enum: Object.keys(LIMBS) }, to: { ...place, description: 'Object to reach, or a point [x, y, z] in the world' }, offset: vec('Distance from that place, or from the place it has now'),
 		frame: num('Frame to arrive on'), transition: ease, control: { type: 'string', enum: ['hand', 'elbow'], description: 'elbow moves the control that decides where the elbow or knee points' },
@@ -512,4 +513,5 @@ export function registerDirector({ tool, call, str, num, bool, vec, map, id }) {
 		if (!trial) await call('set_options', { target: 'render', renderer: 'realistic', options: { subsurface_samples: samples, subsurface_backlight_strength: backlight } });
 		return { ok: true, values, note: trial ? 'Light from behind shows in every render. The soft blur on the skin only shows in the realistic renderer, which is locked in this trial version until the user enters a key in the app' : 'Render with the realistic renderer to see it' };
 	});
+	return { loadScene, limbsOf, addIk: (who, limbs) => addIk({ id: who, limbs }) };
 }

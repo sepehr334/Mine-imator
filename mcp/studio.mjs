@@ -255,7 +255,7 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 		return { ok: true, transition };
 	});
 	tool('load_keyframes', 'Adds the animation of a .miframes file to an object.', { id, path: str('Full path of the .miframes file'), frame: num('Frame to start on') }, ['id', 'path'], (a) => call('load_keyframes', a));
-	tool('walk_character', 'Walks or runs a character to a place with the movement cycle of the app, facing where it goes.', {
+	tool('walk_character', 'Walks or runs a character to a place with the movement cycle of the app, facing where it goes. Quick, for characters in the background: the feet slide. Use walk_steps when the picture should look natural.', {
 		id, to: vec('Place to go to'), from: vec('Starting place, where the character is by default'), start: num('First frame'), end: num('Last frame, chosen from the distance by default'),
 		style: { type: 'string', enum: ['walk', 'run'] },
 	}, ['id', 'to', 'start'], async ({ id: who, to, from, start, end, style = 'walk' }) => {
