@@ -1,3 +1,4 @@
+import { SHADER_RENDER } from './motion.mjs';
 // Tools that combine several API requests: acting, cameras, lights, weather, materials and sound.
 import path from 'node:path';
 
@@ -183,6 +184,8 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 		if (preset) await call('render_preset', { preset });
 		const extra = preset ? options : plain;
 		if (extra) await call('set_options', { target: 'render', options: extra });
+		// The preset leaves bounced light weak and the look close to the standard renderer
+		if (quality === 'high' || quality === 'cinematic') await call('set_options', { target: 'render', renderer: 'realistic', options: { ...SHADER_RENDER, samples: quality === 'high' ? 32 : 64 } });
 		return { ok: true, quality };
 	});
 
