@@ -68,3 +68,35 @@ jobs:
           path: install/Mine-imator
           if-no-files-found: error
           retention-days: 14
+
+      - name: Launch test
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory smoke | Out-Null
+          Copy-Item install/Mine-imator smoke/app -Recurse
+          $dir = (Resolve-Path smoke/app).Path
+          $p = Start-Process "$dir\Mine-imator.exe" -WorkingDirectory $dir -PassThru
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          foreach ($s in 15, 45) {
+            Start-Sleep $s
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size)
+            $bmp.Save("$PWD\smoke\screen-$s.png")
+          }
+          $p.Refresh()
+          "exited: $($p.HasExited)  title: $($p.MainWindowTitle)  responding: $($p.Responding)"
+          Get-ChildItem smoke/app, $env:LOCALAPPDATA, $env:APPDATA -Recurse -Filter *log*.txt -ErrorAction SilentlyContinue |
+            Where-Object FullName -match 'Mine|smoke' | ForEach-Object { "== $($_.FullName)"; Get-Content $_.FullName -Tail 60; Copy-Item $_.FullName smoke/ }
+          $failed = $p.HasExited
+          if (-not $failed) { Stop-Process -Id $p.Id -Force }
+          if ($failed) { throw "Mine-imator exited with code $($p.ExitCode)" }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-test
+          path: |
+            smoke/*.png
+            smoke/*.txt
+          retention-days: 14
