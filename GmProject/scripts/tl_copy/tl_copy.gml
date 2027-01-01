@@ -5,6 +5,7 @@ function tl_copy(to)
 	to.keyframe_value_cache_valid = false
 
 	to.type = type
+	to.modifier_type = modifier_type
 	to.name = name
 	to.temp = temp
 	to.has_temp = has_temp
@@ -15,10 +16,18 @@ function tl_copy(to)
 	to.lock = lock
 	to.hide = hide
 	to.ghost = ghost
+	to.audio_spatial = audio_spatial
+	to.audio_radius = audio_radius
+	to.audio_falloff = audio_falloff
+	to.video_start = video_start
+	to.video_volume = video_volume
+	to.video_loop = video_loop
+	to.video_spatial = video_spatial
 	
 	to.lock_bend = lock_bend
 	to.part_mixing_shapes = part_mixing_shapes
 	to.parent = parent
+	to.modifier_parent = modifier_parent
 	to.tree_extend = tree_extend
 	
 	if (object_index = obj_timeline)
@@ -63,6 +72,10 @@ function tl_copy(to)
 	to.glow = glow
 	to.glow_texture = glow_texture
 	to.only_render_glow = only_render_glow
+	to.volumetric_fog = volumetric_fog
+	to.volumetric_fog_override = volumetric_fog_override
+	to.volumetric_fog_density = volumetric_fog_density
+	to.volumetric_fog_edge = volumetric_fog_edge
 	
 	to.blend_mode = blend_mode
 	to.alpha_mode = alpha_mode
@@ -73,18 +86,6 @@ function tl_copy(to)
 	to.texture_filtering = texture_filtering
 	to.shadows = shadows
 	to.realistic_falloff = realistic_falloff
-	to.volume = volume
-	to.volume_density = volume_density
-	to.volume_softness = volume_softness
-	to.volume_noise = volume_noise
-	to.volume_noise_size = volume_noise_size
-	to.volume_speed = volume_speed
-	to.volume_emission = volume_emission
-	to.light_volume = light_volume
-	to.light_tex = light_tex
-	to.light_tex_scale = light_tex_scale
-	to.light_tex_rotation = light_tex_rotation
-	to.light_tex_speed = light_tex_speed
 	to.ssao = ssao
 	to.wind = wind
 	to.wind_terrain = wind_terrain

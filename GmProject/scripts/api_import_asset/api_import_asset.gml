@@ -16,7 +16,15 @@ function api_import_asset(map)
 		case ".png":
 		case ".jpg":
 		case ".jpeg":
+		case ".mp4":
+		case ".mov":
+		case ".mkv":
+		case ".webm":
+		case ".avi":
 		{
+			if (media_is_video(fn) && kind != "texture")
+				return api_error("A video needs the kind texture")
+
 			if (kind = "skin")
 				restype = e_res_type.SKIN
 			else if (kind = "texture")

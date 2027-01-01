@@ -222,6 +222,10 @@ function render_high()
 		
 		// Composite current effects, avoid render surf 0 going forward
 		finalsurf = render_high_lighting(ssaosurf)
+
+		// God rays
+		if (env_godray_show && env_sunlight_strength > 0 && env_sunlight_color_final != c_black)
+			render_high_godray(finalsurf)
 		
 		// Reflections
 		if (render_reflections)
@@ -231,9 +235,11 @@ function render_high()
 		if (env_fog_show && renderer_current != e_renderer.STANDARD)
 			render_high_fog(finalsurf)
 		
-		// Smoke, clouds and light beams
+		// Haze and light beams
 		if (render_volume_enabled)
 			render_high_volume(finalsurf)
+		
+		render_volumetric_fog(finalsurf, render_surface_depth)
 
 		// Apply HDR effects before tonemapping (DoF, Bloom, Glow, Lens Dirt)
 		render_fx_refresh(true, true, true)
@@ -316,7 +322,7 @@ function render_high()
 		render_high_samples_unpack(hdrsamples)
 		finalsurf = render_target
 	}
-	
+
 	// Apply basic post-process effects
 	if (!render_pass)
 	{

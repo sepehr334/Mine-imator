@@ -30,6 +30,7 @@ function api_create_object(map)
 		case "audio":			tab = e_bench_tab.AUDIO_TRACK; break
 		case "point_light":		tab = e_bench_tab.LIGHT_SOURCE; lighttype = e_tl_type.POINT_LIGHT; break
 		case "spot_light":		tab = e_bench_tab.LIGHT_SOURCE; lighttype = e_tl_type.SPOT_LIGHT; break
+		case "area_light":		tab = e_bench_tab.LIGHT_SOURCE; lighttype = e_tl_type.AREA_LIGHT; break
 		case "cube":			tab = e_bench_tab.SHAPE; shapetype = e_shape_type.CUBE; break
 		case "cone":			tab = e_bench_tab.SHAPE; shapetype = e_shape_type.CONE; break
 		case "cylinder":		tab = e_bench_tab.SHAPE; shapetype = e_shape_type.CYLINDER; break
@@ -110,7 +111,7 @@ function api_create_object(map)
 	
 	if (tab = e_bench_tab.CAMERA_EFFECT)
 	{
-		var effects = [ "fade", "shake", "dof", "bloom", "lens_dirt", "grain", "vignette", "chromatic_aberration", "distort", "light_management", "color_correction", "motion_blur" ];
+		var effects = [ "fade", "shake", "dof", "bloom", "lens_dirt", "grain", "vignette", "chromatic_aberration", "distort", "light_management", "color_correction", "motion_blur", "vhs", "pixelate" ];
 		for (var i = 0; i < array_length(effects); i++)
 			if (effects[i] = assetname)
 				slot = i

@@ -257,10 +257,31 @@ function tab_properties_environment()
 		draw_dragger("environment/sunlight_strength", dx, dy, dragger_width, round(env_sunlight_strength * 100), 0.1, 0, no_limit, 100, 1, tab.environment.tbx_sunlight_strength, action_env_sunlight_strength)
 		tab_next()
 
+		// Sunlight volume strength
+		tab_control_dragger()
+		draw_dragger("environment/sunlight_volume_strength", dx, dy, dragger_width, round(env_sunlight_volume_strength * 100), 0.1, 0, no_limit, 100, 1, tab.environment.tbx_sunlight_volume_strength, action_env_sunlight_volume_strength)
+		tab_next()
+
 		// Sunlight specular strength
 		tab_control_dragger()
 		draw_dragger("environment/sunlight_specular_strength", dx, dy, dragger_width, round(env_sunlight_specular_strength * 100), 0.1, 0, no_limit, 100, 1, tab.environment.tbx_sunlight_specular_strength, action_env_sunlight_specular_strength)
 		tab_next()
+
+		// God rays
+		tab_control_switch()
+		draw_switch("environment/godray", dx, dy, env_godray_show, action_env_godray_show, "environment/godray_tip")
+		tab_next()
+
+		if (env_godray_show)
+		{
+			tab_control_dragger()
+			draw_dragger("environment/godray_strength", dx, dy, dragger_width, round(env_godray_strength * 100), 0.1, 0, no_limit, 20, 1, tab.environment.tbx_godray_strength, action_env_godray_strength)
+			tab_next()
+
+			tab_control_dragger()
+			draw_dragger("environment/godray_density", dx, dy, dragger_width, round(env_godray_density * 100), 0.1, 0, 100, 90, 1, tab.environment.tbx_godray_density, action_env_godray_density)
+			tab_next()
+		}
 
 		dy += 8
 
@@ -520,15 +541,15 @@ function tab_properties_environment()
 		if (project_render_material_maps)
 		{
 			// Ground texture (material)
-			var groundmaterialname = res_eval(env_ground_tex_material).display_name;
+			var groundmaterialname = res_eval(env_ground_tex_material, e_texture_channel.MATERIAL).display_name;
 			tab_control_menu(ui_large_height)
-			draw_button_menu("environment/ground_tex_material", e_menu.LIST, dx, dy, dw, ui_large_height, env_ground_tex_material, groundmaterialname, action_env_ground_tex_material, false, res_eval(env_ground_tex_material).block_preview_texture)
+			draw_button_menu("environment/ground_tex_material", e_menu.LIST, dx, dy, dw, ui_large_height, env_ground_tex_material, groundmaterialname, action_env_ground_tex_material, false, res_eval(env_ground_tex_material, e_texture_channel.MATERIAL).block_preview_texture)
 			tab_next()
 			
 			// Ground texture (normal)
-			var groundnormalname = res_eval(env_ground_tex_normal).display_name;
+			var groundnormalname = res_eval(env_ground_tex_normal, e_texture_channel.NORMAL).display_name;
 			tab_control_menu(ui_large_height)
-			draw_button_menu("environment/ground_tex_normal", e_menu.LIST, dx, dy, dw, ui_large_height, env_ground_tex_normal, groundnormalname, action_env_ground_tex_normal, false, res_eval(env_ground_tex_normal).block_preview_texture)
+			draw_button_menu("environment/ground_tex_normal", e_menu.LIST, dx, dy, dw, ui_large_height, env_ground_tex_normal, groundnormalname, action_env_ground_tex_normal, false, res_eval(env_ground_tex_normal, e_texture_channel.NORMAL).block_preview_texture)
 			tab_next()
 		}
 		

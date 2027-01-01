@@ -111,6 +111,8 @@
 			"zoom_in": "Zoom in",
 			"intervals_show": "Show intervals",
 			"intervals_hide": "Hide intervals",
+			"record_keyframes_enable": "Enable keyframe recording",
+			"record_keyframes_disable": "Disable keyframe recording",
 			"pop_out": "Open in new window",
 			"pop_in": "Close timeline window"
 		},
@@ -190,6 +192,7 @@
 				"export": "Export keyframes",
 				"select": "Select keyframes...",
 				"select/": {
+					"current_marker": "At current marker",
 					"before": "Before marker",
 					"after": "After marker",
 					"first": "First in timelines",
@@ -392,6 +395,8 @@
 		"close": "Close"
 	},
 	"error/": {
+		"load_video": "Could not load or decode the video file. Check that it contains a supported video stream.",
+		"video_cpp": "Video textures require the C++ build of Mine-imator.",
 		"load_assets": "The Minecraft assets could not be loaded. Try re-installing Mine-imator. See the log for details.",
 		"load_assets_caption": "Load assets error",
 		"new_project_access": "The project could not be saved in this location. Try another folder by clicking \"Change\".",
@@ -615,6 +620,8 @@
 		"surface": "Surface",
 		"point_light": "Point light",
 		"spot_light": "Spot light",
+		"area_light": "Area light",
+		"modifier": "Modifier",
 		"camera": "Camera",
 		"camera_effect": "Camera effect",
 		"effect": "%1 effect",
@@ -771,6 +778,7 @@
 		"audio_track_tip": "An empty audio track that can play imported sounds from Minecraft or from files such as .mp3 and .wav.",
 		"point_light_tip": "Point lights shine in all directions, like a lightbulb.",
 		"spot_light_tip": "Spot lights emit a cone of light, like a flashlight.",
+		"area_light_tip": "Area lights shine from a rectangular surface and create softer shadows as their size increases.",
 		"camera_tip": "A virtual camera the animation is seen through.",
 		"environment_tip": "A timeline that can change the environment during the animation.",
 		"path_tip": "A 3D path that can be used for moving objects and particles along. Paths are built by parenting path points."
@@ -978,6 +986,13 @@
 		"percent": "(%1% Done)"
 	},
 	"view/": {
+		"composition_guide": "Composition guide",
+		"composition_guide/": {
+			"ruleofthirds": "Rule of thirds",
+			"radial": "Radial",
+			"triangle": "Triangle",
+			"circular": "Circular"
+		},
 		"bench_tip": "Open workbench",
 		"tool/": {
 			"build_tip": "Build tool",
@@ -4017,6 +4032,9 @@
 		"tempo": "Tempo",
 		"tempo_tip": "The amount of frames that make a second in the animation.",
 		"pack": "Resource pack",
+		"pack_material": "Material map resource pack",
+		"pack_normal": "Normal map resource pack",
+		"pack_none": "None (Minecraft)",
 		"edit_render_settings": "Edit render settings",
 		"edit_render_settings_tip": "Configure renderer quality, special effects, graphics, and material appearance."
 	},
@@ -4040,6 +4058,9 @@
 			"custom": "Custom"
 		},
 		"samples": "Samples",
+		"godray/": {
+			"quality": "God ray quality"
+		},
 		"motion_blur": "Motion blur",
 		"motion_blur/": {
 			"quality": "Quality"
@@ -4185,6 +4206,17 @@
 	},
 	"library": "LIBRARY",
 	"library/": {
+		"media/": {
+			"settings": "Audio and video settings",
+			"spatial": "Spatial audio",
+			"radius": "Influence radius",
+			"falloff": "Distance falloff",
+			"start": "Video start offset (seconds)",
+			"volume": "Video audio volume",
+			"loop": "Loop video",
+			"files": "Images and videos",
+			"open": "Load plane image or video"
+		},
 		"name": "Name",
 		"change_block": "Change block",
 		"block_model": "Block model",
@@ -4623,6 +4655,11 @@
 		},
 		"sunlight": "Sunlight",
 		"sunlight_strength": "Strength",
+		"sunlight_volume_strength": "Volume strength",
+		"godray": "God rays",
+		"godray_tip": "Adds depth-aware shafts of sunlight from bright areas of the scene.",
+		"godray_strength": "Strength",
+		"godray_density": "Density",
 		"sunlight_specular_strength": "Specular strength",
 		"sunlight_angle": "Angle",
 		"sunlight_angle_tip": "The angular diameter of the sun, changes the size of sun shadows.",
@@ -4907,6 +4944,9 @@
 			"size": "Interval size",
 			"offset": "Interval offset"
 		},
+		"record_keyframes/": {
+			"frames": "Frames to advance"
+		},
 		"filter_tags": "Filter out tags",
 		"hide_nonanimated": "Hide non-animated timelines",
 		"hide_nonanimated_tip": "Hide timelines from the list with \"Animated\" turned off.",
@@ -5033,19 +5073,6 @@
 		"glow": "Glow",
 		"glow_texture": "Glow affected by texture",
 		"only_render_glow": "Only render glow",
-		"volume": "Volume",
-		"volume_tip": "Fills the shape with smoke, clouds or fog instead of drawing its surface.",
-		"volume_density": "Density",
-		"volume_softness": "Soft edges",
-		"volume_noise": "Noise",
-		"volume_noise_size": "Noise size",
-		"volume_speed": "Rise speed",
-		"volume_emission": "Emission",
-		"light_volume": "Beam strength",
-		"light_tex_scale": "Picture size",
-		"light_tex_rotation": "Picture rotation",
-		"light_tex_speed": "Picture spin speed",
-		"light_tex": "Projected picture",
 		"blend_mode": "Blend mode",
 		"blend_mode/": {
 			"normal": "Normal",
@@ -5078,6 +5105,12 @@
 		"wind": "Wind",
 		"wind_terrain": "Terrain wind",
 		"fog": "Fog",
+		"volumetric_fog": "Volumetric fog",
+		"volumetric_fog_tip": "Uses the object's mesh as a localized fog volume.",
+		"volumetric_fog/": {
+			"density": "Density",
+			"edge": "Edge fade"
+		},
 		"backfaces": "Show backfaces",
 		"mode_visibility": "Mode visibility",
 		"mode_visibility_tip": "The object is hidden in all open viewports.",
@@ -5113,6 +5146,7 @@
 		},
 		"camera_effect": "CAMERA EFFECT",
 		"camera_effect/": {
+			"add": "Add camera effect",
 			"fade": "Fade",
 			"fade_tip": "A simple fade in or out to black or a custom color.",
 			"fade/": {
@@ -5248,6 +5282,19 @@
 				"saturation": "Saturation",
 				"vibrance": "Vibrance",
 				"color_burn": "Color burn"
+			},
+			"vhs": "VHS",
+			"vhs/": {
+				"tip": "Simulates an analog VHS tape with wobble, scanlines, noise and color bleeding.",
+				"distortion": "Distortion",
+				"noise": "Noise",
+				"scanlines": "Scanlines",
+				"chroma_shift": "Chroma shift"
+			},
+			"pixelate": "Pixelation",
+			"pixelate/": {
+				"tip": "Renders the image at a lower resolution with sharp, blocky pixels.",
+				"amount": "Pixel size"
 			}
 		},
 		"sound": "SOUND",
@@ -5298,12 +5345,30 @@
 		"light/": {
 			"color": "Color",
 			"strength": "Strength",
+			"volume_strength": "Volume strength",
 			"specular_strength": "Specular strength",
 			"size": "Size",
+			"area_size/": {
+				"x": "X size",
+				"z": "Z size"
+			},
 			"range": "Range",
 			"fade_size": "Fade size",
 			"spot_sharpness": "Spot sharpness",
-			"spot_radius": "Spot radius"
+			"spot_radius": "Spot radius",
+			"gobo/": {
+				"texture": "Gobo texture",
+				"offset": "Offset",
+				"offset/": {
+					"x": "Horizontal",
+					"y": "Vertical"
+				},
+				"repeat": "Repeat",
+				"repeat/": {
+					"x": "Horizontal",
+					"y": "Vertical"
+				}
+			}
 		},
 		"environment": "ENVIRONMENT",
 		"environment/": {
@@ -5342,12 +5407,162 @@
 			"scale": "Scale"
 		},
 		"constraints": "CONSTRAINTS",
+		"modifier_add_constraints": "Add constraint",
+		"modifier_add_effects": "Add modifier",
+		"modifier_add_fog": "Add fog modifier",
+		"modifier_add/": {
+			"path": "Follow path",
+			"ik": "Inverse kinematics",
+			"bend_ik": "Bend inverse kinematics",
+			"look_at": "Look at",
+			"copy_pos": "Copy position",
+			"copy_rot": "Copy rotation",
+			"copy_scale": "Copy scale",
+			"copy_bend": "Copy bend",
+			"limit_pos": "Limit position",
+			"limit_rot": "Limit rotation",
+			"limit_bend": "Limit bend",
+			"limit_scale": "Limit scale",
+			"frameskip": "Frame skip",
+			"shake": "Shake",
+			"fog_noise": "Noise",
+			"fog_color_ramp": "Color ramp",
+			"fog_emissive": "Emissive",
+			"fog_wind": "Wind",
+			"fog_density_path": "Density path",
+			"fog_voxel": "Voxels",
+			"fog_top_cutoff": "Top cutoff"
+		},
 		"follow_path": "Follow path",
 		"path": "Path timeline",
 		"path/": {
 			"offset": "Offset"
 		},
 		"ik": "Inverse kinematics",
+		"look_at": "Look At",
+		"look_at/": {
+			"target": "Target object",
+			"blend": "Blend",
+			"offset": "Offset",
+			"x": "X",
+			"y": "Y",
+			"z": "Z"
+		},
+		"copy_position": "Copy Position",
+		"copy_position/": {
+			"target": "Target object",
+			"blend": "Blend",
+			"child": "Use target as parent",
+			"bend": "Half bend",
+			"axis": "Copy Axis",
+			"x": "X",
+			"y": "Y",
+			"z": "Z",
+			"offset": "Offset"
+		},
+		"copy_rotation": "Copy Rotation",
+		"copy_rotation/": {
+			"target": "Target object",
+			"blend": "Blend",
+			"bend": "Half bend",
+			"axis": "Copy Axis",
+			"x": "X",
+			"y": "Y",
+			"z": "Z",
+			"offset": "Offset"
+		},
+		"copy_scale": "Copy Scale",
+		"copy_scale/": {
+			"target": "Target object",
+			"blend": "Blend",
+			"x": "X",
+			"y": "Y",
+			"z": "Z"
+		},
+		"copy_bend": "Copy Bend",
+		"copy_bend/": {
+			"target": "Target part",
+			"blend": "Blend",
+			"axis": "Copy Axis",
+			"x": "X",
+			"y": "Y",
+			"z": "Z",
+			"offset": "Offset"
+		},
+		"limit_position": "Limit Position",
+		"limit_position/": {
+			"minimum_enabled": "Enable minimum",
+			"minimum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum_value": "Minimum",
+			"maximum_enabled": "Enable maximum",
+			"maximum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum_value": "Maximum"
+		},
+		"limit_rotation": "Limit Rotation",
+		"limit_rotation/": {
+			"minimum_enabled": "Enable minimum",
+			"minimum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum_value": "Minimum",
+			"maximum_enabled": "Enable maximum",
+			"maximum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum_value": "Maximum"
+		},
+		"limit_bend": "Limit Bend",
+		"limit_bend/": {
+			"minimum_enabled": "Enable minimum",
+			"minimum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum_value": "Minimum",
+			"maximum_enabled": "Enable maximum",
+			"maximum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum_value": "Maximum"
+		},
+		"limit_scale": "Limit Scale",
+		"limit_scale/": {
+			"minimum_enabled": "Enable minimum",
+			"minimum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum/": { "x": "X", "y": "Y", "z": "Z" },
+			"minimum_value": "Minimum",
+			"maximum_enabled": "Enable maximum",
+			"maximum_enabled/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum/": { "x": "X", "y": "Y", "z": "Z" },
+			"maximum_value": "Maximum"
+		},
+		
+		"modifier" : "MODIFIERS",
+		"modifier/": {
+			"add": "Add modifier",
+			"list": "Added modifiers",
+			"shake": "Shake",
+			"shaketip": "Add a randomized noise value",
+			"shakeposition": "Position",
+			"shakerotation": "Rotation",
+			"shakebend": "Bend",
+			"shakeposition_power": "Position Power",
+			"shakerotation_power": "Rotation Power",
+			"shakebend_power": "Bend Power",
+			"shakeintensity": "Intensity",
+			"shakespeed": "Speed",
+			"shakeoffset": "Offset",
+			"shakeautomaticoffset": "Automatic offset",
+			"shakekeyframeinfluence": "Keyframe Influence",
+			"shakekeyframeinfluencetip": "Make shake intensity follows keyframe easing. On first keyframe will be 0 intensity, middle 1, last will back to 0.",
+			"frame_skip": "Frame skip",
+			"frame_skipinterval": "Interval"
+		},
+		
+		"bend_ik": "Bend inverse kinematics",
+		"bend_ik/": {
+			"tip": "Bend this part toward a target object.",
+			"target": "Target object",
+			"influence": "Influence"
+		},
+		
 		"ik/": {
 			"tip": "Allows the limb to rotate and bend towards another timeline or position.",
 			"target": "Target",
@@ -5376,6 +5591,87 @@
 		"color": "Color properties",
 		"surface": "Surface properties",
 		"subsurface": "Subsurface properties",
+		"fog_volume": "Volume",
+		"fog_volume/": {
+			"enabled": "Volumetric fog",
+			"density": "Fog density",
+			"edge": "Edge fade",
+			"color": "Color",
+			"extinction_color": "Extinction color",
+			"scattering": "Scattering",
+			"absorption": "Absorption",
+			"anisotropy": "Anisotropy"
+		},
+		"fog_scale_mode": "Scale mode",
+		"fog_noise": "Noise",
+		"fog_emissive": "Emissive",
+		"fog_wind": "Volume wind",
+		"fog_phase_model": "Phase model",
+		"fog_color_ramp": "Color ramp",
+		"fog_scale_mode/": {
+			"bounds": "Bounds",
+			"texture": "Texture"
+		},
+		"fog_phase_model/": {
+			"power_lobe": "Power lobe",
+			"dual_hg": "Dual-HG"
+		},
+		"fog_color_source": "Color source",
+		"fog_color_source/": {
+			"color": "Color",
+			"gradient": "Gradient color",
+			"tip": "Choose a solid color or a gradient across the volume."
+		},
+		"fog_interpolation/": {
+			"linear": "Linear",
+			"smooth": "Smooth",
+			"instant": "Instant"
+		},
+		"fog_color_ramp/": {
+			"ramp": "Color ramp",
+			"ramp_tip": "Colors the volume along the direction vector. Left-click the ramp to add a handle; right-click a handle to remove it.",
+			"interpolation": "Color ramp interpolation",
+			"direction": "Direction",
+			"direction/": {
+				"x": "X",
+				"y": "Y",
+				"z": "Z"
+			}
+		},
+		"fog_emissive/": {
+			"color": "Emissive color",
+			"strength": "Emissive strength",
+			"threshold": "Emissive noise threshold",
+			"softness": "Emissive softness"
+		},
+		"fog_wind/": {
+			"enabled": "Volume wind",
+			"speed": "Speed",
+			"speed_tip": "Controls how quickly the fog pattern moves along the direction vector during playback.",
+			"direction": "Direction",
+			"direction/": {
+				"x": "X",
+				"y": "Y",
+				"z": "Z"
+			},
+			"influence": "Influence",
+			"turbulence": "Turbulence",
+			"turbulence_scale": "Turbulence scale"
+		},
+		"fog_density_path": "Density visibility path",
+		"fog_density_path_tip": "Limits fog density to the selected scene path.",
+		"fog_voxel/": {
+			"size": "Voxel size",
+			"randomness": "Voxel size randomness"
+		},
+		"fog/": {
+			"top_cutoff": "Top cutoff",
+			"top_cutoff_tip": "Limits fog from the bottom to the top of the volume. 0 hides it; 16 shows the full shape.",
+			"top_cutoff_noise_threshold": "Noise threshold",
+			"top_cutoff_noise_threshold_tip": "Use noise to erode the upper fog edge. 0 keeps the edge clean.",
+			"top_cutoff_softness": "Softness",
+			"top_cutoff_softness_tip": "Feathers the top edge across a portion of the volume height."
+		},
 		"subsurface/": {
 			"radius": "Radius",
 			"radius/": {
@@ -5384,6 +5680,32 @@
 				"blue": "B"
 			},
 			"color": "Color"
+		},
+		"fog_noise/": {
+			"strength": "Noise strength",
+			"strength_tip": "Controls how strongly noise varies the fog density.",
+			"seed": "Noise seed",
+			"scale": "Noise scale",
+			"scale_tip": "Higher values create smaller noise features. Detail too fine for the fog samples fades to an average to prevent artifacts.",
+			"complexity": "Complexity",
+			"detail": "Detail",
+			"distortion": "Distortion",
+			"power": "Power",
+			"offset": "Offset",
+			"offset/": {
+				"x": "X",
+				"y": "Y",
+				"z": "Z"
+			}
+		},
+		"fog_ramp/": {
+			"density": "Density ramp",
+			"density_tip": "Maps noise values to fog density. Left-click the ramp to add a handle, drag handles to position them, and right-click a handle to remove it.",
+			"low": "Density at low noise",
+			"high": "Density at high noise"
+		},
+		"fog_density_ramp/": {
+			"interpolation": "Density ramp interpolation"
 		},
 		"wind_influence": "Wind influence",
 		"character_tex": "Skin",

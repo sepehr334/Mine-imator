@@ -15,7 +15,10 @@ function tl_remove_clean()
 	render_world_changed()
 		
 	// Remove from parent
+	var modifier_target = (type = e_tl_type.MODIFIER ? parent : null);
 	ds_list_delete_value(parent.tree_list, id)
+	if (modifier_target != null)
+		tl_modifier_apply(modifier_target)
 	if (part_of != null)
 		ds_list_delete_value(part_of.part_list, id)
 		
@@ -74,18 +77,42 @@ function tl_remove_clean()
 		if (value[e_value.PATH_OBJ] = other.id)
 			value[e_value.PATH_OBJ] = null
 			
+		if (value[e_value.FOG_DENSITY_PATH] = other.id)
+			value[e_value.FOG_DENSITY_PATH] = null
+
 		if (value[e_value.IK_TARGET] = other.id)
 			value[e_value.IK_TARGET] = null
 			
 		if (value[e_value.IK_TARGET_ANGLE] = other.id)
 			value[e_value.IK_TARGET_ANGLE] = null
 			
+		if (value[e_value.LOOK_AT_TARGET] = other.id)
+			value[e_value.LOOK_AT_TARGET] = null
+			
+		if (value[e_value.POS_TARGET] = other.id)
+			value[e_value.POS_TARGET] = null
+			
+		if (value[e_value.ROT_TARGET] = other.id)
+			value[e_value.ROT_TARGET] = null
+			
+		if (value[e_value.SCALE_TARGET] = other.id)
+			value[e_value.SCALE_TARGET] = null
+			
+		if (value[e_value.COPY_BEND_TARGET] = other.id)
+		{
+			value[e_value.COPY_BEND_TARGET] = null
+			update_matrix = true
+		}
+
+		if (value[e_value.BEND_IK_TARGET] = other.id)
+			value[e_value.BEND_IK_TARGET] = null
+			
 		if (value[e_value.ATTRACTOR] = other.id)
 			value[e_value.ATTRACTOR] = null
 			
 		if (value_inherit[e_value.PATH_OBJ] = other.id)
 			update_matrix = true
-			
+
 		if (value[e_value.IK_TARGET] = other.id)
 			update_matrix = true
 			
@@ -110,11 +137,35 @@ function tl_remove_clean()
 		if (value[e_value.PATH_OBJ] = other.id)
 			value[e_value.PATH_OBJ] = null
 			
+		if (value[e_value.FOG_DENSITY_PATH] = other.id)
+			value[e_value.FOG_DENSITY_PATH] = null
+
 		if (value[e_value.IK_TARGET] = other.id)
 			value[e_value.IK_TARGET] = null
 			
 		if (value[e_value.IK_TARGET_ANGLE] = other.id)
 			value[e_value.IK_TARGET_ANGLE] = null
+			
+		if (value[e_value.LOOK_AT_TARGET] = other.id)
+			value[e_value.LOOK_AT_TARGET] = null
+			
+		if (value[e_value.POS_TARGET] = other.id)
+			value[e_value.POS_TARGET] = null
+			
+		if (value[e_value.ROT_TARGET] = other.id)
+			value[e_value.ROT_TARGET] = null
+			
+		if (value[e_value.SCALE_TARGET] = other.id)
+			value[e_value.SCALE_TARGET] = null
+			
+		if (value[e_value.COPY_BEND_TARGET] = other.id)
+			value[e_value.COPY_BEND_TARGET] = null
+
+		if (value[e_value.BEND_IK_TARGET] = other.id)
+			value[e_value.BEND_IK_TARGET] = null
+			
+		if (value[e_value.ATTRACTOR] = other.id)
+			value[e_value.ATTRACTOR] = null
 			
 		if (value[e_value.ATTRACTOR] = other.id)
 			value[e_value.ATTRACTOR] = null

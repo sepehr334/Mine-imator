@@ -14,6 +14,7 @@ function shader_startup_samplers()
 		"uFogBuffer",
 		"uGlintTexture",
 		"uLightBuffer",
+		"uLightGobo",
 		"uMask",
 		"uMaterialBuffer",
 		"uMetallicBuffer",
@@ -33,9 +34,10 @@ function shader_startup_samplers()
 		"uTexture",
 		"uTextureMaterial",
 		"uTextureNormal",
-		"uLightTexture",
 		"uShadowBuffer",
 		"uVolumeBuffer",
-		"uVolumeLightBuffer"
+		"uVolumeLightBuffer",
+		"uVolumeBack",
+		"uVolumeFront"
 	]
 }

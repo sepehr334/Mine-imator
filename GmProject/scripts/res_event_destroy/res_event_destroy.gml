@@ -373,9 +373,6 @@ function res_event_destroy()
 		
 		if (glint_tex = other.id)
 			glint_tex = project_pack_res
-		
-		if (light_tex = other.id)
-			light_tex = null
 
 		if (has_model_tex && part_of = null)
 		{

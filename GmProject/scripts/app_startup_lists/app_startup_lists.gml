@@ -2,7 +2,7 @@ function app_startup_lists()
 {
 	globalvar value_name_list, transition_list, transition_list_order;
 	globalvar camera_effect_name_list, camera_effect_value_range_list, camera_effect_legacy_name_list;
-	globalvar temp_type_name_list, tl_type_name_list, res_type_name_list, legacy_type_name_map;
+	globalvar temp_type_name_list, tl_type_name_list, modifier_name_list, res_type_name_list, legacy_type_name_map;
 	globalvar videotemplate_list;
 	globalvar language_english_map, language_map;
 	globalvar camera_values_list, camera_values_copy, camera_use_default_list;
@@ -14,7 +14,7 @@ function app_startup_lists()
 	globalvar biome_list, biome_color_name_list, biome_color_name_map, particle_template_list, particle_template_map;
 	globalvar blend_mode_list, blend_mode_map;
 	globalvar timeline_icon_list, timeline_icon_list_dark;
-	globalvar render_pass_list;
+	globalvar render_pass_list, composition_guide_list;
 	globalvar transform_space_name_list;
 	
 	// Values
@@ -64,6 +64,7 @@ function app_startup_lists()
 		"FORCE_VORTEX",
 		"LIGHT_COLOR",
 		"LIGHT_STRENGTH",
+		"LIGHT_VOLUME_STRENGTH",
 		"LIGHT_SPECULAR_STRENGTH",
 		"LIGHT_SIZE",
 		"LIGHT_RANGE",
@@ -139,12 +140,18 @@ function app_startup_lists()
 		"CAM_FX_VIBRANCE",
 		"CAM_FX_COLOR_BURN",
 		"CAM_FX_MOTION_BLUR_STRENGTH",
+		"CAM_FX_VHS_DISTORTION",
+		"CAM_FX_VHS_NOISE",
+		"CAM_FX_VHS_SCANLINES",
+		"CAM_FX_VHS_CHROMA_SHIFT",
+		"CAM_FX_PIXELATE_AMOUNT",
 		"ENV_IMAGE_SHOW",
 		"ENV_IMAGE_ROTATION",
 		"ENV_SKY_MOON_PHASE",
 		"ENV_SKY_TIME",
 		"ENV_SKY_ROTATION",
 		"ENV_SUNLIGHT_STRENGTH",
+		"ENV_SUNLIGHT_VOLUME_STRENGTH",
 		"ENV_SUNLIGHT_SPECULAR_STRENGTH",
 		"ENV_SUNLIGHT_ANGLE",
 		"ENV_SKY_SUN_ANGLE",
@@ -208,6 +215,9 @@ function app_startup_lists()
 		"ENV_VOLUME_DISTANCE",
 		"ENV_TEXTURE_ANI_SPEED",
 		"ENV_BRIGHTNESS",
+		"ENV_GODRAY_SHOW",
+		"ENV_GODRAY_STRENGTH",
+		"ENV_GODRAY_DENSITY",
 		"TEXTURE_OBJ",
 		"TEXTURE_MATERIAL_OBJ",
 		"TEXTURE_NORMAL_OBJ",
@@ -236,12 +246,169 @@ function app_startup_lists()
 		"IK_BLEND",
 		"IK_TARGET_ANGLE",
 		"IK_ANGLE_OFFSET",
+		"BEND_IK_TARGET",
+		"BEND_IK_INFLUENCE",
+		"LOOK_AT_TARGET",
+		"LOOK_AT_OFFSET_X",
+		"LOOK_AT_OFFSET_Y",
+		"LOOK_AT_OFFSET_Z",
+		"LOOK_AT_BLEND",
+		"POS_TARGET",
+		"COPY_POS_BLEND",
+		"COPY_POS_X",
+		"COPY_POS_Y",
+		"COPY_POS_Z",
+		"COPY_POS_CHILD",
+		"COPY_POS_BEND",
+		"COPY_POS_OFFSET_X",
+		"COPY_POS_OFFSET_Y",
+		"COPY_POS_OFFSET_Z",
+		"ROT_TARGET",
+		"COPY_ROT_BLEND",
+		"COPY_ROT_X",
+		"COPY_ROT_Y",
+		"COPY_ROT_Z",
+		"COPY_ROT_BEND",
+		"COPY_ROT_OFFSET_X",
+		"COPY_ROT_OFFSET_Y",
+		"COPY_ROT_OFFSET_Z",
+		"SCALE_TARGET",
+		"COPY_SCALE_BLEND",
+		"COPY_SCALE_X",
+		"COPY_SCALE_Y",
+		"COPY_SCALE_Z",
+		"MODIFIER_SHAKE",
+		"MODIFIER_SHAKE_POSITION",
+		"MODIFIER_SHAKE_ROTATION",
+		"MODIFIER_SHAKE_BEND",
+		"MODIFIER_SHAKE_SPEED",
+		"MODIFIER_SHAKE_POSITION_POWER",
+		"MODIFIER_SHAKE_ROTATION_POWER",
+		"MODIFIER_SHAKE_BEND_POWER",
+		"MODIFIER_SHAKE_INTENSITY",
+		"MODIFIER_SHAKE_OFFSET",
+		"MODIFIER_SHAKE_OFFSET_AUTOMATIC",
+		"MODIFIER_SHAKE_KEYFRAME_INFLUENCE",
+		"MODIFIER_FRAMESKIP",
+		"MODIFIER_FRAMESKIP_VALUE",
 		"VISIBLE",
 		"TRANSITION",
 		"EASE_IN_X",
 		"EASE_IN_Y",
 		"EASE_OUT_X",
-		"EASE_OUT_Y"
+		"EASE_OUT_Y",
+		"LIGHT_SPOT_GOBO_H_OFFSET",
+		"LIGHT_SPOT_GOBO_V_OFFSET",
+		"LIGHT_SPOT_GOBO_H_REPEAT",
+		"LIGHT_SPOT_GOBO_V_REPEAT",
+		"LIGHT_AREA_SIZE_X",
+		"LIGHT_AREA_SIZE_Z",
+		"FOG_VOLUME_ENABLED",
+		"FOG_VOLUME_DENSITY",
+		"FOG_VOLUME_EDGE",
+		"FOG_VOLUME_ABSORPTION",
+		"FOG_VOLUME_ANISOTROPY",
+		"FOG_VOLUME_COLOR",
+		"FOG_VOLUME_EXTINCTION_COLOR",
+		"FOG_VOLUME_SCATTERING",
+		"FOG_SCALE_MODE",
+		"FOG_PHASE_MODEL",
+		"FOG_NOISE_STRENGTH",
+		"FOG_NOISE_SCALE",
+		"FOG_NOISE_OFFSET_X",
+		"FOG_NOISE_OFFSET_Y",
+		"FOG_NOISE_OFFSET_Z",
+		"FOG_RAMP_LOW",
+		"FOG_RAMP_HIGH",
+		"FOG_RAMP_LOW_POSITION",
+		"FOG_RAMP_HIGH_POSITION",
+		"FOG_DENSITY_RAMP",
+		"FOG_DENSITY_RAMP_INTERPOLATION",
+		"FOG_NOISE_SEED",
+		"FOG_NOISE_COMPLEXITY",
+		"FOG_NOISE_DETAIL",
+		"FOG_NOISE_DISTORTION",
+		"FOG_NOISE_POWER",
+		"FOG_COLOR_RAMP_ENABLED",
+		"FOG_COLOR_RAMP",
+		"FOG_COLOR_RAMP_INTERPOLATION",
+		"FOG_COLOR_RAMP_DIRECTION_X",
+		"FOG_COLOR_RAMP_DIRECTION_Y",
+		"FOG_COLOR_RAMP_DIRECTION_Z",
+		"FOG_EMISSIVE_COLOR",
+		"FOG_EMISSIVE_STRENGTH",
+		"FOG_EMISSIVE_THRESHOLD",
+		"FOG_EMISSIVE_SOFTNESS",
+		"FOG_WIND_ENABLED",
+		"FOG_WIND_SPEED",
+		"FOG_WIND_DIRECTION_X",
+		"FOG_WIND_DIRECTION_Y",
+		"FOG_WIND_DIRECTION_Z",
+		"FOG_WIND_INFLUENCE",
+		"FOG_WIND_TURBULENCE",
+		"FOG_WIND_TURBULENCE_SCALE",
+		"FOG_DENSITY_PATH",
+		"FOG_VOXEL_SIZE",
+		"FOG_VOXEL_RANDOMNESS",
+		"FOG_TOP_CUTOFF",
+		"FOG_TOP_CUTOFF_NOISE_THRESHOLD",
+		"FOG_TOP_CUTOFF_SOFTNESS",
+		"LIMIT_POS_MIN_ENABLED_X",
+		"LIMIT_POS_MIN_ENABLED_Y",
+		"LIMIT_POS_MIN_ENABLED_Z",
+		"LIMIT_POS_MIN_X",
+		"LIMIT_POS_MIN_Y",
+		"LIMIT_POS_MIN_Z",
+		"LIMIT_POS_MAX_ENABLED_X",
+		"LIMIT_POS_MAX_ENABLED_Y",
+		"LIMIT_POS_MAX_ENABLED_Z",
+		"LIMIT_POS_MAX_X",
+		"LIMIT_POS_MAX_Y",
+		"LIMIT_POS_MAX_Z",
+		"LIMIT_ROT_MIN_ENABLED_X",
+		"LIMIT_ROT_MIN_ENABLED_Y",
+		"LIMIT_ROT_MIN_ENABLED_Z",
+		"LIMIT_ROT_MIN_X",
+		"LIMIT_ROT_MIN_Y",
+		"LIMIT_ROT_MIN_Z",
+		"LIMIT_ROT_MAX_ENABLED_X",
+		"LIMIT_ROT_MAX_ENABLED_Y",
+		"LIMIT_ROT_MAX_ENABLED_Z",
+		"LIMIT_ROT_MAX_X",
+		"LIMIT_ROT_MAX_Y",
+		"LIMIT_ROT_MAX_Z",
+		"LIMIT_BEND_MIN_ENABLED_X",
+		"LIMIT_BEND_MIN_ENABLED_Y",
+		"LIMIT_BEND_MIN_ENABLED_Z",
+		"LIMIT_BEND_MIN_X",
+		"LIMIT_BEND_MIN_Y",
+		"LIMIT_BEND_MIN_Z",
+		"LIMIT_BEND_MAX_ENABLED_X",
+		"LIMIT_BEND_MAX_ENABLED_Y",
+		"LIMIT_BEND_MAX_ENABLED_Z",
+		"LIMIT_BEND_MAX_X",
+		"LIMIT_BEND_MAX_Y",
+		"LIMIT_BEND_MAX_Z",
+		"LIMIT_SCALE_MIN_ENABLED_X",
+		"LIMIT_SCALE_MIN_ENABLED_Y",
+		"LIMIT_SCALE_MIN_ENABLED_Z",
+		"LIMIT_SCALE_MIN_X",
+		"LIMIT_SCALE_MIN_Y",
+		"LIMIT_SCALE_MIN_Z",
+		"LIMIT_SCALE_MAX_ENABLED_X",
+		"LIMIT_SCALE_MAX_ENABLED_Y",
+		"LIMIT_SCALE_MAX_ENABLED_Z",
+		"LIMIT_SCALE_MAX_X",
+		"LIMIT_SCALE_MAX_Y",
+		"LIMIT_SCALE_MAX_Z",
+		"COPY_BEND_TARGET",
+		"COPY_BEND_BLEND",
+		"COPY_BEND_X",
+		"COPY_BEND_Y",
+		"COPY_BEND_Z",
+		"COPY_BEND_OFFSET_X",
+		"COPY_BEND_OFFSET_Y",
+		"COPY_BEND_OFFSET_Z"
 	)
 	
 	// Camera values
@@ -282,7 +449,9 @@ function app_startup_lists()
 		"distort",
 		"light_management",
 		"color_correction",
-		"motion_blur"
+		"motion_blur",
+		"vhs",
+		"pixelate"
 	)
 	
 	camera_effect_value_range_list = ds_list_create()
@@ -298,7 +467,9 @@ function app_startup_lists()
 		[ e_value.CAM_FX_DISTORT_REPEAT, e_value.CAM_FX_DISTORT_AMOUNT ],
 		[ e_value.CAM_FX_TONEMAPPER, e_value.CAM_FX_GAMMA ],
 		[ e_value.CAM_FX_CONTRAST, e_value.CAM_FX_COLOR_BURN ],
-		[ e_value.CAM_FX_MOTION_BLUR_STRENGTH, e_value.CAM_FX_MOTION_BLUR_STRENGTH ]
+		[ e_value.CAM_FX_MOTION_BLUR_STRENGTH, e_value.CAM_FX_MOTION_BLUR_STRENGTH ],
+		[ e_value.CAM_FX_VHS_DISTORTION, e_value.CAM_FX_VHS_CHROMA_SHIFT ],
+		[ e_value.CAM_FX_PIXELATE_AMOUNT, e_value.CAM_FX_PIXELATE_AMOUNT ]
 	)
 	
 	camera_effect_legacy_name_list = ds_list_create()
@@ -313,7 +484,10 @@ function app_startup_lists()
 		"CAM_CA",
 		"CAM_DISTORT",
 		"CAM_LIGHT_MANAGEMENT",
-		"CAM_COLOR_CORRECTION"
+		"CAM_COLOR_CORRECTION",
+		"",
+		"CAM_VHS",
+		"CAM_VERTEX_SNAP"
 	)
 	
 	// Template types
@@ -363,7 +537,34 @@ function app_startup_lists()
 		"path_point",
 		"environment",
 		"structure",
-		"folder"
+		"folder",
+		"area_light",
+		"modifier"
+	)
+
+	modifier_name_list = ds_list_create()
+	ds_list_add(modifier_name_list,
+		"path",
+		"ik",
+		"bend_ik",
+		"look_at",
+		"copy_pos",
+		"copy_rot",
+		"copy_scale",
+		"copy_bend",
+		"limit_pos",
+		"limit_rot",
+		"limit_bend",
+		"limit_scale",
+		"frameskip",
+		"shake",
+		"fog_noise",
+		"fog_color_ramp",
+		"fog_emissive",
+		"fog_wind",
+		"fog_density_path",
+		"fog_voxel",
+		"fog_top_cutoff"
 	)
 	
 	// Resource types
@@ -595,7 +796,8 @@ function app_startup_lists()
 		PATH_POINT,
 		ENVIRONMENT,
 		STRUCTURE,
-		FOLDER
+		FOLDER,
+		AREA_LIGHT
 	*/
 	
 	timeline_icon_list = ds_list_create()
@@ -624,7 +826,9 @@ function app_startup_lists()
 		icons.PATH_POINT,
 		icons.CLOUD,
 		icons.SCENERY,
-		icons.FOLDER
+		icons.FOLDER,
+		icons.PLANE,
+		icons.SETTINGS_SMALL
 	)
 	
 	timeline_icon_list_dark = ds_list_create()
@@ -653,12 +857,16 @@ function app_startup_lists()
 		icons.PATH_POINT,
 		icons.CLOUD,
 		icons.SCENERY,
-		icons.FOLDER
+		icons.FOLDER,
+		icons.PLANE,
+		icons.SETTINGS_SMALL
 	)
 	
 	// Transform spaces
 	transform_space_name_list = ds_list_create()
 	ds_list_add(transform_space_name_list, "gimbal", "local", "global")
+	composition_guide_list = ds_list_create()
+	ds_list_add(composition_guide_list, "ruleofthirds", "radial", "triangle", "circular")
 
 	render_pass_list = ds_list_create()
 	ds_list_add(render_pass_list,

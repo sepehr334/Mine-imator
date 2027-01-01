@@ -10,7 +10,7 @@ function shader_high_volume_set()
 	render_set_uniform(e_uniform.AMBIENT_COLOR, [ color_get_red(ambient) / 255 * app.env_volume_ambient, color_get_green(ambient) / 255 * app.env_volume_ambient, color_get_blue(ambient) / 255 * app.env_volume_ambient, 1 ])
 	render_set_uniform_vec3(e_uniform.LIGHT_DIRECTION, app.env_sun_direction[X], app.env_sun_direction[Y], app.env_sun_direction[Z])
 	render_set_uniform_color(e_uniform.LIGHT_COLOR, app.env_sunlight_color_final, 1)
-	render_set_uniform(e_uniform.LIGHT_STRENGTH, sunlight ? app.env_sunlight_strength * app.env_volume_sun : 0)
+	render_set_uniform(e_uniform.LIGHT_STRENGTH, sunlight ? app.env_sunlight_strength * app.env_sunlight_volume_strength * app.env_volume_sun : 0)
 	render_set_uniform_int(e_uniform.SHADOWS_ENABLED, shadows)
 	render_set_uniform_int(e_uniform.CASCADE_COUNT, shadows ? render_cascades_count : 0)
 

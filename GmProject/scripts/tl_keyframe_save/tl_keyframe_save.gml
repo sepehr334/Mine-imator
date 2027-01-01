@@ -5,6 +5,10 @@ function tl_keyframe_save(kf)
 	if (kf.value[e_value.PATH_OBJ] != null)
 		with (kf.value[e_value.PATH_OBJ])
 			tl_save()
+
+	if (kf.value[e_value.FOG_DENSITY_PATH] != null)
+		with (kf.value[e_value.FOG_DENSITY_PATH])
+			tl_save()
 	
 	if (kf.value[e_value.ATTRACTOR] != null)
 		with (kf.value[e_value.ATTRACTOR])
@@ -16,6 +20,30 @@ function tl_keyframe_save(kf)
 	
 	if (kf.value[e_value.IK_TARGET_ANGLE] != null)
 		with (kf.value[e_value.IK_TARGET_ANGLE])
+			tl_save()
+			
+	if (kf.value[e_value.LOOK_AT_TARGET] != null)
+		with (kf.value[e_value.LOOK_AT_TARGET])
+			tl_save()
+	
+	if (kf.value[e_value.ROT_TARGET] != null)
+		with (kf.value[e_value.ROT_TARGET])
+			tl_save()
+	
+	if (kf.value[e_value.POS_TARGET] != null)
+		with (kf.value[e_value.POS_TARGET])
+			tl_save()
+	
+	if (kf.value[e_value.SCALE_TARGET] != null)
+		with (kf.value[e_value.SCALE_TARGET])
+			tl_save()
+			
+	if (kf.value[e_value.BEND_IK_TARGET] != null)
+		with (kf.value[e_value.BEND_IK_TARGET])
+			tl_save()
+
+	if (kf.value[e_value.COPY_BEND_TARGET] != null)
+		with (kf.value[e_value.COPY_BEND_TARGET])
 			tl_save()
 	
 	var tex = res_eval(kf.value[e_value.TEXTURE_OBJ]);
@@ -29,11 +57,11 @@ function tl_keyframe_save(kf)
 			tl_save()
 	}
 	
-	tex = res_eval(kf.value[e_value.TEXTURE_MATERIAL_OBJ])
+	tex = res_eval(kf.value[e_value.TEXTURE_MATERIAL_OBJ], e_texture_channel.MATERIAL)
 	if (tex != null && instance_exists(tex))
 		tex.save = true
 	
-	tex = res_eval(kf.value[e_value.TEXTURE_NORMAL_OBJ])
+	tex = res_eval(kf.value[e_value.TEXTURE_NORMAL_OBJ], e_texture_channel.NORMAL)
 	if (tex != null && instance_exists(tex))
 		tex.save = true
 	

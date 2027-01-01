@@ -19,15 +19,15 @@ uniform mat4 uShadowMatrix;
 uniform vec3 uShadowPosition;
 uniform sampler2D uShadowBuffer;
 
-uniform int uLightTextureEnabled;
-uniform sampler2D uLightTexture;
-uniform vec4 uLightTextureTransform;
+uniform int uGoboEnabled;
+uniform sampler2D uLightGobo;
+uniform vec2 uGoboOffset;
+uniform vec2 uGoboRepeat;
 
 #pragma shady: inline(common_constants.MATH)
 #pragma shady: inline(common_util.BLUE_NOISE_SAMPLING_LIB)
 #pragma shady: inline(common_volume.VOLUME_LIB)
 #pragma shady: inline(common_volume.VOLUME_RAY_LIB)
-#pragma shady: inline(common_light_texture.LIGHT_TEXTURE_LIB)
 
 float getFalloff(float lightDistance)
 {
@@ -92,8 +92,11 @@ vec3 getLight(vec3 p)
 		if (light.r <= 0.0)
 			return vec3(0.0);
 		
-		if (uLightTextureEnabled > 0)
-			light *= getLightTexture(coord);
+		if (uGoboEnabled > 0)
+		{
+			vec4 picture = texture2D(uLightGobo, fract(coord * uGoboRepeat + uGoboOffset));
+			light *= picture.rgb * picture.a;
+		}
 	}
 	
 	if (uShadowsEnabled > 0)
@@ -176,17 +179,14 @@ void main()
 		return;
 	
 	float jitter = sampleBlueNoise(vTexCoord * uScreenSize).r;
-	vec3 sceneColor = pow(uVolumeColor.rgb, vec3(uGamma));
+	vec3 mediumColor = pow(uVolumeColor.rgb, vec3(uGamma));
 	
 	// Medium between the camera and the light
 	float depth = 0.0;
 	for (int f = 0; f < 6; f++)
 	{
 		vec3 p = uCameraPosition + rayDir * range.x * (float(f) + 0.5) / 6.0;
-		float density = getSceneDensity(p, 0);
-		for (int z = 0; z < uVolumeZones; z++)
-			density += getZoneDensity(z, p, 0);
-		depth += density * range.x / 6.0;
+		depth += getSceneDensity(p, 0) * range.x / 6.0;
 	}
 	float transmittance = exp(-depth);
 	
@@ -205,14 +205,6 @@ void main()
 		previous = next;
 		
 		float total = getSceneDensity(pos, 3);
-		vec3 medium = sceneColor * total;
-		for (int n = 0; n < uVolumeZones; n++)
-		{
-			float amount = getZoneDensity(n, pos, 3);
-			total += amount;
-			medium += pow(uVolumeZoneColor[n].rgb, vec3(uGamma)) * amount;
-		}
-		
 		if (total > 0.0000001)
 		{
 			float stepTransmittance = exp(-total * size);
@@ -221,7 +213,7 @@ void main()
 			{
 				vec3 lightDir = normalize(uLightPosition - pos);
 				float phase = getVolumePhase(dot(rayDir, lightDir), uVolumeScattering * 0.7);
-				scatter += transmittance * (1.0 - stepTransmittance) * light * phase * medium / total;
+				scatter += transmittance * (1.0 - stepTransmittance) * light * phase * mediumColor;
 			}
 			transmittance *= stepTransmittance;
 			

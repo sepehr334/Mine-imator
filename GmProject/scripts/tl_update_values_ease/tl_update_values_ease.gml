@@ -23,7 +23,9 @@ function tl_update_values_ease(vid, cachechannel = false)
 		val = keyframe_next.value[vid]
 	else
 		val = value_default[vid]
-	
+
+	val = tl_value_clamp_constraint(vid, val)
+
 	if (oldval != val)
 	{
 		// Keep explicit update_matrix callers as conservative full invalidations
@@ -42,10 +44,19 @@ function tl_update_values_ease(vid, cachechannel = false)
 			if (vid >= e_value.IK_TARGET)
 				updateflags = updateflags | e_tl_update.BEND
 		}
+		else if (vid >= e_value.LIMIT_BEND_MIN_ENABLED_X && vid <= e_value.LIMIT_BEND_MAX_Z)
+			updateflags = e_tl_update.TRANSFORM | e_tl_update.BEND
+		else if (vid >= e_value.COPY_BEND_TARGET && vid <= e_value.COPY_BEND_OFFSET_Z)
+			updateflags = e_tl_update.TRANSFORM | e_tl_update.BEND
+		else if ((vid >= e_value.LIMIT_POS_MIN_ENABLED_X && vid <= e_value.LIMIT_POS_MAX_Z) ||
+				 (vid >= e_value.LIMIT_ROT_MIN_ENABLED_X && vid <= e_value.LIMIT_ROT_MAX_Z) ||
+				 (vid >= e_value.LIMIT_SCALE_MIN_ENABLED_X && vid <= e_value.LIMIT_SCALE_MAX_Z))
+			updateflags = e_tl_update.TRANSFORM
 		else if (vid >= e_value.CAM_ROTATE && vid <= e_value.CAM_ROTATE_ANGLE_Z)
 			updateflags = e_tl_update.TRANSFORM
 		
 		else if ((vid >= e_value.ALPHA && vid <= e_value.WIND_INFLUENCE) ||
+				 (vid >= e_value.FOG_VOLUME_ENABLED && vid <= e_value.FOG_TOP_CUTOFF_SOFTNESS) ||
 				 (vid >= e_value.TEXTURE_OBJ && vid <= e_value.TEXTURE_NORMAL_OBJ) || vid = e_value.VISIBLE)
 			updateflags = e_tl_update.APPEARANCE
 		

@@ -9,20 +9,21 @@ uniform float uLightFar; // static
 uniform float uLightFadeSize; // static
 uniform int uLightRealisticFalloff;
 uniform float uLightSpotSharpness; // static
+uniform vec3 uLightDirection; // static
 uniform float uShadowRadius; // static
 uniform vec3 uShadowPosition; // static
 uniform float uLightSpecular;
 uniform float uLightSize;
+uniform sampler2D uLightGobo; // static
+uniform int uGoboEnabled; // static
+uniform vec2 uGoboOffset; // static
+uniform vec2 uGoboRepeat; // static
 
 uniform mat4 uShadowMatrix; // static
 uniform sampler2D uDepthBuffer; // static
 uniform float uDepthBufferSize; // static
 uniform int uShadowBlurQuality; // static
 uniform vec2 uPCSSKernel[64]; // static
-
-uniform int uLightTextureEnabled; // static
-uniform sampler2D uLightTexture; // static pass_uv
-uniform vec4 uLightTextureTransform; // static
 
 uniform vec3 uSSSRadius;
 
@@ -47,7 +48,6 @@ varying vec4 vColor;
 #pragma shady: inline(common_material.SSS_TRANSLUCENCY_LIB)
 #pragma shady: inline(common_pcss.PCSS_COMMON_LIB)
 #pragma shady: inline(common_shadows.PCSS_PLANE_LIB)
-#pragma shady: inline(common_light_texture.LIGHT_TEXTURE_LIB)
 
 float getSpotDepth(vec2 coord)
 {
@@ -79,9 +79,10 @@ float getShadowMapDepth(ShadowReceiver receiver, vec2 texelCoord)
 
 float getSpotShadow(vec2 coord, float fragDepth, vec2 depthSlope, float bias, out float centerDepth)
 {
+	bool perspective = uLightSpotSharpness >= 0.0;
 	vec2 centerCoord = getShadowTexelCoord(coord, vec2(uDepthBufferSize), vec2(0.0), vec2(1.0));
 	centerDepth = getSpotDepth(centerCoord);
-	float surfaceDepth = getShadowPerspectiveDepth(coord, fragDepth, centerCoord, depthSlope);
+	float surfaceDepth = perspective ? getShadowPerspectiveDepth(coord, fragDepth, centerCoord, depthSlope) : getPCSSReceiverDepth(coord, fragDepth, centerCoord, depthSlope);
 	if (uShadowBlurQuality <= 0 || uShadowRadius <= 0.0)
 		return getPCSSVisibility(surfaceDepth, centerDepth, bias);
 
@@ -97,9 +98,9 @@ float getSpotShadow(vec2 coord, float fragDepth, vec2 depthSlope, float bias, ou
 	float localRadius = min(uShadowRadius / max(fragDepth, uLightNear), 0.5 / uDepthBufferSize);
 	receiver.localRadius = min(max(localRadius, minimumRadius), receiver.searchRadius);
 	receiver.lightRadius = uShadowRadius;
-	receiver.radiusScale = 1.0 / max(fragDepth, uLightNear);
+	receiver.radiusScale = perspective ? 1.0 / max(fragDepth, uLightNear) : 1.0;
 	receiver.nearDepth = uLightNear;
-	receiver.perspective = true;
+	receiver.perspective = perspective;
 	receiver.coord = coord;
 	receiver.depthSlope = depthSlope;
 
@@ -114,9 +115,26 @@ void main()
 	vec2 tex = vTexCoord;
 	vec4 baseColor = texture2D(uTexture, tex) * vColor;
 	vec3 lightCol = uLightColor.rgb * uLightStrength;
+	vec3 goboMask = vec3(1.0);
+	bool areaLight = uLightSpotSharpness < 0.0;
+	if (uGoboEnabled != 0 && vScreenCoord.w > 0.0)
+	{
+		vec2 goboCoord = areaLight ? (vec2(vScreenCoord.x, -vScreenCoord.y) + 1.0) * 0.5 : (vec2(vScreenCoord.x, -vScreenCoord.y) / max(vScreenCoord.z, 0.0001) + 1.0) * 0.5;
+		goboCoord = fract(goboCoord * uGoboRepeat + uGoboOffset);
+		vec4 goboColor = texture2D(uLightGobo, goboCoord);
+		goboMask = goboColor.rgb * goboColor.a;
+		lightCol *= goboMask;
+	}
 	float shadowFragDepth = min(vShadowCoord.z, uLightFar);
-	vec2 shadowFragCoord = (vec2(vShadowCoord.x, -vShadowCoord.y) / max(vShadowCoord.z, 0.0001) + 1.0) * 0.5;
-	vec2 depthSlope = getPCSSSpotSlope(uShadowMatrix, vShadowCoord.xyz, normalize(vNormal));
+	vec2 shadowFragCoord = areaLight ? (vec2(vShadowCoord.x, -vShadowCoord.y) + 1.0) * 0.5 : (vec2(vShadowCoord.x, -vShadowCoord.y) / max(vShadowCoord.z, 0.0001) + 1.0) * 0.5;
+	vec2 depthSlope;
+	if (areaLight)
+	{
+		vec2 areaSlope = getPCSSOrthoSlope(uShadowMatrix, normalize(vNormal));
+		depthSlope = vec2(areaSlope.x, -areaSlope.y) * 2.0;
+	}
+	else
+		depthSlope = getPCSSSpotSlope(uShadowMatrix, vShadowCoord.xyz, normalize(vNormal));
 	
 	handleAlphaDiscard(baseColor);
 	
@@ -126,7 +144,7 @@ void main()
 		float roughness, metallic, emissive, F0, sss;
 		getMaterial(roughness, metallic, emissive, F0, sss);
 		vec3 normal = getMaterialNormal(vTexCoord, vPosition, getTBN(vNormal, vTangent));
-		vec3 lightDir = normalize(uLightPosition - vPosition);
+		vec3 lightDir = areaLight ? normalize(uLightDirection) : normalize(uLightPosition - vPosition);
 		vec3 baseColorLinear = pow(baseColor.rgb, vec3(uGamma));
 		vec3 specularF0 = mix(vec3(F0), baseColorLinear, metallic);
 		vec3 F = getDirectFresnel(normal, lightDir, uCameraPosition, vPosition, specularF0);
@@ -138,32 +156,44 @@ void main()
 		vec3 subsurf = vec3(0.0);
 		
 		// Check if not behind the spot light
-		if (vScreenCoord.w > 0.0)
+		if ((areaLight && vScreenCoord.z > uLightNear) || (!areaLight && vScreenCoord.w > 0.0))
 		{
 			// Diffuse factor
 			dif = max(0.0, dot(normal, lightDir));
 			
 			// Attenuation factor
-			att = getLightAttenuation(distance(vPosition, uLightPosition), uLightFar, uLightFadeSize, uLightRealisticFalloff);
+			float lightDistance = areaLight ? vScreenCoord.z : distance(vPosition, uLightPosition);
+			att = getLightAttenuation(lightDistance, uLightFar, uLightFadeSize, uLightRealisticFalloff);
 			dif *= att;
 			
 			if (dif > 0.0 || sss > 0.0)
 			{
-				// Spotlight circle
+				// Spotlight circle; area emitters use the full projected gobo instead
 				float fragDepth = min(vScreenCoord.z, uLightFar);
-				vec2 fragCoord = (vec2(vScreenCoord.x, -vScreenCoord.y) / vScreenCoord.z + 1.0) * 0.5;
+				vec2 fragCoord = areaLight ? (vec2(vScreenCoord.x, -vScreenCoord.y) + 1.0) * 0.5 : (vec2(vScreenCoord.x, -vScreenCoord.y) / vScreenCoord.z + 1.0) * 0.5;
 				
-				// Texture position must be valid
-				if (fragCoord.x > 0.0 && fragCoord.y > 0.0 && fragCoord.x < 1.0 && fragCoord.y < 1.0)
+				if (uLightSpotSharpness >= 0.0)
 				{
-					// Create circle
-					difMask = 1.0 - clamp((distance(fragCoord, vec2(0.5, 0.5)) - 0.5 * uLightSpotSharpness) / (0.5 * max(0.01, 1.0 - uLightSpotSharpness)), 0.0, 1.0);
-				} 
+					// Texture position must be valid
+					if (fragCoord.x > 0.0 && fragCoord.y > 0.0 && fragCoord.x < 1.0 && fragCoord.y < 1.0)
+					{
+						// Create circle
+						difMask = 1.0 - clamp((distance(fragCoord, vec2(0.5, 0.5)) - 0.5 * uLightSpotSharpness) / (0.5 * max(0.01, 1.0 - uLightSpotSharpness)), 0.0, 1.0);
+					}
+					else
+						difMask = 0.0;
+				}
 				else
-					difMask = 0.0;
-				
-				if (difMask > 0.0 && uLightTextureEnabled > 0)
-					lightCol *= getLightTexture(fragCoord);
+				{
+					// Fade area emitters at the projected edges to avoid hard light bands
+					if (fragCoord.x > 0.0 && fragCoord.y > 0.0 && fragCoord.x < 1.0 && fragCoord.y < 1.0)
+					{
+						float edgeDistance = min(min(fragCoord.x, 1.0 - fragCoord.x), min(fragCoord.y, 1.0 - fragCoord.y));
+						difMask = smoothstep(0.0, 0.025, edgeDistance);
+					}
+					else
+						difMask = 0.0;
+				}
 				
 				dif *= difMask;
 				
@@ -174,7 +204,7 @@ void main()
 				if (difMask > 0.0)
 				{
 					// Calculate bias
-					float bias = 1.0;
+					float bias = 0.0;
 					
 					// Shadow
 					float sampleDepth;
@@ -199,11 +229,13 @@ void main()
 		// Calculate specular
 		if (uLightSpecular * dif * shadow > 0.0)
 		{
-			float sphereNormalization;
-			vec3 sphereLightDir = getSphereLightDirection(normal, uCameraPosition, vPosition, uLightPosition - vPosition, uLightSize * 0.5, roughness, sphereNormalization);
+			float sphereNormalization = 1.0;
+			vec3 sphereLightDir = lightDir;
+			if (!areaLight)
+				sphereLightDir = getSphereLightDirection(normal, uCameraPosition, vPosition, uLightPosition - vPosition, uLightSize * 0.5, roughness, sphereNormalization);
 			vec3 specular = getSpecular(normal, sphereLightDir, uCameraPosition, vPosition, specularF0, roughness) * sphereNormalization;
 			float specularStrength = uLightSpecular * (uLightRealisticFalloff > 0 ? uLightStrength : 1.0);
-			spec = (uLightTextureEnabled > 0 ? lightCol / max(uLightStrength, 0.0001) : uLightColor.rgb) * shadow * specularStrength * dif * specular;
+			spec = uLightColor.rgb * goboMask * shadow * specularStrength * dif * specular;
 		}
 	}
 	

@@ -4,8 +4,6 @@ void main() {}
 #region VOLUME_LIB
 #pragma shady: macro_begin VOLUME_LIB
 
-#define VOLUME_ZONES 8
-
 // Medium covering the whole scene
 uniform float uVolumeDensity;
 uniform vec4 uVolumeColor;
@@ -16,14 +14,6 @@ uniform float uVolumeTime;
 uniform float uVolumeScattering;
 uniform float uVolumeDistance;
 uniform int uVolumeSteps;
-
-// Shapes filled with a medium
-uniform int uVolumeZones;
-uniform mat4 uVolumeZoneMatrix[VOLUME_ZONES];
-uniform vec4 uVolumeZoneShape[VOLUME_ZONES];
-uniform vec4 uVolumeZoneNoise[VOLUME_ZONES];
-uniform vec4 uVolumeZonePosition[VOLUME_ZONES];
-uniform vec4 uVolumeZoneColor[VOLUME_ZONES];
 
 uniform vec3 uCameraPosition;
 uniform mat4 uViewMatrixInv;
@@ -83,40 +73,6 @@ float getSceneDensity(vec3 p, int octaves)
 	}
 	
 	return density;
-}
-
-float getZoneDensity(int zone, vec3 p, int octaves)
-{
-	vec4 shape = uVolumeZoneShape[zone];
-	vec4 settings = uVolumeZoneNoise[zone];
-	vec3 local = (uVolumeZoneMatrix[zone] * vec4(p, 1.0)).xyz;
-	local /= 8.0;
-	
-	// Distance from the center, one is the surface
-	float dis;
-	if (shape.x < 0.5)
-		dis = max(max(abs(local.x), abs(local.y)), abs(local.z));
-	else if (shape.x < 1.5)
-		dis = length(local);
-	else if (shape.x < 2.5)
-		dis = max(length(local.xy), abs(local.z));
-	else
-		dis = max(length(local.xy) / max(0.001, (1.0 - local.z) * 0.5), abs(local.z));
-	
-	float density = 1.0 - smoothstep(1.0 - max(shape.y, 0.001), 1.0, dis);
-	if (density <= 0.0)
-		return 0.0;
-	
-	if (octaves > 0 && settings.x > 0.0)
-	{
-		float travel = uVolumeTime * settings.z / settings.y;
-		vec3 coord = (p - uVolumeZonePosition[zone].xyz) / settings.y + vec3(settings.w + 511.3);
-		coord.z -= travel;
-		float noise = volumeNoise(coord, vec3(travel * 0.3, travel * 0.2, travel * 0.6), octaves);
-		density = clamp((density - settings.x * (1.0 - noise) * 1.5) * (1.0 + 2.0 * settings.x), 0.0, 1.0);
-	}
-	
-	return density * shape.z;
 }
 
 // Henyey-Greenstein, scaled so that an even medium returns one

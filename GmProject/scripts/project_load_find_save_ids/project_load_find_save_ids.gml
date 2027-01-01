@@ -38,6 +38,16 @@ function project_load_find_save_ids(isproject = false)
 		var pack = save_id_find(save_id_map[?project_pack]);
 		project_pack = pack != null ? pack : mc_res
 	}
+	if (is_string(project_pack_material))
+	{
+		var packmaterial = save_id_find(save_id_map[?project_pack_material]);
+		project_pack_material = packmaterial != null ? packmaterial : mc_res
+	}
+	if (is_string(project_pack_normal))
+	{
+		var packnormal = save_id_find(save_id_map[?project_pack_normal]);
+		project_pack_normal = packnormal != null ? packnormal : mc_res
+	}
 
 	// Set background references
 	if (env_loaded)
@@ -215,10 +225,6 @@ function project_load_find_save_ids(isproject = false)
 		// Glint
 		glint_tex = save_id_find(save_id_map[?glint_tex])
 		
-		// Picture of a spot light
-		if (light_tex != null)
-			light_tex = save_id_find(save_id_map[?light_tex])
-		
 		// Set part list
 		if (part_list != null)
 			for (var i = 0; i < ds_list_size(part_list); i++)
@@ -245,11 +251,20 @@ function project_load_find_save_ids(isproject = false)
 			continue
 		
 		value[e_value.PATH_OBJ] = save_id_find(save_id_map[?value[e_value.PATH_OBJ]])
+		value[e_value.FOG_DENSITY_PATH] = save_id_find(save_id_map[?value[e_value.FOG_DENSITY_PATH]])
 		value[e_value.ATTRACTOR] = save_id_find(save_id_map[?value[e_value.ATTRACTOR]])
 		
 		// IK targets
 		value[e_value.IK_TARGET] = save_id_find(save_id_map[?value[e_value.IK_TARGET]])
 		value[e_value.IK_TARGET_ANGLE] = save_id_find(save_id_map[?value[e_value.IK_TARGET_ANGLE]])
+		
+		// Follow targets
+		value[e_value.ROT_TARGET] = save_id_find(save_id_map[?value[e_value.ROT_TARGET]])
+		value[e_value.LOOK_AT_TARGET] = save_id_find(save_id_map[?value[e_value.LOOK_AT_TARGET]])
+		value[e_value.POS_TARGET] = save_id_find(save_id_map[?value[e_value.POS_TARGET]])
+		value[e_value.SCALE_TARGET] = save_id_find(save_id_map[?value[e_value.SCALE_TARGET]])
+		value[e_value.BEND_IK_TARGET] = save_id_find(save_id_map[?value[e_value.BEND_IK_TARGET]])
+		value[e_value.COPY_BEND_TARGET] = save_id_find(save_id_map[?value[e_value.COPY_BEND_TARGET]])
 		
 		if (value[e_value.TEXTURE_OBJ] = "none")
 			value[e_value.TEXTURE_OBJ] = 0

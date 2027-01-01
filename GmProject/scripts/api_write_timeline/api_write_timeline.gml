@@ -21,6 +21,9 @@ function api_write_timeline(tl, objname = null)
 			json_save_var("part_of", part_of.save_id)
 		}
 
+		if (type = e_tl_type.MODIFIER)
+			json_save_var("modifier", modifier_name_list[|modifier_type])
+
 		json_save_var("position", tl_value_get_vec3(e_value.POS_X))
 		json_save_var("world_position", world_pos)
 		json_save_var("rotation", tl_value_get_vec3(e_value.ROT_X))

@@ -2,11 +2,29 @@
 
 function tl_update_values_batch(transitions = false)
 {
-	if (keyframe_value_cache_reuse)
+	if (keyframe_value_cache_reuse && type != e_tl_type.MODIFIER)
 	{
 		if (!transitions)
+		{
 			for (var i = 0; i < array_length(keyframe_value_cache_channels); i++)
 				tl_update_values_ease(keyframe_value_cache_channels[i])
+
+			if (value_type[e_value_type.TRANSFORM_POS])
+				for (var vid = e_value.POS_X; vid <= e_value.POS_Z; vid++)
+					tl_update_values_ease(vid)
+
+			if (value_type[e_value_type.TRANSFORM_ROT])
+				for (var vid = e_value.ROT_X; vid <= e_value.ROT_Z; vid++)
+					tl_update_values_ease(vid)
+
+			if (value_type[e_value_type.TRANSFORM_SCA])
+				for (var vid = e_value.SCA_X; vid <= e_value.SCA_Z; vid++)
+					tl_update_values_ease(vid)
+
+			if (value_type[e_value_type.TRANSFORM_BEND])
+				for (var vid = e_value.BEND_ANGLE_X; vid <= e_value.BEND_ANGLE_Z; vid++)
+					tl_update_values_ease(vid)
+		}
 		
 		return 0
 	}
@@ -19,16 +37,18 @@ function tl_update_values_batch(transitions = false)
 		return 0
 	}
 
+	if (type = e_tl_type.MODIFIER)
+	{
+		var range = tl_modifier_value_range(modifier_type);
+		for (var vid = range[0]; vid <= range[1]; vid++)
+			tl_update_values_ease(vid, true)
+		return 0
+	}
+
 	// Position
 	if (value_type[e_value_type.TRANSFORM_POS])
-	{
 		for (var vid = e_value.POS_X; vid <= e_value.POS_Z; vid++)
 			tl_update_values_ease(vid, true)
-
-		if (type != e_tl_type.PATH && type != e_tl_type.PATH_POINT)
-			for (var vid = e_value.PATH_OBJ; vid <= e_value.PATH_OFFSET; vid++)
-				tl_update_values_ease(vid, true)
-	}
 
 	// Rotation
 	if (value_type[e_value_type.TRANSFORM_ROT])
@@ -42,13 +62,8 @@ function tl_update_values_batch(transitions = false)
 
 	// Bend
 	if (value_type[e_value_type.TRANSFORM_BEND])
-	{
 		for (var vid = e_value.BEND_ANGLE_X; vid <= e_value.BEND_ANGLE_Z; vid++)
 			tl_update_values_ease(vid, true)
-
-		for (var vid = e_value.IK_TARGET; vid <= e_value.IK_ANGLE_OFFSET; vid++)
-			tl_update_values_ease(vid, true)
-	}
 
 	// Path point
 	if (value_type[e_value_type.TRANSFORM_PATH_POINT])
@@ -58,6 +73,11 @@ function tl_update_values_batch(transitions = false)
 	// Color
 	if (value_type[e_value_type.MATERIAL_COLOR])
 		for (var vid = e_value.ALPHA; vid <= e_value.WIND_INFLUENCE; vid++)
+			tl_update_values_ease(vid, true)
+
+	// Volumetric fog
+	if (value_type[e_value_type.APPEARANCE])
+		for (var vid = e_value.FOG_VOLUME_ENABLED; vid <= e_value.FOG_PHASE_MODEL; vid++)
 			tl_update_values_ease(vid, true)
 
 	// Particles
@@ -73,7 +93,22 @@ function tl_update_values_batch(transitions = false)
 
 		// Spotlight
 		if (value_type[e_value_type.SPOTLIGHT])
+		{
 			for (var vid = e_value.LIGHT_SPOT_RADIUS; vid <= e_value.LIGHT_SPOT_SHARPNESS; vid++)
+				tl_update_values_ease(vid, true)
+		}
+
+		if (value_type[e_value_type.SPOTLIGHT] || type = e_tl_type.AREA_LIGHT)
+		{
+			tl_update_values_ease(e_value.TEXTURE_OBJ, true)
+			tl_update_values_ease(e_value.LIGHT_SPOT_GOBO_H_OFFSET, true)
+			tl_update_values_ease(e_value.LIGHT_SPOT_GOBO_V_OFFSET, true)
+			tl_update_values_ease(e_value.LIGHT_SPOT_GOBO_H_REPEAT, true)
+			tl_update_values_ease(e_value.LIGHT_SPOT_GOBO_V_REPEAT, true)
+		}
+
+		if (type = e_tl_type.AREA_LIGHT)
+			for (var vid = e_value.LIGHT_AREA_SIZE_X; vid <= e_value.LIGHT_AREA_SIZE_Z; vid++)
 				tl_update_values_ease(vid, true)
 	}
 

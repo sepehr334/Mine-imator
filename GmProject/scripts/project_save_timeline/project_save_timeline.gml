@@ -10,6 +10,8 @@ function project_save_timeline()
 		json_save_var("id", save_id)
 		json_save_var("type", tl_type_name_list[|type])
 		json_save_var("name", json_string_encode(name))
+		if (type = e_tl_type.MODIFIER)
+			json_save_var("modifier_type", modifier_type)
 		
 		json_save_var_save_id("temp", temp)
 		json_save_var_bool("has_temp", has_temp)
@@ -18,6 +20,19 @@ function project_save_timeline()
 		json_save_var_bool("hide", hide)
 		json_save_var_bool("lock", lock)
 		json_save_var_bool("ghost", ghost)
+		if (type = e_tl_type.AUDIO_TRACK || type = e_tl_type.SURFACE)
+		{
+			json_save_var_bool("audio_spatial", audio_spatial)
+			json_save_var("audio_radius", audio_radius)
+			json_save_var("audio_falloff", audio_falloff)
+		}
+		if (type = e_tl_type.SURFACE)
+		{
+			json_save_var("video_start", video_start)
+			json_save_var("video_volume", video_volume)
+			json_save_var_bool("video_loop", video_loop)
+			json_save_var_bool("video_spatial", video_spatial)
+		}
 		json_save_var("render_depth", render_depth)
 		json_save_var_bool("render_depth_custom", render_depth_custom)
 		
@@ -274,35 +289,18 @@ function project_save_timeline()
 			json_save_var_bool("glow", glow)
 			json_save_var_bool("glow_texture", glow_texture)
 			json_save_var_bool("only_render_glow", only_render_glow)
+			json_save_var_bool("volumetric_fog", volumetric_fog)
+			if (volumetric_fog_override != null)
+				json_save_var_bool("volumetric_fog_override", volumetric_fog_override)
+			json_save_var("volumetric_fog_density", volumetric_fog_density)
+			json_save_var("volumetric_fog_edge", volumetric_fog_edge)
 			
 			json_save_var_bool("texture_blur", texture_blur)
 			json_save_var_bool("texture_filtering", texture_filtering)
 			json_save_var_bool("shadows", shadows)
 			
 			if (type_is_light(type))
-			{
 				json_save_var_bool("realistic_falloff", realistic_falloff)
-				json_save_var("light_volume", light_volume)
-			}
-
-			if (type = e_tl_type.SPOT_LIGHT)
-			{
-				json_save_var_save_id("light_tex", light_tex)
-				json_save_var("light_tex_scale", light_tex_scale)
-				json_save_var("light_tex_rotation", light_tex_rotation)
-				json_save_var("light_tex_speed", light_tex_speed)
-			}
-
-			if (type_is_shape(type))
-			{
-				json_save_var_bool("volume", volume)
-				json_save_var("volume_density", volume_density)
-				json_save_var("volume_softness", volume_softness)
-				json_save_var("volume_noise", volume_noise)
-				json_save_var("volume_noise_size", volume_noise_size)
-				json_save_var("volume_speed", volume_speed)
-				json_save_var("volume_emission", volume_emission)
-			}
 			
 			json_save_var_bool("ssao", ssao)
 			json_save_var_bool("fog", fog)

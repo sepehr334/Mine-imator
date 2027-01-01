@@ -10,7 +10,7 @@ function list_init(name)
 		var armor, variant, statelist;
 		armor = mc_assets.model_name_map[?"armor"]
 		variant = state_vars_get_value(bench_settings.model_state, "helmet")
-		
+
 		if (state_vars_get_value(bench_settings.model_state, "chestplate") != variant ||
 			state_vars_get_value(bench_settings.model_state, "leggings") != variant ||
 			state_vars_get_value(bench_settings.model_state, "boots") != variant)
@@ -18,7 +18,7 @@ function list_init(name)
 			menu_add_item("multiple", text_get("list/multiple"))
 			list_item_last.disabled = true
 		}
-		
+
 		statelist = armor.states_map[?"chestplate"]
 		for (var i = 0; i < statelist.value_amount; i++)
 			menu_add_item(statelist.value_name[i], minecraft_asset_get_name("model/state/value", statelist.value_name[i]))
@@ -45,6 +45,33 @@ function list_init(name)
 	
 	switch (name)
 	{
+		case "frame_editor/modifier_add_constraints":
+		case "frame_editor/modifier_add_effects":
+		case "frame_editor/modifier_add_fog":
+		{
+			var target = tl_edit;
+			if (target.type = e_tl_type.MODIFIER)
+				target = target.parent
+
+			var isconstraint = (name = "frame_editor/modifier_add_constraints");
+			var isfog = (name = "frame_editor/modifier_add_fog");
+			var firsttype = (isconstraint ? e_modifier.PATH : (isfog ? e_modifier.FOG_NOISE : e_modifier.FRAMESKIP));
+			var lasttype = (isconstraint ? e_modifier.LIMIT_SCALE : (isfog ? e_modifier.FOG_TOP_CUTOFF : e_modifier.SHAKE));
+			for (var modifiertype = firsttype; modifiertype <= lasttype; modifiertype++)
+			{
+				if (!setting_advanced_mode && isconstraint && tl_modifier_is_advanced(modifiertype))
+					continue
+				if (!tl_modifier_supported(target, modifiertype))
+					continue
+
+				menu_add_item(modifiertype, text_get("frame_editor/modifier_add/" + modifier_name_list[|modifiertype]))
+				if (tl_modifier_find(target, modifiertype) != null)
+					list_item_last.disabled = true
+			}
+
+			return list_init_end()
+		}
+
 		// Build structure
 		case "build_tool/structure":
 		{
@@ -751,11 +778,18 @@ function list_init(name)
 		case "environment/ground_tex_material":
 		case "environment/ground_tex_normal":
 		{
+			var defaultchannel = e_texture_channel.DIFFUSE;
+			if (name = "environment/ground_tex_material")
+				defaultchannel = e_texture_channel.MATERIAL
+			else if (name = "environment/ground_tex_normal")
+				defaultchannel = e_texture_channel.NORMAL
+			var defaultres = res_eval(project_pack_res, defaultchannel);
+
 			// Import from file
 			menu_add_item(e_option.BROWSE, text_get("list/browse"), null, icons.FOLDER)
 			
 			// Default
-			menu_add_item(project_pack_res, text_get("list/default", res_eval(project_pack_res).display_name), res_eval(project_pack_res).block_preview_texture)
+			menu_add_item(project_pack_res, text_get("list/default", defaultres.display_name), defaultres.block_preview_texture)
 			
 			// Add existing resources
 			for (var i = 0; i < ds_list_size(res_list.display_list); i++)
@@ -764,17 +798,17 @@ function list_init(name)
 				
 				if (name = "environment/ground_tex_material") // Material
 				{
-					if (res != res_eval(project_pack_res) && res.block_sheet_texture_material[e_block_sheet.STATIC16] != null)
+					if (res != defaultres && res.block_sheet_texture_material[e_block_sheet.STATIC16] != null)
 						menu_add_item(res, res.display_name, res.block_preview_texture)
 				}
 				else if (name = "environment/ground_tex_normal") // Normal
 				{
-					if (res != res_eval(project_pack_res) && res.block_sheet_texture_normal[e_block_sheet.STATIC16] != null)
+					if (res != defaultres && res.block_sheet_texture_normal[e_block_sheet.STATIC16] != null)
 						menu_add_item(res, res.display_name, res.block_preview_texture)
 				}
 				else // Diffuse
 				{
-					if (res != res_eval(project_pack_res) && res.block_sheet_texture[e_block_sheet.STATIC16] != null)
+					if (res != defaultres && res.block_sheet_texture[e_block_sheet.STATIC16] != null)
 						menu_add_item(res, res.display_name, res.block_preview_texture)
 				}
 			}
@@ -857,6 +891,7 @@ function list_init(name)
 		
 		// Path objects
 		case "frame_editor/path":
+		case "frame_editor/fog_density_path":
 		{
 			menu_add_item(null, text_get("list/none"))
 			
@@ -864,6 +899,29 @@ function list_init(name)
 				if (type = e_tl_type.PATH)
 					menu_add_item(id, display_name)
 			
+			break
+		}
+
+		case "frame_editor/fog_scale_mode":
+		{
+			menu_add_item(e_fog_scale_mode.BOUNDS, text_get("frame_editor/fog_scale_mode/bounds"))
+			menu_add_item(e_fog_scale_mode.TEXTURE, text_get("frame_editor/fog_scale_mode/texture"))
+			break
+		}
+
+		case "frame_editor/fog_phase_model":
+		{
+			menu_add_item(e_fog_phase_model.POWER_LOBE, text_get("frame_editor/fog_phase_model/power_lobe"))
+			menu_add_item(e_fog_phase_model.DUAL_HG, text_get("frame_editor/fog_phase_model/dual_hg"))
+			break
+		}
+
+		case "frame_editor/fog_color_ramp/interpolation":
+		case "frame_editor/fog_density_ramp/interpolation":
+		{
+			menu_add_item(e_fog_interpolation.LINEAR, text_get("frame_editor/fog_interpolation/linear"))
+			menu_add_item(e_fog_interpolation.SMOOTH, text_get("frame_editor/fog_interpolation/smooth"))
+			menu_add_item(e_fog_interpolation.INSTANT, text_get("frame_editor/fog_interpolation/instant"))
 			break
 		}
 		
@@ -966,7 +1024,7 @@ function list_init(name)
 			// Default
 			var texsource, texobj;
 			texsource = temp.model_tex_material
-			texobj = res_eval(texsource)
+			texobj = res_eval(texsource, e_texture_channel.MATERIAL)
 			
 			// Animatable special block in scenery
 			if ((tl_edit.type = e_tl_type.SPECIAL_BLOCK || tl_edit.type = e_tl_type.MODEL_PART) && tl_edit.part_root != null)
@@ -975,12 +1033,12 @@ function list_init(name)
 				{
 					with (tl_edit.part_root.temp)
 					{
-						if (res_eval(block_tex_material).type = e_res_type.PACK)
+						if (res_eval(block_tex_material, e_texture_channel.MATERIAL).type = e_res_type.PACK)
 							texsource = block_tex_material
 						else
 							texsource = model_tex_material
 					}
-					texobj = res_eval(texsource)
+					texobj = res_eval(texsource, e_texture_channel.MATERIAL)
 				}
 			}
 			
@@ -1037,7 +1095,7 @@ function list_init(name)
 			// Default
 			var texsource, texobj;
 			texsource = temp.model_tex_normal
-			texobj = res_eval(texsource)
+			texobj = res_eval(texsource, e_texture_channel.NORMAL)
 			
 			// Animatable special block in scenery
 			if ((tl_edit.type = e_tl_type.SPECIAL_BLOCK || tl_edit.type = e_tl_type.MODEL_PART) && tl_edit.part_root != null)
@@ -1046,12 +1104,12 @@ function list_init(name)
 				{
 					with (tl_edit.part_root.temp)
 					{
-						if (res_eval(block_tex_normal).type = e_res_type.PACK)
+						if (res_eval(block_tex_normal, e_texture_channel.NORMAL).type = e_res_type.PACK)
 							texsource = block_tex_normal
 						else
 							texsource = model_tex_normal
 					}
-					texobj = res_eval(texsource)
+					texobj = res_eval(texsource, e_texture_channel.NORMAL)
 				}
 			}
 			
@@ -1100,21 +1158,28 @@ function list_init(name)
 		case "frame_editor/block_tex":
 		case "frame_editor/block_tex_material":
 		case "frame_editor/block_tex_normal":
-		{	
-			var temp, texsource, texobj;
+		{
+			var temp, texsource, texobj, texchannel;
 			temp = tl_edit.temp
 			if (tl_edit.type = e_tl_type.STRUCTURE)
 				temp = tl_edit
+			texchannel = e_texture_channel.DIFFUSE
 			
 			// Default
 			if (name = "frame_editor/block_tex_material")
+			{
 				texsource = temp.block_tex_material
+				texchannel = e_texture_channel.MATERIAL
+			}
 			else if (name = "frame_editor/block_tex_normal")
+			{
 				texsource = temp.block_tex_normal
+				texchannel = e_texture_channel.NORMAL
+			}
 			else if (name = "frame_editor/block_tex")
 				texsource = temp.block_tex
 			
-			texobj = res_eval(texsource)
+			texobj = res_eval(texsource, texchannel)
 			
 			// Animatable block in scenery
 			if (tl_edit.type = e_tl_type.BLOCK && tl_edit.block_timeline)
@@ -1123,12 +1188,12 @@ function list_init(name)
 				{
 					if (name = "frame_editor/block_tex_material")
 					{
-						if (res_eval(block_tex_material).type = e_res_type.PACK || res_eval(block_tex_material).type = e_res_type.BLOCK_SHEET)
+						if (res_eval(block_tex_material, e_texture_channel.MATERIAL).type = e_res_type.PACK || res_eval(block_tex_material, e_texture_channel.MATERIAL).type = e_res_type.BLOCK_SHEET)
 							texsource = block_tex_material
 					}
 					else if (name = "frame_editor/block_tex_normal")
 					{
-						if (res_eval(block_tex_normal).type = e_res_type.PACK || res_eval(block_tex_normal).type = e_res_type.BLOCK_SHEET)
+						if (res_eval(block_tex_normal, e_texture_channel.NORMAL).type = e_res_type.PACK || res_eval(block_tex_normal, e_texture_channel.NORMAL).type = e_res_type.BLOCK_SHEET)
 							texsource = block_tex_normal
 					}
 					else if (name = "frame_editor/block_tex")
@@ -1138,7 +1203,7 @@ function list_init(name)
 					}
 				}
 
-				texobj = res_eval(texsource)
+				texobj = res_eval(texsource, texchannel)
 			}
 			
 			menu_add_item(texsource, text_get("list/default", texobj.display_name), texobj.block_preview_texture)
@@ -1160,15 +1225,24 @@ function list_init(name)
 		case "frame_editor/item_tex_normal":
 		{
 			// Default
-			var texobj, texsource;
+			var texobj, texsource, texchannel;
 			
 			if (name = "frame_editor/item_tex_material")
+			{
 				texsource = tl_edit.temp.item_tex_material
+				texchannel = e_texture_channel.MATERIAL
+			}
 			else if (name = "frame_editor/item_tex_normal")
+			{
 				texsource = tl_edit.temp.item_tex_normal
+				texchannel = e_texture_channel.NORMAL
+			}
 			else
+			{
 				texsource = tl_edit.temp.item_tex
-			texobj = res_eval(texsource)
+				texchannel = e_texture_channel.DIFFUSE
+			}
+			texobj = res_eval(texsource, texchannel)
 			
 			if (texobj.type = e_res_type.TEXTURE)
 				menu_add_item(null, text_get("list/default", texobj.display_name), texobj.texture)
@@ -1235,6 +1309,7 @@ function list_init(name)
 		
 		// Camera lens dirt texture
 		case "frame_editor/camera_effect/lens_dirt/texture":
+		case "frame_editor/light/gobo/texture":
 		{
 			menu_add_item(null, text_get("list/default", text_get("list/none")))
 			
@@ -1400,6 +1475,21 @@ function list_init(name)
 
 			break
 		}
+
+		case "project/pack_material":
+		case "project/pack_normal":
+		{
+			menu_add_item("", text_get("project/pack_none"), mc_res.block_preview_texture)
+
+			for (var i = 0; i < ds_list_size(res_list.display_list); i++)
+			{
+				var res = res_list.display_list[|i];
+				if (res != mc_res && res.type = e_res_type.PACK)
+					menu_add_item(res.filename, res.display_name, res.block_preview_texture)
+			}
+
+			break
+		}
 		
 		// Export format
 		case "export_movie/format":
@@ -1461,6 +1551,14 @@ function list_init(name)
 			break
 		}
 		
+		// Composition guide
+		case "view/composition_guide":
+		{
+			for (var i = 0; i < ds_list_size(composition_guide_list); i++)
+				menu_add_item(i, text_get("view/composition_guide/" + composition_guide_list[|i]))
+			break
+		}
+
 		// Project sort
 		case "startup/sort_by":
 		{
@@ -1558,6 +1656,7 @@ function list_init(name)
 		}
 		
 		// Camera effect
+		case "frame_editor/camera_effect/add":
 		case "timeline_editor/effect":
 		{
 			for (var i = 0; i < e_cam_fx.amount; i++)
@@ -1622,23 +1721,6 @@ function list_init(name)
 			break
 		}
 		
-		// Picture of a spot light
-		case "timeline_editor/light_tex":
-		{
-			// None
-			menu_add_item(null, text_get("list/none"))
-
-			// Add existing resources
-			for (var i = 0; i < ds_list_size(res_list.display_list); i++)
-			{
-				var res = res_list.display_list[|i];
-				if (res.texture)
-					menu_add_item(res, res.display_name, res.texture)
-			}
-
-			break
-		}
-
 		// Background sky sun texture
 		case "timeline_editor/glint/tex":
 		{

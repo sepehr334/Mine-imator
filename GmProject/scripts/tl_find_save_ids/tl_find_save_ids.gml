@@ -5,7 +5,6 @@ function tl_find_save_ids()
 	part_of = save_id_find(part_of)
 	part_root = save_id_find(part_root)
 	glint_tex = save_id_find(glint_tex)
-	light_tex = save_id_find(light_tex)
 
 	if (has_block_tex && part_of = null)
 	{

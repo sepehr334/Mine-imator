@@ -301,15 +301,19 @@ function menu_draw()
 			m.menu_nav_index = mod_fix(m.menu_nav_index, m.menu_amount)
 		}
 		
-		if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_escape))
+		if (keyboard_check_pressed(vk_escape))
 		{
-			if (m.menu_nav_use)
+			m.menu_ani_type = "hide"
+			m.menu_nav_use = false
+		}
+		else if (keyboard_check_pressed(vk_enter) && m.menu_nav_use)
+		{
+			var navitem = m.menu_list.item[|m.menu_nav_index];
+			if (!navitem.disabled)
 			{
 				navclose = true
-				mouseitem = m.menu_list.item[|m.menu_nav_index]
+				mouseitem = navitem
 			}
-			else
-				m.menu_ani_type = "hide"
 		}
 		
 		// Extend timeline dropdown 
@@ -320,7 +324,19 @@ function menu_draw()
 			
 			list_destroy(m.menu_list)
 			
-			m.menu_list = menu_timeline_init(m)
+			var inlinevalid = (m.menu_inline_target = null || (frame_editor_inline_valid(m.menu_inline_owner, m.menu_inline_target) && save_id_get(m.menu_inline_target) = m.menu_inline_save_id));
+			if (inlinevalid && m.menu_inline_target != null)
+				frame_editor_inline_begin(m.menu_inline_owner, m.menu_inline_target)
+			if (inlinevalid)
+				m.menu_list = menu_timeline_init(m)
+			else
+			{
+				log("Inline edit cancelled", "The selected item is no longer available")
+				m.menu_ani_type = "hide"
+				m.menu_list = menu_timeline_init(m)
+			}
+			if (inlinevalid && m.menu_inline_target != null)
+				frame_editor_inline_end()
 			m.menu_amount = ds_list_size(m.menu_list.item)
 			m.menu_item_extend = null
 			m.menu_list.show_ticks = false

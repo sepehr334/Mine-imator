@@ -30,6 +30,8 @@ function project_reset()
 	project_author = ""
 	project_description = ""
 	project_pack = mc_res
+	project_pack_material = mc_res
+	project_pack_normal = mc_res
 	project_pack_has_models = false
 	
 	project_video_width = 1280
@@ -39,6 +41,8 @@ function project_reset()
 	project_tempo = 24
 	project_grid_columns = 3
 	project_grid_rows = 3
+	project_composition_guide = e_composition_guide.RULE_OF_THIRDS
+	project_grid_alpha = 0.8
 	view_main.camera = view_camera_work
 	view_second.camera = view_camera_active
 	
@@ -137,6 +141,8 @@ function project_reset()
 	timeline_intervals_show = false
 	timeline_interval_size = 24
 	timeline_interval_offset = 0
+	timeline_record_keyframes = false
+	timeline_record_keyframes_frames = 1
 	timeline_hide_color_tag = array_create(9, false)
 	
 	copy_kf_amount = 0

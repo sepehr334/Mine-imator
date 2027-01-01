@@ -47,6 +47,10 @@ function api_environment_set(vid, val)
 		case e_value.ENV_WIND_DIRECTION:				action_env_wind_direction(val, false); break
 		case e_value.ENV_WIND_DIRECTIONAL_SPEED:		action_env_wind_directional_speed(val * 100, false); break
 		case e_value.ENV_WIND_DIRECTIONAL_STRENGTH:		action_env_wind_directional_strength(val, false); break
+		case e_value.ENV_SUNLIGHT_VOLUME_STRENGTH:		action_env_sunlight_volume_strength(val * 100, false); break
+		case e_value.ENV_GODRAY_SHOW:					action_env_godray_show(val); break
+		case e_value.ENV_GODRAY_STRENGTH:				action_env_godray_strength(val * 100, false); break
+		case e_value.ENV_GODRAY_DENSITY:				action_env_godray_density(val * 100, false); break
 		case e_value.ENV_VOLUME:				action_env_volume(val); break
 		case e_value.ENV_VOLUME_COLOR:			action_env_volume_color(val); break
 		case e_value.ENV_VOLUME_DENSITY:		action_env_volume_density(val * 100, false); break

@@ -44,6 +44,8 @@ function res_event_create()
 	model_shape_vbuffer_map = null
 	model_shape_alpha_map = null
 	
+	model_use_blend_color = false
+	
 	player_skin = false
 	
 	pack_texture_page = -1
@@ -157,6 +159,9 @@ function res_event_create()
 	scenery_randomize = true
 	
 	texture = null
+	is_video = false
+	video_duration = 0
+	video_has_audio = false
 	
 	font = null
 	font_preview = null

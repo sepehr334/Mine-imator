@@ -5,7 +5,7 @@
 function render_high_volume_light(tl, usebuffer)
 {
 	var strength, dir;
-	strength = render_light_strength * app.env_volume_lights * tl.light_volume
+	strength = render_light_strength * app.env_volume_lights * tl.value[e_value.LIGHT_VOLUME_STRENGTH]
 	dir = vec3_normalize(point3D_sub(render_light_to, render_light_from))
 
 	if (strength <= 0 || render_light_far <= 0)
@@ -38,7 +38,14 @@ function render_high_volume_light(tl, usebuffer)
 				render_set_uniform(e_uniform.LIGHT_SPOT_SHARPNESS, render_light_spot_sharpness)
 				render_set_uniform(e_uniform.LIGHT_MATRIX, render_spot_matrix)
 				render_set_uniform(e_uniform.SHADOW_MATRIX, render_shadow_matrix)
-				shader_light_texture_set()
+				render_set_uniform_int(e_uniform.GOBO_ENABLED, render_light_gobo_enabled)
+				render_set_uniform_vec2(e_uniform.GOBO_OFFSET, render_light_gobo_offset_x, render_light_gobo_offset_y)
+				render_set_uniform_vec2(e_uniform.GOBO_REPEAT, render_light_gobo_repeat_x, render_light_gobo_repeat_y)
+
+				var gobosampler = sampler_handle[e_sampler.LIGHT_GOBO];
+				texture_set_stage(gobosampler, sprite_get_texture(render_light_gobo_texture, 0))
+				gpu_set_texfilter_ext(gobosampler, true)
+				gpu_set_texrepeat_ext(gobosampler, true)
 			}
 
 			if (usebuffer)

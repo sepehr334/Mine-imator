@@ -10,6 +10,15 @@ contains the build scripts and instructions. For an executable release,
 use the corresponding source revision and dependency versions supplied
 by its distributor.
 
+## Simply Upscaled
+
+Area lights, light gobos, volumetric fog of objects, god rays, VHS and pixelate
+effects, modifiers, constraints, videos on surfaces, spatial audio, keyframe
+recording and composition guides come from
+[Simply Upscaled](https://github.com/YogaindoCR/Mine-imator-2.0.2-Simply-Upscaled-Build)
+(branch `2.1-Misu`, commit `b898679d`), by Wolviza, CreeZ and LensKase23.
+It has the same license as Mine-imator. Parts of it were changed for this build.
+
 ## Minecraft assets
 
 **Mine-imator is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.**

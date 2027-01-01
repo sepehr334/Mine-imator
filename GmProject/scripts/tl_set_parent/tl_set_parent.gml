@@ -7,8 +7,11 @@
 
 function tl_set_parent(newparent, index = -1, preserve = false, hobj = null, applyaction = true)
 {
+	if (type = e_tl_type.MODIFIER && modifier_parent != null && newparent != modifier_parent)
+		return false
+
 	var action = null;
-	if (applyaction)
+	if (applyaction && type != e_tl_type.MODIFIER)
 		action = tl_get_parent_action(newparent)
 	
 	var actiontarget, actionbend, actiontransform, actionlock, relink, parentindex, oldmatrix;
@@ -65,14 +68,23 @@ function tl_set_parent(newparent, index = -1, preserve = false, hobj = null, app
 	if (relink)
 	{
 		if (parent != null)
+		{
 			ds_list_delete_value(parent.tree_list, id)
+			if (parent != app)
+				tl_modifier_mark_values_applied(parent)
+		}
 
 		parent = newparent
 		if (index < 0)
 			index = ds_list_size(newparent.tree_list)
 
 		ds_list_insert(newparent.tree_list, index, id)
+		if (newparent != app)
+			tl_modifier_mark_values_applied(newparent)
 	}
+
+	if (type = e_tl_type.MODIFIER && modifier_parent = null && newparent != app && newparent != app.timeline_move_obj)
+		modifier_parent = newparent
 
 	// Keep unanimated transforms unchanged in world space
 	if (preserve && !actiontransform && relink && ds_list_size(keyframe_list) = 0)

@@ -10,6 +10,10 @@ function tl_update_values(temppose = false)
 		keyframe_next = null
 		keyframe_animate = false
 		keyframe_value_cache_valid = false
+		if (type = e_tl_type.MODIFIER && parent != app)
+			tl_modifier_apply(parent)
+		else if (type != e_tl_type.MODIFIER)
+			tl_modifier_apply(id)
 		
 		return 0
 	}
@@ -18,6 +22,19 @@ function tl_update_values(temppose = false)
 	keyframe_current = null
 	keyframe_next = null
 	
+	var keyframes, left, right, sample_marker;
+	sample_marker = app.timeline_marker
+	var frameskip, frameskipvalue;
+	frameskip = value[e_value.MODIFIER_FRAMESKIP]
+	frameskipvalue = value[e_value.MODIFIER_FRAMESKIP_VALUE]
+	if (type = e_tl_type.MODIFIER && modifier_type != e_modifier.FRAMESKIP && parent != app)
+	{
+		frameskip = parent.value[e_value.MODIFIER_FRAMESKIP]
+		frameskipvalue = parent.value[e_value.MODIFIER_FRAMESKIP_VALUE]
+	}
+	if (frameskip && frameskipvalue > 1)
+		sample_marker = floor(sample_marker / frameskipvalue) * frameskipvalue
+
 	// Search fresh each time so edits, reverse playback and seeks need no cursor invalidation
 	var kfcount, nextindex;
 	kfcount = ds_list_size(keyframe_list)
@@ -28,7 +45,7 @@ function tl_update_values(temppose = false)
 	if (kfcount > 0)
 		keyframe_next = keyframe_list[|min(nextindex, kfcount - 1)]
 
-	keyframe_progress = tl_update_values_progress(app.timeline_marker)
+	keyframe_progress = tl_update_values_progress(sample_marker)
 	keyframe_animate = (keyframe_current && keyframe_next && keyframe_current != keyframe_next)
 	
 	var cachevalues = (app.window_busy = "" && !app.history_resource_update && (app.timeline_playing || kfcount <= 1));
@@ -66,6 +83,8 @@ function tl_update_values(temppose = false)
 	keyframe_value_cache_next = keyframe_next
 	keyframe_value_cache_animate = keyframe_animate
 	keyframe_value_cache_start = app.timeline_playing_start_time
+	if (type = e_tl_type.MODIFIER && parent != app)
+		tl_modifier_apply(parent)
 	
 	// Play sounds
 	if (!temppose && type = e_tl_type.AUDIO_TRACK && !hide && app.timeline_marker > app.timeline_marker_previous && app.timeline_playing && app.window_busy != "timeline/marker")
@@ -76,10 +95,13 @@ function tl_update_values(temppose = false)
 			if (value[e_value.SOUND_OBJ] && value[e_value.SOUND_OBJ].ready && keyframe_prev != keyframe_current && keyframe_current.sound_play_index = null)
 			{
 				keyframe_current.sound_play_index = audio_play_sound(value[e_value.SOUND_OBJ].sound_index, 0, (value[e_value.SOUND_END] > 0 ? true : false))
+				audio_pause_sound(keyframe_current.sound_play_index)
 				
 				audio_sound_pitch(keyframe_current.sound_play_index, value[e_value.SOUND_PITCH])
 				audio_sound_set_track_position(keyframe_current.sound_play_index, (value[e_value.SOUND_START] mod (value[e_value.SOUND_OBJ].sound_samples / sample_rate)) * value[e_value.SOUND_PITCH])
 				audio_sound_gain(keyframe_current.sound_play_index, value[e_value.SOUND_VOLUME], 0)
+				tl_audio_spatial_update(keyframe_current.sound_play_index, value[e_value.SOUND_VOLUME])
+				audio_resume_sound(keyframe_current.sound_play_index)
 			}
 			
 			// Check if passed sounds should be stopped

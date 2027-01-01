@@ -12,11 +12,13 @@ function render_startup()
 	globalvar render_light_from, render_light_to, render_light_near, render_light_far, render_light_fov,
 			  render_light_color, render_light_strength, render_light_fade_size, render_light_spot_sharpness, render_shadow_matrix,
 			  render_sun_matrix, render_sun_direction, render_sun_near, render_sun_far, render_sun_shadow_scale, render_light_offset, render_shadow_from,
-			  render_spot_matrix, render_light_specular_strength, render_light_size, render_light_realistic_falloff;
+			  render_spot_matrix, render_light_specular_strength, render_light_size, render_light_realistic_falloff,
+			  render_light_gobo_texture, render_light_gobo_enabled, render_light_gobo_offset_x, render_light_gobo_offset_y,
+			  render_light_gobo_repeat_x, render_light_gobo_repeat_y;
 	
 	globalvar render_effects, render_fx_done, render_fx_list, render_fx_progress, render_camera_bloom, render_camera_dof,
 			  render_glow, render_glint, render_camera_ca, render_camera_distort, render_camera_cc, render_camera_grain,
-			  render_camera_vignette, render_overlay, render_camera_lens_dirt, render_camera_lens_dirt_bloom, render_camera_lens_dirt_glow,
+			  render_camera_vignette, render_camera_vhs, render_camera_pixelate, render_overlay, render_camera_lens_dirt, render_camera_lens_dirt_bloom, render_camera_lens_dirt_glow,
 			  render_ssao, render_shadows, render_indirect, render_reflections, render_resolution_factors, render_pass,
 			  render_tonemapper, render_tonemapper_names, render_exposure, render_gamma, render_auxiliary, render_auxiliary_material,
 			  render_fog_combined, render_sun_combined, render_color_combined, render_custom_blend_mode, render_place_parent_list;
@@ -69,6 +71,12 @@ function render_startup()
 	
 	render_light_specular_strength = 0
 	render_light_realistic_falloff = false
+	render_light_gobo_texture = spr_shape
+	render_light_gobo_enabled = false
+	render_light_gobo_offset_x = 0
+	render_light_gobo_offset_y = 0
+	render_light_gobo_repeat_x = 1
+	render_light_gobo_repeat_y = 1
 	
 	render_effects = false
 	render_fx_done = false
@@ -86,6 +94,8 @@ function render_startup()
 	render_camera_cc = false
 	render_camera_grain = false
 	render_camera_vignette = false
+	render_camera_vhs = false
+	render_camera_pixelate = false
 	render_overlay = false
 	render_camera_lens_dirt = true
 	render_camera_lens_dirt_bloom = true
@@ -138,22 +148,17 @@ function render_startup()
 	
 	// Surfaces for rendering
 	globalvar render_surface_pool_list, render_surface_pool_current,
-			  render_target, render_surface, render_surface_hdr, render_surface_hdr_post, render_surface_blur, render_surface_blur_temp, render_surface_depth, render_surface_depth_low, render_surface_normal,
+			  render_target, render_surface, render_surface_hdr, render_surface_hdr_post, render_surface_blur, render_surface_blur_temp, render_surface_depth, render_surface_depth_low, render_surface_volume_front, render_surface_volume_back, render_surface_normal,
 			  render_surface_diffuse, render_surface_material, render_surface_shadows, render_surface_specular, render_surface_lens,
 			  render_surface_mask, render_surface_fog, render_surface_sss, render_surface_sss_range, render_surface_glow,
 			  render_surface_indirect_raydata, render_surface_reflections_raydata,
 			  render_surface_samples, render_surface_post, render_surface_specular_base, depth_near, depth_far, render_fx_index;
 
-	globalvar render_volume_enabled, render_volume_zones, render_volume_zone_matrix, render_volume_zone_shape, render_volume_zone_noise, render_volume_zone_position, render_volume_zone_color,
-			  render_surface_volume, render_surface_volume_light, render_light_tex, render_light_tex_scale, render_light_tex_angle;
+	globalvar render_volume_enabled, render_surface_volume, render_surface_volume_light;
 
 	render_volume_enabled = false
-	render_volume_zones = 0
 	render_surface_volume = null
 	render_surface_volume_light = null
-	render_light_tex = null
-	render_light_tex_scale = 1
-	render_light_tex_angle = 0
 
 	render_surface_pool_list = ds_list_create()
 	render_surface_pool_current = null
@@ -179,6 +184,8 @@ function render_startup()
 	
 	render_surface_depth = null
 	render_surface_depth_low = null
+	render_surface_volume_front = null
+	render_surface_volume_back = null
 	render_surface_normal = null
 	render_surface_material = null
 	render_surface_diffuse = null
@@ -310,8 +317,9 @@ function render_startup()
 	render_surface_sun_buffer = array_create(render_cascades_count, null)
 	
 	// Render modes
-	globalvar render_mode, render_mode_shader_map, render_shader_obj, render_depth_pass, render_fast_pass;
+	globalvar render_mode, render_mode_shader_map, render_shader_obj, render_depth_pass, render_fast_pass, render_volumetric_tl;
 	render_mode = null
+	render_volumetric_tl = null
 	render_mode_shader_map = ds_int_map_create()
 	render_mode_shader_map[?e_render_mode.CLICK] = shader_replace
 	render_mode_shader_map[?e_render_mode.SELECT] = shader_blend
@@ -323,6 +331,8 @@ function render_startup()
 	render_mode_shader_map[?e_render_mode.COLOR_FOG_LIGHTS] = shader_color_fog_lights
 	render_mode_shader_map[?e_render_mode.ALPHA_FIX] = shader_alpha_fix
 	render_mode_shader_map[?e_render_mode.DEPTH] = shader_depth
+	render_mode_shader_map[?e_render_mode.VOLUMETRIC_FOG_ENTRY] = shader_depth
+	render_mode_shader_map[?e_render_mode.VOLUMETRIC_FOG_EXIT] = shader_depth
 	render_mode_shader_map[?e_render_mode.HIGH_LIGHT_SUN_DEPTH] = shader_depth_ortho
 	render_mode_shader_map[?e_render_mode.HIGH_LIGHT_SPOT_DEPTH] = shader_depth
 	render_mode_shader_map[?e_render_mode.HIGH_LIGHT_POINT_DEPTH] = shader_depth_point

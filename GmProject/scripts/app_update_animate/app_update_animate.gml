@@ -25,6 +25,10 @@ function app_update_animate(temppose = false, restoreenv = null)
 	spawnerarr = []
 	starttime = get_timer()
 	
+	// Sample frame-skip modifiers before their siblings use the target's stepped frame
+	if (updatevalues)
+		tl_modifier_update_values(temppose)
+
 	env_light_amount = 1
 	env_light_data[0] = 0
 	env_sun_direction = vec3(0)
@@ -47,6 +51,9 @@ function app_update_animate(temppose = false, restoreenv = null)
 	
 	with (obj_timeline)
 	{
+		if (type = e_tl_type.MODIFIER)
+			continue
+
 		// Update values
 		if (updatevalues)
 			tl_update_values(temppose)
@@ -130,6 +137,12 @@ function app_update_animate(temppose = false, restoreenv = null)
 			app.env_light_amount++
 		}
 		
+		if (value[e_value.MODIFIER_SHAKE])
+		{
+			modifier_shake_step += (app.timeline_marker - app.timeline_marker_previous) * value[e_value.MODIFIER_SHAKE_SPEED] / 25
+			modifier_shake_update = true
+		}
+		
 		// Block rendering
 		tl_update_render_blocks_transparent()
 	}
@@ -197,6 +210,36 @@ function app_update_animate(temppose = false, restoreenv = null)
 	if (api_render_active && api_render_camera_custom)
 		timeline_camera = api_render_camera
 	
+	if (!temppose)
+	{
+		with (obj_timeline)
+		{
+			if (type = e_tl_type.AUDIO_TRACK)
+			{
+				for (var k = 0; k < ds_list_size(keyframe_list); k++)
+				{
+					var kf = keyframe_list[|k];
+					if (audio_exists(kf.sound_play_index))
+						tl_audio_spatial_update(kf.sound_play_index, hide ? 0 : kf.value[e_value.SOUND_VOLUME])
+				}
+			}
+		}
+	}
+
+	with (obj_timeline)
+	{
+		if (type != e_tl_type.SURFACE || temp = null)
+			continue
+		var mediares;
+		with (temp)
+			mediares = temp_get_shape_texobj(other.value_inherit[e_value.TEXTURE_OBJ])
+		plane_video_update(mediares, temppose)
+	}
+
+	// Camera chosen by an API render
+	if (api_render_active && api_render_camera_custom)
+		timeline_camera = api_render_camera
+	
 	// Invalidate camera effects
 	tl_camera_effects_reset()
 	
@@ -233,6 +276,7 @@ function app_update_animate(temppose = false, restoreenv = null)
 		env_sky_time					= envvalues[e_value.ENV_SKY_TIME]
 		env_sky_rotation				= envvalues[e_value.ENV_SKY_ROTATION]
 		env_sunlight_strength			= envvalues[e_value.ENV_SUNLIGHT_STRENGTH]
+		env_sunlight_volume_strength	= envvalues[e_value.ENV_SUNLIGHT_VOLUME_STRENGTH]
 		env_sunlight_specular_strength	= envvalues[e_value.ENV_SUNLIGHT_SPECULAR_STRENGTH]
 		env_sunlight_angle				= envvalues[e_value.ENV_SUNLIGHT_ANGLE]
 		env_twilight					= envvalues[e_value.ENV_TWILIGHT]
@@ -283,6 +327,9 @@ function app_update_animate(temppose = false, restoreenv = null)
 		env_volume_distance				= envvalues[e_value.ENV_VOLUME_DISTANCE]
 		env_texture_animation_speed		= envvalues[e_value.ENV_TEXTURE_ANI_SPEED]
 		env_brightness					= envvalues[e_value.ENV_BRIGHTNESS]
+		env_godray_show					= envobj.value[e_value.ENV_GODRAY_SHOW]
+		env_godray_strength				= envobj.value[e_value.ENV_GODRAY_STRENGTH]
+		env_godray_density				= envobj.value[e_value.ENV_GODRAY_DENSITY]
 		
 		env_biome_next = env_biome
 		

@@ -13,10 +13,12 @@ function app_update_tl_edit_select()
 		text.enabled = false
 		light.enabled = false
 		light.has_spotlight = false
+		light.has_area_light = false
 		environment.enabled = false
 		transform.show = false
 		transform.enabled = false
 		constraints.enabled = false
+		modifier.enabled = false
 		material.enabled = false
 		keyframe.enabled = false
 	}
@@ -26,7 +28,6 @@ function app_update_tl_edit_select()
 		appearance.enabled = false
 		structure.enabled = false
 		block.enabled = false
-		camera.enabled = false
 		audio.enabled = false
 		path.enabled = false
 	}
@@ -107,6 +108,11 @@ function app_update_tl_edit_select()
 		
 		if (value_type[e_value_type.CAMERA_EFFECT])
 			app.frame_editor.camera_effects.enabled = true
+		if (type = e_tl_type.CAMERA)
+		{
+			app.frame_editor.camera_effects.enabled = true
+			app.frame_editor.camera_effects.show = true
+		}
 		
 		if (value_type[e_value_type.SOUND])
 			app.frame_editor.sound.enabled = true
@@ -123,6 +129,9 @@ function app_update_tl_edit_select()
 		if (value_type[e_value_type.SPOTLIGHT])
 			app.frame_editor.light.has_spotlight = true
 
+		if (type = e_tl_type.AREA_LIGHT)
+			app.frame_editor.light.has_area_light = true
+
 		if (value_type[e_value_type.ENVIRONMENT])
 			app.frame_editor.environment.enabled = true
 
@@ -131,6 +140,17 @@ function app_update_tl_edit_select()
 
 		if (value_type[e_value_type.TRANSFORM_POS] && (type != e_tl_type.PATH && type != e_tl_type.PATH_POINT))
 			app.frame_editor.constraints.enabled = true
+
+		if (value_type[e_value_type.TRANSFORM])
+			app.frame_editor.modifier.enabled = true
+
+		if (type = e_tl_type.MODIFIER)
+		{
+			if (modifier_type < e_modifier.FRAMESKIP)
+				app.frame_editor.constraints.enabled = true
+			else
+				app.frame_editor.modifier.enabled = true
+		}
 
 		if (value_type[e_value_type.MATERIAL])
 			app.frame_editor.material.enabled = true
@@ -160,9 +180,6 @@ function app_update_tl_edit_select()
 		if (id = tl_edit && value_type[e_value_type.BLOCK])
 			app.timeline_editor.block.enabled = true
 
-		if (value_type[e_value_type.CAMERA])
-			app.timeline_editor.camera.enabled = true
-		
 		if (value_type[e_value_type.AUDIO])
 			app.timeline_editor.audio.enabled = true
 		

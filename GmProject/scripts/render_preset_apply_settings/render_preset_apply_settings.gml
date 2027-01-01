@@ -90,6 +90,7 @@ function render_preset_apply_settings(settings, renderer)
 			case "tonemapper": tonemapper = val; break
 			case "exposure": exposure = val; break
 			case "gamma": gamma = val; break
+			case "godraystep": set.godraystep = val; break
 			case "material_maps": material_maps = val; break
 			default: // Camera, camera effects, or unknown
 			{
@@ -101,11 +102,11 @@ function render_preset_apply_settings(settings, renderer)
 				camvalue = ds_list_find_index(value_name_list, camvaluename)
 				if (camvalue < 0)
 					camvalue = ds_list_find_index(value_name_list, "CAM_FX_" + string_delete(camvaluename, 1, 4))
-				
+
 				// Keep the overrides for each sampled pose
 				if ((app.timeline_camera != null && camvalue >= e_value.CAM_FOV && camvalue <= e_value.CAM_ROTATE_ANGLE_Z) ||
-					(camvalue >= e_value.CAM_FX_SHAKE_MODE && camvalue <= e_value.CAM_FX_MOTION_BLUR_STRENGTH))
-					array_push(app.test_camera_settings, [ camvalue, val ])
+					(camvalue >= e_value.CAM_FX_SHAKE_MODE && camvalue <= e_value.CAM_FX_PIXELATE_AMOUNT))
+					array_push(app.timeline_camera, [ camvalue, val ])
 				else
 					log("Unknown setting", name)
 				

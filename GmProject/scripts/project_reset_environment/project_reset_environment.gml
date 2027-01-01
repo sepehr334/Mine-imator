@@ -20,9 +20,13 @@ function project_reset_environment()
 	env_sky_time = 45
 	env_sky_rotation = -45
 	env_sunlight_strength = 1
+	env_sunlight_volume_strength = 1
 	env_sunlight_specular_strength = 1
 	env_sunlight_angle = .526
 	env_twilight = true
+	env_godray_show = false
+	env_godray_strength = 1
+	env_godray_density = 0.9
 	
 	env_sky_clouds_show = true
 	env_sky_clouds_tex = project_pack_res

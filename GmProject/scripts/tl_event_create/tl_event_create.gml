@@ -11,6 +11,8 @@
 /// CppGen matrix matrix_render
 /// CppGen matrix matrix_parent
 /// CppGen matrix matrix_parent_rotation
+/// CppGen matrix matrix_rotation_copy_outer
+/// CppGen matrix matrix_rotation_copy_parent
 /// CppGen matrix matrix_rotation
 /// CppGen matrix matrix_parent_position
 /// CppGen matrix matrix_parent_pre_ik
@@ -26,9 +28,12 @@ function tl_event_create()
 	loaded = false
 	
 	type = null
+	modifier_type = e_modifier.PATH
 	type_name = ""
 	name = ""
 	display_name = ""
+	frame_editor_tree_open = false
+	frame_editor_textboxes = null
 	temp = null
 	has_temp = false
 	has_block_tex = false
@@ -41,6 +46,15 @@ function tl_event_create()
 	hide = false
 	ghost = false
 	delete_ready = false
+	audio_spatial = false
+	audio_radius = 256
+	audio_falloff = 1
+	video_start = 0
+	video_volume = 1
+	video_loop = false
+	video_spatial = true
+	video_texture = null
+	video_sound_play_index = null
 	
 	model_part = null
 	model_part_name = ""
@@ -166,6 +180,8 @@ function tl_event_create()
 	level = 0
 	level_display = []
 	parent = null
+	modifier_parent = null
+	modifier_values_applied = true
 	parent_filter = null
 	parent_is_selected = false
 	child_is_animated = false
@@ -206,6 +222,10 @@ function tl_event_create()
 	glow = false
 	glow_texture = true
 	only_render_glow = false
+	volumetric_fog = false
+	volumetric_fog_override = null
+	volumetric_fog_density = 0.1
+	volumetric_fog_edge = 0
 	blend_mode = "normal"
 	alpha_mode = e_alpha_mode.DEFAULT
 	scale_resize = true
@@ -229,19 +249,6 @@ function tl_event_create()
 	texture_filtering = false
 	shadows = true
 	realistic_falloff = false
-	
-	volume = false
-	volume_density = 1
-	volume_softness = 0.5
-	volume_noise = 0.7
-	volume_noise_size = 12
-	volume_speed = 8
-	volume_emission = 0
-	light_volume = 1
-	light_tex = null
-	light_tex_scale = 1
-	light_tex_rotation = 0
-	light_tex_speed = 0
 	ssao = true
 	wind = false
 	wind_terrain = true
@@ -262,8 +269,14 @@ function tl_event_create()
 	matrix_local = MAT_IDENTITY
 	matrix_parent = MAT_IDENTITY
 	matrix_parent_rotation = MAT_IDENTITY
+	matrix_rotation_copy_outer = MAT_IDENTITY
+	matrix_rotation_copy_parent = MAT_IDENTITY
 	matrix_parent_position = MAT_IDENTITY
 	matrix_parent_pre_ik = MAT_IDENTITY
+	
+	modifier_shake_step = 0
+	modifier_shake_auto_offset = random_range(-1000, 1000)
+	modifier_shake_update = false
 	
 	transform_local_cache_valid = false
 	transform_local_pos = vec3(0)

@@ -1,14 +1,10 @@
 function tab_frame_editor_path()
 {
-	if (!tl_edit.value_type[e_value_type.TRANSFORM_POS] || tl_edit.type = e_tl_type.PATH || tl_edit.type = e_tl_type.PATH_POINT)
+	if (tl_edit.type != e_tl_type.MODIFIER || tl_edit.modifier_type != e_modifier.PATH)
 		return 0
 	
 	// Follow path
-	tab_control_switch()
-	draw_button_collapse("frame_editor/follow_path", collapse_map[?"frame_editor/follow_path"], null, true, "frame_editor/follow_path")
-	tab_next()
-	
-	if (collapse_map[?"frame_editor/follow_path"])
+	if (frame_editor_child_section("frame_editor/follow_path", "frame_editor/follow_path"))
 	{
 		tab_collapse_start()
 		

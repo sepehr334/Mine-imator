@@ -35,20 +35,42 @@ jobs:
         with:
           path: C:\Dev
           key: dev-win64-${{ hashFiles('Setup.ps1', 'WinUtils.ps1') }}
+          restore-keys: dev-win64-
 
       - name: Build Qt and unpack libraries
-        if: steps.qt.outputs.cache-hit != 'true'
+        if: steps.qt.outputs.cache-matched-key == ''
         shell: pwsh
         run: |
           ./Setup.ps1 Qt
           Remove-Item C:\Dev\Qt\5.15.19\build -Recurse -Force
 
       - name: Save Qt
-        if: steps.qt.outputs.cache-hit != 'true'
+        if: steps.qt.outputs.cache-matched-key == ''
         uses: actions/cache/save@v4
         with:
           path: C:\Dev
           key: ${{ steps.qt.outputs.cache-primary-key }}
+
+      - name: Restore FFmpeg
+        id: ffmpeg
+        uses: actions/cache@v4
+        with:
+          path: |
+            CppProject/External/Win64/libav*.a
+            CppProject/External/Win64/libsw*.a
+            CppProject/External/Win64/libx264.lib
+          key: ffmpeg-win64-${{ hashFiles('Setup.ps1') }}
+
+      # The included libraries can't decode videos
+      - name: Build FFmpeg
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path C:\Dev\msys64)) {
+            New-Item -ItemType Junction -Path C:\Dev\msys64 -Target C:\msys64 | Out-Null
+          }
+          C:\msys64\usr\bin\bash.exe -lc 'pacman -Sy --noconfirm --needed make nasm pkgconf diffutils'
+          ./Setup.ps1 FFmpeg
 
       - name: Build Mine-imator
         shell: pwsh

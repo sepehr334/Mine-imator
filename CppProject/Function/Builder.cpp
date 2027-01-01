@@ -561,6 +561,45 @@ namespace CppProject
 		return res->scenery_filter_mode == e_block_filter_REMOVE ? !filtered : filtered;
 	}
 
+	VarType block_get_state_model(IntType blockObjId, IntType stateId)
+	{
+		obj_block* block = ObjTypeOpt(obj_block, blockObjId);
+		if (!block)
+			return null_;
+
+		auto getStateModel = [&](obj_resource* res, const VarType*& model)
+		{
+			if (!res)
+				return false;
+
+			const IntHashMap* stateModels = dynamic_cast<const IntHashMap*>(FindMap(res->block_state_id_model_map));
+			if (!stateModels)
+				return false;
+
+			auto blockModels = stateModels->hash.constFind(block->block_id);
+			if (blockModels == stateModels->hash.constEnd() || blockModels.value().value.IsUndefined())
+				return false;
+
+			const VarType& models = blockModels.value().value;
+			model = models.IsArray() ? &models.Arr().ValueRef(stateId) : &models;
+			return true;
+		};
+
+		IntType projectResId = res_eval(project_pack_res);
+		if (projectResId != global::mc_res)
+		{
+			const VarType* model = nullptr;
+			if (getStateModel(ObjTypeOpt(obj_resource, projectResId), model))
+				return *model;
+		}
+
+		const VarType* model = nullptr;
+		if (getStateModel(ObjTypeOpt(obj_resource, global::mc_res), model))
+			return *model;
+
+		return null_;
+	}
+
 	IntType block_get_render_model(ScopeAny self, VarType object, RealType emissive, BoolType offset, BoolType offsetXY)
 	{
 		const ArrType& models = idVar(object, model).Arr();
@@ -952,10 +991,10 @@ namespace CppProject
 			return true;
 
 		// Missing world
-		if (!QDir(self->world_regions_dir.Str()).exists())
+		if (!QDir(VarGetStr(self->world_regions_dir).QStr()).exists())
 			return false;
 
-		World::Open((QString)self->world_regions_dir.Str());
+		World::Open(VarGetStr(self->world_regions_dir).QStr());
 
 		// Missing regions in dimension
 		if (!World::regions.count())
@@ -982,7 +1021,7 @@ namespace CppProject
 		WorldBox box(WorldVec(boxStart.x, boxStart.y, boxStart.z), WorldVec(boxEnd.x, boxEnd.y, boxEnd.z));
 
 		// Find level.dat above the dimension's region directory
-		QDir worldDir(self->world_regions_dir.Str());
+		QDir worldDir(VarGetStr(self->world_regions_dir).QStr());
 		while (!worldDir.exists("level.dat") && worldDir.cdUp()) {}
 
 		// Extract DataVersion and create schematic exporter

@@ -80,9 +80,16 @@ function history_save_tl(tl)
 		// Save references in timelines
 		usage_tl_texture_amount = 0
 		usage_tl_path_amount = 0
+		usage_tl_fog_path_amount = 0
 		usage_tl_attractor_amount = 0
 		usage_tl_ik_target_amount = 0
 		usage_tl_ik_target_angle_amount = 0
+		usage_tl_copy_rot_target_amount = 0
+		usage_tl_look_at_target_amount = 0
+		usage_tl_copy_pos_target_amount = 0
+		usage_tl_copy_scale_target_amount = 0
+		usage_tl_copy_bend_target_amount = 0
+		usage_tl_bnd_ik_target_amount = 0
 		
 		with (obj_timeline)
 		{
@@ -98,12 +105,18 @@ function history_save_tl(tl)
 				save.usage_tl_path_amount++
 			}
 			
+			if (value[e_value.FOG_DENSITY_PATH] = tl)
+			{
+				save.usage_tl_fog_path_save_id[save.usage_tl_fog_path_amount] = save_id
+				save.usage_tl_fog_path_amount++
+			}
+
 			if (value[e_value.ATTRACTOR] = tl)
 			{
 				save.usage_tl_attractor_save_id[save.usage_tl_attractor_amount] = save_id
 				save.usage_tl_attractor_amount++
 			}
-			
+
 			if (value[e_value.IK_TARGET] = tl)
 			{
 				save.usage_tl_ik_target_save_id[save.usage_tl_ik_target_amount] = save_id
@@ -115,13 +128,56 @@ function history_save_tl(tl)
 				save.usage_tl_ik_target_angle_save_id[save.usage_tl_ik_target_angle_amount] = save_id
 				save.usage_tl_ik_target_angle_amount++
 			}
+			
+			if (value[e_value.ROT_TARGET] = tl)
+			{
+				save.usage_tl_copy_rot_target_save_id[save.usage_tl_copy_rot_target_amount] = save_id
+				save.usage_tl_copy_rot_target_amount++
+			}
+			if (value[e_value.LOOK_AT_TARGET] = tl)
+			{
+				save.usage_tl_look_at_target_save_id[save.usage_tl_look_at_target_amount] = save_id
+				save.usage_tl_look_at_target_amount++
+			}
+			
+			if (value[e_value.POS_TARGET] = tl)
+			{
+				save.usage_tl_copy_pos_target_save_id[save.usage_tl_copy_pos_target_amount] = save_id
+				save.usage_tl_copy_pos_target_amount++
+			}
+			
+			if (value[e_value.SCALE_TARGET] = tl)
+			{
+				save.usage_tl_copy_scale_target_save_id[save.usage_tl_copy_scale_target_amount] = save_id
+				save.usage_tl_copy_scale_target_amount++
+			}
+			
+			if (value[e_value.COPY_BEND_TARGET] = tl)
+			{
+				save.usage_tl_copy_bend_target_save_id[save.usage_tl_copy_bend_target_amount] = save_id
+				save.usage_tl_copy_bend_target_amount++
+			}
+
+			if (value[e_value.BEND_IK_TARGET] = tl)
+			{
+				save.usage_tl_bnd_ik_target_save_id[save.usage_tl_bnd_ik_target_amount] = save_id
+				save.usage_tl_bnd_ik_target_amount++
+			}
 		}
 		
 		// Save references in keyframes
 		usage_kf_texture_amount = 0
 		usage_kf_path_amount = 0
+		usage_kf_fog_path_amount = 0
 		usage_kf_ik_target_amount = 0
 		usage_kf_ik_target_angle_amount = 0
+		usage_kf_attractor_amount = 0
+		usage_kf_bnd_ik_target_amount = 0
+		usage_kf_look_at_target_amount = 0
+		usage_kf_copy_rot_target_amount = 0
+		usage_kf_copy_pos_target_amount = 0
+		usage_kf_copy_scale_target_amount = 0
+		usage_kf_copy_bend_target_amount = 0
 		usage_kf_attractor_amount = 0
 		
 		with (obj_keyframe)
@@ -140,6 +196,13 @@ function history_save_tl(tl)
 				save.usage_kf_path_amount++
 			}
 			
+			if (value[e_value.FOG_DENSITY_PATH] = tl)
+			{
+				save.usage_kf_fog_path_tl_save_id[save.usage_kf_fog_path_amount] = save_id_get(timeline)
+				save.usage_kf_fog_path_index[save.usage_kf_fog_path_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_fog_path_amount++
+			}
+
 			if (value[e_value.IK_TARGET] = tl)
 			{
 				save.usage_kf_ik_target_tl_save_id[save.usage_kf_ik_target_amount] = save_id_get(timeline)
@@ -159,6 +222,48 @@ function history_save_tl(tl)
 				save.usage_kf_attractor_tl_save_id[save.usage_kf_attractor_amount] = save_id_get(timeline)
 				save.usage_kf_attractor_index[save.usage_kf_attractor_amount] = ds_list_find_index(timeline.keyframe_list, id)
 				save.usage_kf_attractor_amount++
+			}
+			
+			if (value[e_value.ROT_TARGET] = tl)
+			{
+				save.usage_kf_copy_rot_target_tl_save_id[save.usage_kf_copy_rot_target_amount] = save_id_get(timeline)
+				save.usage_kf_copy_rot_target_index[save.usage_kf_copy_rot_target_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_copy_rot_target_amount++
+			}
+			
+			if (value[e_value.LOOK_AT_TARGET] = tl)
+			{
+				save.usage_kf_look_at_target_tl_save_id[save.usage_kf_look_at_target_amount] = save_id_get(timeline)
+				save.usage_kf_look_at_target_index[save.usage_kf_look_at_target_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_look_at_target_amount++
+			}				
+			
+			if (value[e_value.POS_TARGET] = tl)
+			{
+				save.usage_kf_copy_pos_target_tl_save_id[save.usage_kf_copy_pos_target_amount] = save_id_get(timeline)
+				save.usage_kf_copy_pos_target_index[save.usage_kf_copy_pos_target_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_copy_pos_target_amount++
+			}
+			
+			if (value[e_value.SCALE_TARGET] = tl)
+			{
+				save.usage_kf_copy_scale_target_tl_save_id[save.usage_kf_copy_scale_target_amount] = save_id_get(timeline)
+				save.usage_kf_copy_scale_target_index[save.usage_kf_copy_scale_target_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_copy_scale_target_amount++
+			}
+			
+			if (value[e_value.COPY_BEND_TARGET] = tl)
+			{
+				save.usage_kf_copy_bend_target_tl_save_id[save.usage_kf_copy_bend_target_amount] = save_id_get(timeline)
+				save.usage_kf_copy_bend_target_index[save.usage_kf_copy_bend_target_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_copy_bend_target_amount++
+			}
+
+			if (value[e_value.BEND_IK_TARGET] = tl)
+			{
+				save.usage_kf_bnd_ik_target_tl_save_id[save.usage_kf_bnd_ik_target_amount] = save_id_get(timeline)
+				save.usage_kf_bnd_ik_target_index[save.usage_kf_bnd_ik_target_amount] = ds_list_find_index(timeline.keyframe_list, id)
+				save.usage_kf_bnd_ik_target_amount++
 			}
 		}
 		

@@ -14,6 +14,8 @@ function project_load_timeline(map)
 			typename = legacy_type_name_map[?typename]
 		
 		type = ds_list_find_index(tl_type_name_list, typename)
+		if (type = e_tl_type.MODIFIER)
+			modifier_type = clamp(value_get_real(map[?"modifier_type"], e_modifier.PATH), 0, e_modifier.amount - 1)
 		name = value_get_string(map[?"name"], name)
 		
 		temp = value_get_save_id(map[?"temp"], temp)
@@ -27,6 +29,13 @@ function project_load_timeline(map)
 		hide = value_get_real(map[?"hide"], hide)
 		lock = value_get_real(map[?"lock"], lock)
 		ghost = value_get_real(map[?"ghost"], ghost)
+		audio_spatial = value_get_real(map[?"audio_spatial"], audio_spatial)
+		audio_radius = max(0.01, value_get_real(map[?"audio_radius"], audio_radius))
+		audio_falloff = max(0.01, value_get_real(map[?"audio_falloff"], audio_falloff))
+		video_start = max(0, value_get_real(map[?"video_start"], video_start))
+		video_volume = clamp(value_get_real(map[?"video_volume"], video_volume), 0, 1)
+		video_loop = value_get_real(map[?"video_loop"], video_loop)
+		video_spatial = value_get_real(map[?"video_spatial"], video_spatial)
 		
 		if (load_format >= e_project.FORMAT_210)
 		{
@@ -286,6 +295,11 @@ function project_load_timeline(map)
 			value_default[e_value.ENV_SKY_CLOUDS_OFFSET_Z] = 1024
 		}
 
+		// Migrate legacy appearance settings to the keyframeable fog values.
+		value_default[e_value.FOG_VOLUME_ENABLED] = value_get_real(map[?"volumetric_fog"], value_default[e_value.FOG_VOLUME_ENABLED])
+		value_default[e_value.FOG_VOLUME_DENSITY] = value_get_real(map[?"volumetric_fog_density"], value_default[e_value.FOG_VOLUME_DENSITY])
+		value_default[e_value.FOG_VOLUME_EDGE] = value_get_real(map[?"volumetric_fog_edge"], value_default[e_value.FOG_VOLUME_EDGE])
+
 		var defaultmap = map[?"default_values"];
 		project_load_values(defaultmap, value_default)
 		project_load_values_update_default(defaultmap, value_default)
@@ -398,6 +412,8 @@ function project_load_timeline(map)
 		}
 		
 		parent = value_get_save_id(map[?"parent"], parent)
+		if (type = e_tl_type.MODIFIER)
+			modifier_parent = parent
 		parent_tree_index = value_get_real(map[?"parent_tree_index"], null)
 		
 		lock_bend = value_get_real(map[?"lock_bend"], lock_bend)
@@ -430,22 +446,14 @@ function project_load_timeline(map)
 		texture_filtering = value_get_real(map[?"texture_filtering"], texture_filtering)
 		shadows = value_get_real(map[?"shadows"], shadows)
 		realistic_falloff = value_get_real(map[?"realistic_falloff"], realistic_falloff)
-		volume = value_get_real(map[?"volume"], volume)
-		volume_density = value_get_real(map[?"volume_density"], volume_density)
-		volume_softness = value_get_real(map[?"volume_softness"], volume_softness)
-		volume_noise = value_get_real(map[?"volume_noise"], volume_noise)
-		volume_noise_size = value_get_real(map[?"volume_noise_size"], volume_noise_size)
-		volume_speed = value_get_real(map[?"volume_speed"], volume_speed)
-		volume_emission = value_get_real(map[?"volume_emission"], volume_emission)
-		light_volume = value_get_real(map[?"light_volume"], light_volume)
-		light_tex = value_get_save_id(map[?"light_tex"], light_tex)
-		light_tex_scale = value_get_real(map[?"light_tex_scale"], light_tex_scale)
-		light_tex_rotation = value_get_real(map[?"light_tex_rotation"], light_tex_rotation)
-		light_tex_speed = value_get_real(map[?"light_tex_speed"], light_tex_speed)
 		ssao = value_get_real(map[?"ssao"], ssao)
 		glow = value_get_real(map[?"glow"], glow)
 		glow_texture = value_get_real(map[?"glow_texture"], glow_texture)
 		only_render_glow = value_get_real(map[?"only_render_glow"], only_render_glow)
+		volumetric_fog = value_get_real(map[?"volumetric_fog"], volumetric_fog)
+		volumetric_fog_override = value_get_real(map[?"volumetric_fog_override"], volumetric_fog_override)
+		volumetric_fog_density = value_get_real(map[?"volumetric_fog_density"], volumetric_fog_density)
+		volumetric_fog_edge = value_get_real(map[?"volumetric_fog_edge"], volumetric_fog_edge)
 		glint_mode = value_get_real(map[?"glint_mode"], e_glint.NONE)
 		glint_enabled = value_get_real(map[?"glint_enabled"], glint_mode != e_glint.NONE)
 		glint_scale = value_get_real(map[?"glint_scale"], glint_scale)

@@ -2,6 +2,16 @@
 
 function render_world_tl()
 {
+	var volume_capture = (render_mode = e_render_mode.VOLUMETRIC_FOG_ENTRY || render_mode = e_render_mode.VOLUMETRIC_FOG_EXIT);
+	var volumetricFogEnabled = (volumetric_fog_override != null ? volumetric_fog_override : value[e_value.FOG_VOLUME_ENABLED]);
+	if (volume_capture)
+	{
+		if (!volumetricFogEnabled || id != render_volumetric_tl)
+			return 0
+	}
+	else if (volumetricFogEnabled && render_mode != e_render_mode.CLICK && render_mode != e_render_mode.SELECT && render_mode != e_render_mode.PLACE_SELECT && render_mode != e_render_mode.PLACE_PARENT)
+		return 0
+
 	// Set raycast timeline
 	if (type != e_tl_type.TEXT)
 		world_raycast_set_tl(id)
@@ -18,7 +28,7 @@ function render_world_tl()
 		return 0
 	
 	// Only render glow effect?
-	if ((glow && only_render_glow) && render_mode != e_render_mode.AUXILIARY && render_mode != e_render_mode.CLICK)
+	if ((glow && only_render_glow) && render_mode != e_render_mode.AUXILIARY && render_mode != e_render_mode.CLICK && !volume_capture)
 		return 0
 	
 	// Not registered on shadow depth testing?
@@ -56,7 +66,26 @@ function render_world_tl()
 		if (render_mode = e_render_mode.CLICK && render_world_blocks_transparent != true)
 		{
 			render_set_texture(null, spr_shape)
-			vbuffer_render(render_click_box, world_pos)
+			if (type = e_tl_type.AREA_LIGHT)
+			{
+				var areasizex = max(0, value[e_value.LIGHT_AREA_SIZE_X]);
+				var areasizez = max(0, value[e_value.LIGHT_AREA_SIZE_Z]);
+				if (areasizex <= view_3d_control_size && areasizez <= view_3d_control_size)
+					vbuffer_render(render_click_box, world_pos)
+				else
+				{
+					var oldmat = matrix_get(matrix_world);
+					var areamat = matrix_copy(matrix);
+					matrix_remove_scale(areamat)
+					var clicksize = vec3(max(areasizex, view_3d_control_size), view_3d_control_size, max(areasizez, view_3d_control_size));
+					clicksize = vec3_div(clicksize, view_3d_box_size)
+					matrix_set(matrix_world, matrix_multiply(matrix_create(vec3(0), vec3(0), clicksize), areamat))
+					vertex_submit(render_click_box, pr_trianglelist, -1)
+					matrix_set(matrix_world, oldmat)
+				}
+			}
+			else
+				vbuffer_render(render_click_box, world_pos)
 		}
 		
 		if (type != e_tl_type.PARTICLE_SPAWNER) // Only proceed with rendering for particles
@@ -67,11 +96,6 @@ function render_world_tl()
 	if ((value_inherit[e_value.ALPHA] * 1000) = 0)
 		return 0
 	
-	// Filled with a medium instead of having a surface, keep a hint of the shape in the quick renderer
-	var volumeshape = (volume && type_is_shape(type) && type != e_tl_type.SURFACE);
-	if (volumeshape && renderer_current != e_renderer.QUICK && (!render_fast_pass || render_depth_pass))
-		return 0
-
 	// Set render options
 	if (render_res_diffuse != null && render_res_diffuse.object_index = obj_resource)
 		render_apply_res(render_res_diffuse)
@@ -80,13 +104,10 @@ function render_world_tl()
 	if (type = e_tl_type.MODEL_PART && (model_part = null || render_res_diffuse = null || model_part.shape_list = null))
 		return 0
 	
-	render_set_culling(!backfaces)
+	render_set_culling(volume_capture ? true : !backfaces, volume_capture && render_mode = e_render_mode.VOLUMETRIC_FOG_EXIT)
 	
 	shader_blend_color = render_fast_pass ? c_white : value_inherit[e_value.RGB_MUL]
 	shader_blend_alpha = value_inherit[e_value.ALPHA]
-	
-	if (volumeshape && renderer_current = e_renderer.QUICK)
-		shader_blend_alpha *= 0.25
 	
 	if (render_mode != e_render_mode.CLICK)
 		render_set_uniform_color(e_uniform.BLEND_COLOR, shader_blend_color, shader_blend_alpha)
@@ -250,7 +271,7 @@ function render_world_tl()
 		}
 	}
 
-	if (glow && only_render_glow)
+	if (glow && only_render_glow && !volume_capture)
 	{
 		prevblend = gpu_get_blendmode()
 		gpu_set_blendmode(bm_add)
@@ -427,6 +448,8 @@ function render_world_tl()
 						render_set_uniform_int(e_uniform.MATERIAL_FORMAT, e_material.FORMAT_NONE)
 				}
 				
+				if (type = e_tl_type.SURFACE && video_texture != null)
+					tex = video_texture
 				render_world_shape(temp.type, temp.shape_vbuffer, temp.shape_face_camera, [ tex, texmat, normtex ])
 				
 				break

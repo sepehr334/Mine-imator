@@ -10,7 +10,8 @@ function new_history(script)
 		save_temp_edit = save_id_get(temp_edit)
 		save_obj_edit = save_id_get(obj_edit)
 		save_ptype_edit = save_id_get(ptype_edit)
-		save_tl_edit = save_id_get(tl_edit)
+		save_tl_edit = save_id_get(frame_inline_target != null ? frame_inline_owner : tl_edit)
+		save_inline_target = save_id_get(frame_inline_target)
 		save_res_edit = save_id_get(res_edit)
 		
 		save_axis_edit = axis_edit
@@ -35,9 +36,21 @@ function new_history(script)
 		usage_tl_attractor_amount = 0
 		usage_tl_ik_target_amount = 0
 		usage_tl_ik_target_angle_amount = 0
+		usage_tl_copy_rot_target_amount = 0
+		usage_tl_look_at_target_amount = 0
+		usage_tl_copy_pos_target_amount = 0
+		usage_tl_copy_scale_target_amount = 0
+		usage_tl_bnd_ik_target_amount = 0
+		
 		usage_kf_attractor_amount = 0
 		usage_kf_ik_target_amount = 0
 		usage_kf_ik_target_angle_amount = 0
+		usage_kf_ik_target_angle_amount = 0
+		usage_kf_look_at_target_amount = 0
+		usage_kf_copy_rot_target_amount = 0
+		usage_kf_copy_pos_target_amount = 0
+		usage_kf_copy_scale_target_amount = 0
+		usage_kf_bnd_ik_target_amount = 0
 		
 		return id
 	}

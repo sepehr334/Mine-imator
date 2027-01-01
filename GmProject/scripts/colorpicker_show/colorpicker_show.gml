@@ -64,4 +64,7 @@ function colorpicker_show(name, color, def, script, xx, yy, wid, hei)
 	colorpicker.tbx_hexadecimal.text = color_to_hex(color)
 	
 	colorpicker.camera_effect_edit_type = camera_effect_type_edit
+	colorpicker.inline_owner = frame_inline_owner
+	colorpicker.inline_target = frame_inline_target
+	colorpicker.inline_save_id = save_id_get(frame_inline_target)
 }

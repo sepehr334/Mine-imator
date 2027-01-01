@@ -1,11 +1,11 @@
-/// @desc Adds fog, smoke and light beams to the lit scene.
+/// @desc Adds haze and light beams to the lit scene.
 /// @arg basesurface
 
 function render_high_volume(basesurf)
 {
 	var prevsurf;
 
-	// Light caught by the scene and the shapes, with the remaining visibility in alpha
+	// Light caught by the air, with the remaining visibility in alpha
 	render_surface_volume = surface_require(render_surface_volume, render_width, render_height, false, surface_rgba16float)
 	surface_set_target(render_surface_volume)
 	{
@@ -18,23 +18,8 @@ function render_high_volume(basesurf)
 			shader_high_volume_set()
 		}
 
-		for (var i = -1; i < render_volume_zones; i++)
-		{
-			if (i < 0 && !env_volume)
-				continue
-
-			with (render_shader_obj)
-				render_set_uniform_int(e_uniform.VOLUME_ZONE, i)
-
-			// Shapes cover everything behind them
-			if (i < 0)
-				gpu_set_blendmode_ext(bm_one, bm_zero)
-			else
-				gpu_set_blendmode_ext_sepalpha(bm_one, bm_src_alpha, bm_zero, bm_src_alpha)
-
-			draw_blank(0, 0, render_width, render_height)
-		}
-
+		gpu_set_blendmode_ext(bm_one, bm_zero)
+		draw_blank(0, 0, render_width, render_height)
 		gpu_set_blendmode(bm_normal)
 		with (render_shader_obj)
 			shader_clear()

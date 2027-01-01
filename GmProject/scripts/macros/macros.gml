@@ -10,7 +10,7 @@ function macros()
 	#macro minecraft_assets_version		"26.4"
 	
 	// File formats
-	#macro project_format				e_project.FORMAT_210
+	#macro project_format				e_project.FORMAT_SU_1101
 	#macro settings_format				e_settings.FORMAT_200
 	#macro render_settings_format		e_render_settings.FORMAT_210
 	#macro minecraft_assets_format		e_minecraft_assets.FORMAT_210
@@ -171,6 +171,7 @@ function macros()
 	#macro list_center_max				500
 	#macro schematic_list_minimum_items	9
 	#macro soundlist_minimum_items		9
+	#macro small_padding				14
 	
 	// Values
 	#macro null							noone
@@ -267,6 +268,22 @@ function macros()
 	#macro MAT_X				12
 	#macro MAT_Y				13
 	#macro MAT_Z				14
+	#macro MAT_00				0
+	#macro MAT_01				1
+	#macro MAT_02				2
+	#macro MAT_03				3
+	#macro MAT_10				4
+	#macro MAT_11				5
+	#macro MAT_12				6
+	#macro MAT_13				7
+	#macro MAT_20				8
+	#macro MAT_21				9
+	#macro MAT_22				10
+	#macro MAT_23				11
+	#macro MAT_30				12
+	#macro MAT_31				13
+	#macro MAT_32				14
+	#macro MAT_33				15
 	#macro PATH_SCALE			4
 	#macro PATH_TANGENT_X		5
 	#macro PATH_TANGENT_Y		6

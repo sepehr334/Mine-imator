@@ -16,28 +16,137 @@ function tl_value_default(valueid)
 		case e_value.SUBSURFACE_RADIUS_GREEN:
 		case e_value.SUBSURFACE_RADIUS_BLUE:
 		case e_value.WIND_INFLUENCE: return 1
+		case e_value.FOG_NOISE_SCALE: return 0.01
+		case e_value.FOG_NOISE_OFFSET_X:
+		case e_value.FOG_NOISE_OFFSET_Y:
+		case e_value.FOG_NOISE_OFFSET_Z:
+		case e_value.FOG_NOISE_STRENGTH: return 0
+		case e_value.FOG_VOLUME_ENABLED: return false
+		case e_value.FOG_VOLUME_DENSITY: return 0.1
+		case e_value.FOG_VOLUME_EDGE: return 0
+		case e_value.FOG_VOLUME_SCATTERING: return 1
+		case e_value.FOG_VOLUME_ABSORPTION:
+		case e_value.FOG_VOLUME_ANISOTROPY: return 0
+		case e_value.FOG_SCALE_MODE: return e_fog_scale_mode.BOUNDS
+		case e_value.FOG_EMISSIVE_STRENGTH:
+		case e_value.FOG_WIND_SPEED:
+		case e_value.FOG_WIND_TURBULENCE: return 0
+		case e_value.FOG_EMISSIVE_THRESHOLD: return 0.5
+		case e_value.FOG_EMISSIVE_SOFTNESS:
+		case e_value.FOG_WIND_TURBULENCE_SCALE: return 0.1
+		case e_value.FOG_WIND_DIRECTION_X: return 1
+		case e_value.FOG_WIND_INFLUENCE: return 1
+		case e_value.FOG_WIND_DIRECTION_Y:
+		case e_value.FOG_WIND_DIRECTION_Z:
+		case e_value.FOG_VOXEL_SIZE:
+		case e_value.FOG_VOXEL_RANDOMNESS: return 0
+		case e_value.FOG_TOP_CUTOFF: return 16
+		case e_value.FOG_RAMP_LOW_POSITION: return 0
+		case e_value.FOG_RAMP_HIGH_POSITION: return 1
+		case e_value.FOG_NOISE_SEED: return 0
+		case e_value.FOG_TOP_CUTOFF_NOISE_THRESHOLD:
+		case e_value.FOG_TOP_CUTOFF_SOFTNESS: return 0
+		case e_value.FOG_COLOR_RAMP_ENABLED: return false
+		case e_value.FOG_COLOR_RAMP:
+		case e_value.FOG_DENSITY_RAMP: return ""
+		case e_value.FOG_COLOR_RAMP_INTERPOLATION:
+		case e_value.FOG_DENSITY_RAMP_INTERPOLATION: return e_fog_interpolation.SMOOTH
+		case e_value.FOG_COLOR_RAMP_DIRECTION_X:
+		case e_value.FOG_COLOR_RAMP_DIRECTION_Y: return 0
+		case e_value.FOG_COLOR_RAMP_DIRECTION_Z: return 1
+		case e_value.FOG_PHASE_MODEL: return e_fog_phase_model.POWER_LOBE
+		case e_value.FOG_NOISE_COMPLEXITY: return 4
+		case e_value.FOG_NOISE_DETAIL: return 0.5
+		case e_value.FOG_NOISE_DISTORTION: return 0
+		case e_value.FOG_NOISE_POWER: return 1
+		case e_value.FOG_WIND_ENABLED: return false
 		case e_value.GLOW_COLOR:
 		case e_value.RGB_MUL:
 		case e_value.HSB_MUL: 
-		case e_value.SUBSURFACE_COLOR: return c_white
+		case e_value.SUBSURFACE_COLOR:
+		case e_value.FOG_VOLUME_COLOR:
+		case e_value.FOG_VOLUME_EXTINCTION_COLOR:
+		case e_value.FOG_EMISSIVE_COLOR: return c_white
+		case e_value.FOG_RAMP_LOW: return c_black
+		case e_value.FOG_RAMP_HIGH: return c_white
 		case e_value.TEXT_OUTLINE_COLOR: return c_text_outline
 		case e_value.TEXT_OUTLINE_SIZE: return 3
 		case e_value.SPAWN: return true
 		case e_value.FREEZE:
 		case e_value.CLEAR:
 		case e_value.CUSTOM_SEED: return false
+		case e_value.COPY_POS_X:
+		case e_value.COPY_POS_Y:
+		case e_value.COPY_POS_Z:
+		case e_value.COPY_POS_CHILD:
+		case e_value.COPY_POS_BEND:
+		case e_value.COPY_ROT_X:
+		case e_value.COPY_ROT_Y:
+		case e_value.COPY_ROT_Z:
+		case e_value.COPY_ROT_BEND:
+		case e_value.COPY_SCALE_X:
+		case e_value.COPY_SCALE_Y:
+		case e_value.COPY_SCALE_Z:
+		case e_value.COPY_BEND_X:
+		case e_value.COPY_BEND_Y:
+		case e_value.COPY_BEND_Z: return true
+		case e_value.LIMIT_POS_MIN_ENABLED_X:
+		case e_value.LIMIT_POS_MIN_ENABLED_Y:
+		case e_value.LIMIT_POS_MIN_ENABLED_Z:
+		case e_value.LIMIT_POS_MAX_ENABLED_X:
+		case e_value.LIMIT_POS_MAX_ENABLED_Y:
+		case e_value.LIMIT_POS_MAX_ENABLED_Z:
+		case e_value.LIMIT_ROT_MIN_ENABLED_X:
+		case e_value.LIMIT_ROT_MIN_ENABLED_Y:
+		case e_value.LIMIT_ROT_MIN_ENABLED_Z:
+		case e_value.LIMIT_ROT_MAX_ENABLED_X:
+		case e_value.LIMIT_ROT_MAX_ENABLED_Y:
+		case e_value.LIMIT_ROT_MAX_ENABLED_Z:
+		case e_value.LIMIT_BEND_MIN_ENABLED_X:
+		case e_value.LIMIT_BEND_MIN_ENABLED_Y:
+		case e_value.LIMIT_BEND_MIN_ENABLED_Z:
+		case e_value.LIMIT_BEND_MAX_ENABLED_X:
+		case e_value.LIMIT_BEND_MAX_ENABLED_Y:
+		case e_value.LIMIT_BEND_MAX_ENABLED_Z:
+		case e_value.LIMIT_SCALE_MIN_ENABLED_X:
+		case e_value.LIMIT_SCALE_MIN_ENABLED_Y:
+		case e_value.LIMIT_SCALE_MIN_ENABLED_Z:
+		case e_value.LIMIT_SCALE_MAX_ENABLED_X:
+		case e_value.LIMIT_SCALE_MAX_ENABLED_Y:
+		case e_value.LIMIT_SCALE_MAX_ENABLED_Z: return false
+		case e_value.MODIFIER_SHAKE:
+		case e_value.MODIFIER_SHAKE_POSITION:
+		case e_value.MODIFIER_SHAKE_ROTATION:
+		case e_value.MODIFIER_SHAKE_BEND:
+		case e_value.MODIFIER_FRAMESKIP: return false
+		case e_value.MODIFIER_SHAKE_OFFSET_AUTOMATIC: return true
+		case e_value.MODIFIER_SHAKE_POSITION_POWER: return 0.1
+		case e_value.MODIFIER_SHAKE_ROTATION_POWER:
+		case e_value.MODIFIER_SHAKE_BEND_POWER:
+		case e_value.MODIFIER_SHAKE_SPEED:
+		case e_value.MODIFIER_SHAKE_INTENSITY:
+		case e_value.MODIFIER_FRAMESKIP_VALUE: return 1
+		case e_value.MODIFIER_SHAKE_OFFSET:
+		case e_value.MODIFIER_SHAKE_KEYFRAME_INFLUENCE: return 0
 		case e_value.SEED: return ceil(random(32000))
 		case e_value.FORCE: return 1
 		case e_value.FORCE_DIRECTIONAL:
 		case e_value.FORCE_VORTEX: return 0
 		case e_value.LIGHT_COLOR: return c_white
 		case e_value.LIGHT_STRENGTH:
+		case e_value.LIGHT_VOLUME_STRENGTH:
 		case e_value.LIGHT_SPECULAR_STRENGTH: return 1
 		case e_value.LIGHT_SIZE: return 2
 		case e_value.LIGHT_RANGE: return 250
 		case e_value.LIGHT_FADE_SIZE: return 0.5
 		case e_value.LIGHT_SPOT_RADIUS: return 50
 		case e_value.LIGHT_SPOT_SHARPNESS: return 0.5
+		case e_value.LIGHT_SPOT_GOBO_H_OFFSET:
+		case e_value.LIGHT_SPOT_GOBO_V_OFFSET: return 0
+		case e_value.LIGHT_SPOT_GOBO_H_REPEAT:
+		case e_value.LIGHT_SPOT_GOBO_V_REPEAT: return 1
+		case e_value.LIGHT_AREA_SIZE_X:
+		case e_value.LIGHT_AREA_SIZE_Z: return 16
 		case e_value.CAM_FOV: return 45
 		case e_value.CAM_FX_TONEMAPPER: return default_tonemapper
 		case e_value.CAM_FX_EXPOSURE: return 1
@@ -82,6 +191,11 @@ function tl_value_default(valueid)
 		case e_value.CAM_FX_SATURATION: return 1
 		case e_value.CAM_FX_VIBRANCE: return 0
 		case e_value.CAM_FX_COLOR_BURN: return c_white
+		case e_value.CAM_FX_VHS_DISTORTION:
+		case e_value.CAM_FX_VHS_NOISE:
+		case e_value.CAM_FX_VHS_SCANLINES:
+		case e_value.CAM_FX_VHS_CHROMA_SHIFT: return 0.5
+		case e_value.CAM_FX_PIXELATE_AMOUNT: return 4
 		case e_value.CAM_FX_MOTION_BLUR_STRENGTH: return 1
 		case e_value.CAM_FX_GRAIN_STRENGTH:
 		case e_value.CAM_FX_GRAIN_SATURATION: return .10
@@ -110,6 +224,7 @@ function tl_value_default(valueid)
 		case e_value.ENV_SKY_TIME: return app.env_sky_time
 		case e_value.ENV_SKY_ROTATION: return app.env_sky_rotation
 		case e_value.ENV_SUNLIGHT_STRENGTH: return app.env_sunlight_strength
+		case e_value.ENV_SUNLIGHT_VOLUME_STRENGTH: return app.env_sunlight_volume_strength
 		case e_value.ENV_SUNLIGHT_SPECULAR_STRENGTH: return app.env_sunlight_specular_strength
 		case e_value.ENV_SUNLIGHT_ANGLE: return app.env_sunlight_angle
 		case e_value.ENV_TWILIGHT: return app.env_twilight
@@ -158,9 +273,19 @@ function tl_value_default(valueid)
 		case e_value.ENV_VOLUME_DISTANCE: return app.env_volume_distance
 		case e_value.ENV_TEXTURE_ANI_SPEED: return app.env_texture_animation_speed
 		case e_value.ENV_BRIGHTNESS: return app.env_brightness
+		case e_value.ENV_GODRAY_SHOW: return app.env_godray_show
+		case e_value.ENV_GODRAY_STRENGTH: return app.env_godray_strength
+		case e_value.ENV_GODRAY_DENSITY: return app.env_godray_density
 		case e_value.PATH_OBJ:
+		case e_value.FOG_DENSITY_PATH:
 		case e_value.IK_TARGET:
 		case e_value.IK_TARGET_ANGLE:
+		case e_value.BEND_IK_TARGET:
+		case e_value.LOOK_AT_TARGET:
+		case e_value.POS_TARGET:
+		case e_value.ROT_TARGET:
+		case e_value.SCALE_TARGET:
+		case e_value.COPY_BEND_TARGET:
 		case e_value.ATTRACTOR:
 		case e_value.TEXTURE_OBJ:
 		case e_value.TEXTURE_MATERIAL_OBJ:
@@ -168,6 +293,12 @@ function tl_value_default(valueid)
 		case e_value.SOUND_OBJ:
 		case e_value.TEXT_FONT: return null
 		case e_value.IK_BLEND:
+		case e_value.BEND_IK_INFLUENCE:
+		case e_value.LOOK_AT_BLEND:
+		case e_value.COPY_POS_BLEND:
+		case e_value.COPY_ROT_BLEND:
+		case e_value.COPY_SCALE_BLEND:
+		case e_value.COPY_BEND_BLEND:
 		case e_value.SOUND_VOLUME:
 		case e_value.SOUND_PITCH: return 1
 		case e_value.VISIBLE: return true

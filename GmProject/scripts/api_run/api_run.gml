@@ -66,6 +66,7 @@ function api_run(json)
 				case "render_preset":		api_render_preset(map); break
 				case "duplicate_object":	api_duplicate_object(map); break
 				case "set_path":			api_set_path(map); break
+				case "add_modifier":		api_add_modifier(map); break
 				case "load_keyframes":		api_load_keyframes(map); break
 				case "walk":				api_walk(map); break
 				case "edit_keyframes":		api_edit_keyframes(map); break

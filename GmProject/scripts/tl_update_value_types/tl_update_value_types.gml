@@ -18,11 +18,18 @@ function tl_update_value_types()
 	{
 		value_type[e_value_type.SOUND] = true
 		value_type[e_value_type.AUDIO] = true
+		if (audio_spatial)
+		{
+			value_type[e_value_type.TRANSFORM] = true
+			value_type[e_value_type.TRANSFORM_POS] = true
+		}
 		return 0
 	}
 	
 	// Keyframe settings
 	value_type[e_value_type.KEYFRAME] = true
+	if (type = e_tl_type.MODIFIER)
+		return 0
 	
 	// Environment
 	if (type = e_tl_type.ENVIRONMENT)
