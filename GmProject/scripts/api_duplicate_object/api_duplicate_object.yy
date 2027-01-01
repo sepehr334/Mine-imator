@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_duplicate_object",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_duplicate_object",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

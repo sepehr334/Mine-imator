@@ -39,6 +39,8 @@ function api_run(json)
 			api_list_assets(map)
 		else if (command = "asset_info")
 			api_asset_info(map)
+		else if (command = "list_options")
+			api_list_options(map)
 
 		// Needs an open project
 		else if (project_folder = "")
@@ -60,6 +62,14 @@ function api_run(json)
 				case "view":				api_view(map); break
 				case "timeline":			api_timeline(map); break
 				case "import_asset":		api_import_asset(map); break
+				case "set_options":		api_set_options(map); break
+				case "render_preset":		api_render_preset(map); break
+				case "duplicate_object":	api_duplicate_object(map); break
+				case "set_path":			api_set_path(map); break
+				case "load_keyframes":		api_load_keyframes(map); break
+				case "walk":				api_walk(map); break
+				case "marker":				api_marker(map); break
+				case "get_settings":		api_get_settings(); break
 				case "undo":				api_undo(map, false); break
 				case "redo":				api_undo(map, true); break
 				case "render_image":		api_render(map, false); break

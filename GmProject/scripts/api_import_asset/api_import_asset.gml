@@ -33,6 +33,7 @@ function api_import_asset(map)
 
 		case ".miobject":
 		case ".miparticles":
+		case ".zip":
 		case ".schematic":
 		case ".schem":
 		case ".nbt":

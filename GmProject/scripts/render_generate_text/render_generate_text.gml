@@ -11,7 +11,15 @@ function render_generate_text(str, res, is3d, halign = "center", valign = "cente
 {
 	res = res_eval_font(res)
 	
-	if (res.type != e_res_type.FONT)
+	// The Minecraft font has no Arabic or Persian letters
+	var fallback = false;
+	if (text_has_rtl(str))
+	{
+		str = text_shape(str)
+		fallback = (res.font_minecraft && text_arabic_font_load())
+	}
+	
+	if (res.type != e_res_type.FONT && !fallback)
 		size = 1
 	
 	size = clamp(size, 0, 8)
@@ -37,7 +45,10 @@ function render_generate_text(str, res, is3d, halign = "center", valign = "cente
 	text_aa_prev = aa
 	text_outline_size_prev = size
 	
-	draw_set_font(aa ? res.font : res.font_no_aa)
+	if (fallback)
+		draw_set_font(aa ? text_arabic_font : text_arabic_font_no_aa)
+	else
+		draw_set_font(aa ? res.font : res.font_no_aa)
 	
 	// Calculate dimensions
 	var wid, hei, xx, zz, padding;
@@ -128,6 +139,7 @@ function render_generate_text(str, res, is3d, halign = "center", valign = "cente
 	// Create vertex buffers
 	text_vbuffer[0] = render_generate_text_buffer(is3d, surf, xx, zz, wid, hei)
 	text_vbuffer[1] = render_generate_text_buffer(is3d, outlinesurf, xx, zz, wid, hei)
+	text_vbuffer[2] = fallback
 	
 	surface_free(surf)
 	surface_free(outlinesurf)

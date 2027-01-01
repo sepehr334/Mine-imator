@@ -24,6 +24,7 @@ function api_create_object(map)
 		case "model":			tab = e_bench_tab.MODEL; break
 		case "text":			tab = e_bench_tab.TEXT; break
 		case "camera":			tab = e_bench_tab.CAMERA; break
+		case "camera_effect":	tab = e_bench_tab.CAMERA_EFFECT; break
 		case "path":			tab = e_bench_tab.PATH; break
 		case "environment":		tab = e_bench_tab.ENVIRONMENT; break
 		case "audio":			tab = e_bench_tab.AUDIO_TRACK; break
@@ -106,6 +107,21 @@ function api_create_object(map)
 	pos = api_get_vec3(map[?"position"], null)
 	rot = api_get_vec3(map[?"rotation"], null)
 	sca = api_get_vec3(map[?"scale"], null)
+	
+	if (tab = e_bench_tab.CAMERA_EFFECT)
+	{
+		var effects = [ "fade", "shake", "dof", "bloom", "lens_dirt", "grain", "vignette", "chromatic_aberration", "distort", "light_management", "color_correction", "motion_blur" ];
+		for (var i = 0; i < array_length(effects); i++)
+			if (effects[i] = assetname)
+				slot = i
+		
+		if (slot = null)
+			return api_error("Unknown camera effect \"" + assetname + "\"")
+		
+		if (par != null && par != app && par.type != e_tl_type.CAMERA)
+			return api_error("The parent of a camera effect must be a camera")
+	}
+	
 	pairs = api_parse_values(map[?"values"])
 
 	if (api_error_text != "")
@@ -146,6 +162,11 @@ function api_create_object(map)
 		}
 		else if (tab = e_bench_tab.MODEL)
 			action_bench_model(res)
+		else if (tab = e_bench_tab.CAMERA_EFFECT)
+		{
+			bench_settings.camera_effect_type = slot
+			bench_settings.camera_effect_camera = par
+		}
 
 		action_bench_create()
 	}

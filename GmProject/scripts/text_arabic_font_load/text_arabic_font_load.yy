@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"text_arabic_font_load",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"text_arabic_font_load",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

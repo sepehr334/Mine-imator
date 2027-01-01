@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"api_walk",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"api_walk",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -16,7 +16,7 @@ function render_world_text(vbuf, tex, facecamera, res, outline)
 		matrix_world_multiply_pre(matrix_build(0, 0, 0, rotx, 0, rotz, 1, 1, 1))
 	}
 	
-	if (!res.font_minecraft)
+	if (!res.font_minecraft || (array_length(vbuf) > 2 && vbuf[2]))
 	{
 		var sca = 8 / 48;
 		matrix_world_multiply_pre(matrix_build(0, 0, 0, 0, 0, 0, sca, 1, sca))

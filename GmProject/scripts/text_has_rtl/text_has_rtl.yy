@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"text_has_rtl",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"text_has_rtl",
+  "parent":{
+    "name":"Api",
+    "path":"folders/Scripts/App/Api.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

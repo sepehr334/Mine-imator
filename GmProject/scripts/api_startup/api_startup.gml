@@ -20,4 +20,11 @@ function api_startup()
 	api_render_file = ""
 	api_render_camera = null
 	api_render_camera_custom = false
+	
+	globalvar text_arabic_font, text_arabic_font_no_aa, text_arabic_font_loaded;
+	text_arabic_font = null
+	text_arabic_font_no_aa = null
+	text_arabic_font_loaded = false
+	
+	api_options_startup()
 }

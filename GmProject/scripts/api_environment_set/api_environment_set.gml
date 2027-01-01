@@ -10,16 +10,16 @@ function api_environment_set(vid, val)
 		case e_value.ENV_SKY_MOON_PHASE:				action_env_sky_moon_phase(val); break
 		case e_value.ENV_SKY_TIME:						action_env_sky_time(val, false); break
 		case e_value.ENV_SKY_ROTATION:					action_env_sky_rotation(val, false); break
-		case e_value.ENV_SUNLIGHT_STRENGTH:				action_env_sunlight_strength(val, false); break
-		case e_value.ENV_SUNLIGHT_SPECULAR_STRENGTH:	action_env_sunlight_specular_strength(val, false); break
+		case e_value.ENV_SUNLIGHT_STRENGTH:				action_env_sunlight_strength(val * 100, false); break
+		case e_value.ENV_SUNLIGHT_SPECULAR_STRENGTH:	action_env_sunlight_specular_strength(val * 100, false); break
 		case e_value.ENV_SUNLIGHT_ANGLE:				action_env_sunlight_angle(val, false); break
 		case e_value.ENV_SKY_SUN_ANGLE:					action_env_sky_sun_angle(val, false); break
-		case e_value.ENV_SKY_SUN_SCALE:					action_env_sky_sun_scale(val, false); break
+		case e_value.ENV_SKY_SUN_SCALE:					action_env_sky_sun_scale(val * 100, false); break
 		case e_value.ENV_SKY_MOON_ANGLE:				action_env_sky_moon_angle(val, false); break
-		case e_value.ENV_SKY_MOON_SCALE:				action_env_sky_moon_scale(val, false); break
+		case e_value.ENV_SKY_MOON_SCALE:				action_env_sky_moon_scale(val * 100, false); break
 		case e_value.ENV_TWILIGHT:						action_env_twilight(val); break
 		case e_value.ENV_SKY_CLOUDS_SHOW:				action_env_sky_clouds_show(val); break
-		case e_value.ENV_SKY_CLOUDS_SPEED:				action_env_sky_clouds_speed(val, false); break
+		case e_value.ENV_SKY_CLOUDS_SPEED:				action_env_sky_clouds_speed(val * 100, false); break
 		case e_value.ENV_SKY_CLOUDS_OFFSET_Y:			action_env_sky_clouds_offset_y(val, false); break
 		case e_value.ENV_SKY_CLOUDS_OFFSET_Z:			action_env_sky_clouds_offset_z(val, false); break
 		case e_value.ENV_GROUND_SHOW:					action_env_ground_show(val); break
@@ -42,13 +42,13 @@ function api_environment_set(vid, val)
 		case e_value.ENV_FOG_SIZE:						action_env_fog_size(val, false); break
 		case e_value.ENV_FOG_HEIGHT:					action_env_fog_height(val, false); break
 		case e_value.ENV_WIND:							action_env_wind(val); break
-		case e_value.ENV_WIND_SPEED:					action_env_wind_speed(val, false); break
+		case e_value.ENV_WIND_SPEED:					action_env_wind_speed(val * 100, false); break
 		case e_value.ENV_WIND_STRENGTH:					action_env_wind_strength(val, false); break
 		case e_value.ENV_WIND_DIRECTION:				action_env_wind_direction(val, false); break
-		case e_value.ENV_WIND_DIRECTIONAL_SPEED:		action_env_wind_directional_speed(val, false); break
+		case e_value.ENV_WIND_DIRECTIONAL_SPEED:		action_env_wind_directional_speed(val * 100, false); break
 		case e_value.ENV_WIND_DIRECTIONAL_STRENGTH:		action_env_wind_directional_strength(val, false); break
-		case e_value.ENV_TEXTURE_ANI_SPEED:				action_env_texture_animation_speed(val, false); break
-		case e_value.ENV_BRIGHTNESS:					action_env_brightness(val, false); break
+		case e_value.ENV_TEXTURE_ANI_SPEED:				action_env_texture_animation_speed(val * 100, false); break
+		case e_value.ENV_BRIGHTNESS:					action_env_brightness(val * 100, false); break
 		default: api_error(value_name_list[|vid] + " needs an object of the type environment")
 	}
 }
