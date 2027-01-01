@@ -166,7 +166,7 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 	// ---------- Options ----------
 
 	tool('list_options', 'Lists every option of objects, the environment or the renderer with its allowed values.', {
-		target: { type: 'string', enum: ['object', 'environment', 'render'] },
+		target: { type: 'string', enum: ['object', 'environment', 'render', 'particle'] },
 	}, ['target'], (a) => call('list_options', a), { readOnlyHint: true });
 	tool('set_object_options', 'Changes options of an object that are not animated: shadows, glow, blend mode, enchanted glint, inheritance, textures, block repeat, shape and particle settings. See list_options with target "object".', {
 		id, part: str('Body part'), options: map('Options such as {"shadows": false, "enchanted": true, "block_repeat_enable": true, "block_repeat": [8, 8, 1]}'),
@@ -177,7 +177,7 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 	tool('set_render_options', 'Changes the quality of the renderer: shadows, ambient occlusion, indirect light, reflections, glow, tonemapper, exposure, antialiasing, water and more. See list_options with target "render".', {
 		options: map('Options such as {"shadows_sun_buffer_size": 4096, "tonemapper": "aces", "exposure": 1.1}'), renderer: { type: 'string', enum: ['standard', 'realistic'] },
 	}, ['options'], (a) => call('set_options', { ...a, target: 'render' }));
-	tool('get_settings', 'Shows the environment, render and timeline settings.', {}, [], () => call('get_settings'), { readOnlyHint: true });
+	tool('get_settings', 'Shows the environment, render and timeline settings.', { details: bool('Also show every other saved setting of the environment and both renderers') }, [], (a) => call('get_settings', a), { readOnlyHint: true });
 	tool('render_quality', 'Chooses a quality for the next renders. draft is the fastest.', { quality: pick(QUALITY) }, ['quality'], async ({ quality }) => {
 		const { preset, options, ...plain } = QUALITY[quality];
 		if (preset) await call('render_preset', { preset });
@@ -440,6 +440,7 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 		for (const [name, type, offset, values] of LIGHTS[setup]) {
 			const position = add(point, offset.map((v) => v * distance));
 			const light = await call('create_object', { type, name, position, rotation: type === 'spot_light' ? lookRotation(position, point) : undefined, values: { ...values, LIGHT_STRENGTH: values.LIGHT_STRENGTH * strength, LIGHT_RANGE: values.LIGHT_RANGE * Math.max(1, distance) } });
+			await call('set_options', { target: 'object', id: light.object.id, options: { shadows: true } }); // Off by default in projects with many lights
 			lights.push({ id: light.object.id, name });
 		}
 		return { ok: true, lights };
@@ -463,7 +464,16 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 		await call('environment', { frame: start, values: { ENV_SKY_TIME: from } });
 		return call('environment', { frame: end, values: { ENV_SKY_TIME: to } });
 	});
-	tool('add_particles', 'Adds a particle effect of the app, such as fire, smoke, an explosion, rain or snow. Its options can be changed with set_object_options, and SPAWN, FREEZE and CLEAR can be animated.', {
+	function spawnKeyframes(start, end) {
+		const keyframes = [];
+		if (start !== undefined) {
+			if (start > 0) keyframes.push({ frame: 0, values: { SPAWN: false } });
+			keyframes.push({ frame: start, values: { SPAWN: true } });
+		}
+		if (end !== undefined) keyframes.push({ frame: end, values: { SPAWN: false } });
+		return keyframes;
+	}
+	tool('add_particles', 'Adds a particle effect of the app, such as fire, smoke, an explosion, rain or snow. Its options can be changed with set_object_options, its types of particles with edit_particle_type, and SPAWN, FREEZE and CLEAR can be animated.', {
 		effect: pick(PARTICLES), position: vec('Place of the effect. Rain and snow fall from this height, 250 by default'), name: str('Name'), start: num('Start spawning on this frame'), end: num('Stop spawning on this frame'), parent: str('Id or name of the object to attach it to'),
 	}, ['effect'], async ({ effect, position, name, start, end, parent }) => {
 		const res = await call('import_asset', { path: path.join(appDir, 'Particles', `${PARTICLES[effect]}.miparticles`) });
@@ -473,17 +483,123 @@ export function register({ tool, call, str, num, bool, vec, map, id, appDir }) {
 		const spawner = res.objects[0];
 		if (!spawner) throw new Error('The particle effect was loaded, but no object was created');
 		await call('update_object', { id: spawner.id, name: name ?? effect.replaceAll('_', ' '), parent, values: pos(place) });
-		const keyframes = [];
-		if (start !== undefined) {
-			if (start > 0) keyframes.push({ frame: 0, values: { SPAWN: false } });
-			keyframes.push({ frame: start, values: { SPAWN: true } });
-		}
-		if (end !== undefined) keyframes.push({ frame: end, values: { SPAWN: false } });
+		const keyframes = spawnKeyframes(start, end);
 		if (keyframes.length) await call('set_keyframes', { id: spawner.id, keyframes });
 		return call('get_object', { id: spawner.id });
 	});
 
-	// ---------- Text and sound ----------
+	// ---------- Particle types ----------
+
+	const AXES = ['angle', 'angle_israndom', 'angle_random_min', 'angle_random_max',
+		...['spd', 'spd_add', 'spd_mul', 'rot', 'rot_spd', 'rot_spd_add', 'rot_spd_mul'].flatMap((n) => [n, `${n}_israndom`, `${n}_random_min`, `${n}_random_max`])];
+	const axisGroup = (n) => ['rot_spd', 'rot', 'spd', 'angle'].find((g) => n === g || n.startsWith(`${g}_`));
+	const PARTICLE_OPTIONS = `Options of a type of particle:
+source: "template" (a particle of the game, chosen with sprite_template from list_assets kind particle), "sheet" (frames of a picture: sprite_tex, sprite_frame_width/height/start/end) or the id of an object to throw copies of it, such as blocks or items. spawn_rate: share of the amount, 0 to 1.
+Sprite: sprite_template_still_frame, sprite_template_random_frame, sprite_template_reverse, sprite_animation_speed (frames per second), sprite_animation_onend (stop, loop, reverse), sprite_angle, sprite_angle_add.
+Movement in units per second: angle (direction, [0, 0, 0] is up) with angle_speed, angle_speed_add, angle_speed_mul, and spd (straight along X, Y, Z), spd_add (added 60 times a second, [0, 0, -2] falls like in the game), spd_mul (0.5 slows down). Rotation for objects: rot, rot_spd, rot_spd_add, rot_spd_mul, rot_spawner_angle.
+Look: scale, scale_add, alpha, alpha_add (-1 fades in a second), color, color_mix_enabled with color_mix and color_mix_time in seconds.
+Other: text, name, spawn_region, bounding_box, bounce, bounce_factor, orbit.
+Random: use {"min": 1, "max": 5} as the value of any number or list above, or two colors as {"min": "#FF0000", "max": "#FFFF00"}.`;
+
+	// Turns short values into the options of the app
+	function particleOptions(given = {}, now) {
+		const options = {};
+		for (const [name, value] of Object.entries(given)) {
+			if (value && typeof value === 'object' && !Array.isArray(value)) {
+				if (value.min === undefined || value.max === undefined) throw new Error(`${name} needs min and max`);
+				const isColor = name === 'color' || name === 'color_mix';
+				options[`${name}_israndom`] = true;
+				options[`${name}_random_${isColor ? 'start' : 'min'}`] = value.min;
+				options[`${name}_random_${isColor ? 'end' : 'max'}`] = value.max;
+			} else {
+				options[name] = value;
+				// A plain value is exact
+				if (['angle', 'angle_speed', 'angle_speed_add', 'angle_speed_mul', 'spd', 'spd_add', 'spd_mul', 'rot', 'rot_spd', 'rot_spd_add', 'rot_spd_mul', 'sprite_angle', 'sprite_angle_add', 'sprite_animation_speed', 'scale', 'scale_add', 'alpha', 'alpha_add', 'color', 'color_mix', 'color_mix_time'].includes(name) && given[`${name}_israndom`] === undefined) options[`${name}_israndom`] = false;
+			}
+		}
+		if (('color_mix' in given || 'color_mix_time' in given) && !('color_mix_enabled' in given)) options.color_mix_enabled = true;
+
+		// Without "extend" the app only uses X for every axis, so turn it on and keep what the other values did
+		for (const name of Object.keys(options)) {
+			if (!AXES.includes(name)) continue;
+			if (!Array.isArray(options[name])) options[name] = [options[name], options[name], options[name]];
+			const group = axisGroup(name);
+			if (options[`${group}_extend`] !== undefined || now?.[`${group}_extend`]) continue;
+			if (new Set(options[name]).size === 1) continue;
+			options[`${group}_extend`] = true;
+			for (const other of AXES) {
+				if (axisGroup(other) !== group || other in options || !now) continue;
+				const x = other.endsWith('_israndom') ? !!now[other][0] : now[other][0];
+				options[other] = [x, x, x];
+			}
+		}
+		return options;
+	}
+	// The app saves points as X, Z, Y
+	const swap = (v) => [v[0], v[2], v[1]];
+	async function readSpawner(who) {
+		const { particles } = await call('particle_types', { id: who, action: 'list' });
+		for (const type of particles.types) for (const name of AXES) type[name] = swap(type[name]);
+		for (const name of Object.keys(particles)) if (/_(box_size|custom_start|custom_end)$/.test(name)) particles[name] = swap(particles[name]);
+		return particles;
+	}
+	const shortType = (t) => ({ id: t.id, name: t.name, spawn_rate: t.spawn_rate });
+	// A new type has these values until something else is set
+	const NEW_TYPE = Object.fromEntries(AXES.map((n) => {
+		const group = n.replace(/_(israndom|random_min|random_max)$/, '');
+		const kind = n.slice(group.length + 1);
+		const range = { angle: [0, 360], spd: [-20, 20], spd_add: [-1, 1], spd_mul: [0.75, 0.9], rot: [0, 360], rot_spd: [-180, 180], rot_spd_add: [-10, 10], rot_spd_mul: [0.75, 0.9] }[group];
+		const v = kind === 'israndom' ? ['angle', 'rot', 'rot_spd'].includes(group) : kind === 'random_min' ? range[0] : kind === 'random_max' ? range[1] : group.endsWith('_mul') ? 1 : 0;
+		return [n, [v, v, v]];
+	}));
+
+	async function particleType(who, action, type, options) {
+		let now = NEW_TYPE;
+		if (action === 'set' || action === 'duplicate') {
+			const { types } = (await readSpawner(who));
+			now = type === undefined && types.length === 1 ? types[0] : types.find((t) => t.id === type) ?? types.find((t) => t.name === type);
+		}
+		return call('particle_types', { id: who, action, type, options: options && particleOptions(options, now) });
+	}
+
+	tool('get_particle_types', 'Shows every setting of the types of particles in a spawner.', { id, type: str('Only this type, by id or name') }, ['id'], async ({ id: who, type }) => {
+		const { types, ...spawner } = (await readSpawner(who));
+		const shown = type === undefined ? types : types.filter((t) => t.id === type || t.name === type);
+		if (!shown.length) throw new Error(`The spawner has no type of particle named ${type}`);
+		return { spawner, types: shown };
+	}, { readOnlyHint: true });
+	tool('edit_particle_type', `Changes, adds, duplicates or removes a type of particle in a spawner. ${PARTICLE_OPTIONS}`, {
+		id, action: { type: 'string', enum: ['set', 'add', 'duplicate', 'remove'], description: 'set by default' }, type: str('Id or name of the type. Not needed if the spawner has one type'), options: map('Options to change'),
+	}, ['id'], async ({ id: who, action = 'set', type, options }) => {
+		const res = await particleType(who, action, type, options);
+		return { ok: true, type: res.type, types: res.particles.types.map(shortType) };
+	});
+	tool('create_particles', `Creates your own particle effect from nothing. ${PARTICLE_OPTIONS}`, {
+		name: str('Name'), position: vec('Place of the effect'), types: { type: 'array', minItems: 1, maxItems: 16, items: { type: 'object' }, description: 'Options of each type of particle' },
+		amount: num('Particles in a minute, 600 by default. With burst the number at once'), lifetime: num('Seconds each particle lives, 2 by default'), burst: bool('Spawn everything at once on the start frame instead of all the time'),
+		start: num('Start spawning on this frame'), end: num('Stop spawning on this frame'), spawner: map('Other options of the spawner from list_options, such as {"particle_region_type": "box", "particle_region_box_size": [64, 64, 0]}'), parent: str('Id or name of the object to attach it to'),
+	}, ['name', 'types'], async ({ name, position, types, amount = 600, lifetime = 2, burst = false, start, end, spawner = {}, parent }) => {
+		const loaded = await call('import_asset', { path: path.join(appDir, 'Particles', `${PARTICLES.fire_small}.miparticles`) });
+		const who = loaded.objects[0]?.id;
+		if (!who) throw new Error('The particle spawner could not be created');
+		await call('update_object', { id: who, name, parent, values: pos(position ?? [0, 0, 0]) });
+		const old = (await readSpawner(who)).types;
+		const added = [];
+		for (const type of types) {
+			const { spawn_rate: rate, ...options } = type; // Shares are set when every type exists
+			added.push([(await particleType(who, 'add', undefined, options)).type, rate]);
+		}
+		for (const t of old) await call('particle_types', { id: who, action: 'remove', type: t.id });
+		if (added.length > 1) for (const [type, rate] of added) if (rate !== undefined) await call('particle_types', { id: who, action: 'set', type, options: { spawn_rate: rate } });
+		await call('set_options', { target: 'object', id: who, options: {
+			particle_constant: !burst, particle_amount: amount, particle_region: 'particle_region_type' in spawner, particle_bounding_box_type: 'none', particle_destroy_at_animation_finish: false, particle_destroy_at_amount: false,
+			particle_destroy_at_time: true, particle_destroy_seconds: lifetime, particle_destroy_seconds_israndom: false, ...spawner,
+		} });
+		const keyframes = spawnKeyframes(start, end);
+		if (burst && start === undefined) keyframes.push({ frame: 0, values: { SPAWN: true } });
+		if (keyframes.length) await call('set_keyframes', { id: who, keyframes });
+		return call('get_object', { id: who });
+	});
 
 	tool('add_title', 'Adds a 3D text, also in Persian, that can appear with an animation.', {
 		text: str('The text'), position: vec('Place of the text'), rotation: vec('The text is read from +Y without rotation'), scale: num('1 is normal'), color: str('Color, white by default'), glow: bool('Let the text glow'),
